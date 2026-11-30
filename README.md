@@ -72,6 +72,7 @@ ComfyUI-Impact-Pack provides various features such as detection, detailler, send
   * [Lora Block Weight](ComfyUI-Inspire-Pack/tutorial/LoraBlockWeight.md)
   * [SEGS ControlNet](ComfyUI-Inspire-Pack/tutorial/SEGSControlNet.md)
   * [GlobalSeed](ComfyUI-Inspire-Pack/tutorial/GlobalSeed.md)
+  * [Prompts from files](ComfyUI-Inspire-Pack/tutorial/PromptsFromFiles.md)
   * Load From Dir/File
   * Regional Prompt Support
   * KSampler Progress
