@@ -2,64 +2,182 @@
 
 ## Basic
 
-The Regional Sampler is a special sampler that allows for the application of different samplers to different regions. Unlike the TwoSamplersForMask, which can only be applied to two areas, the Regional Sampler is a more general sampler that can handle n number of regions. The Regional Sampler is a powerful sampler that allows for different controlnet, prompt, model, lora, sampling method, denoise amount, and cfg to be set for each region. However, it is easier to lose harmony compared to other regional methods.
+The Regional Sampler samples each region of a picture with a sampler of its own, and the rest of the picture with a base sampler. Each region can have its own prompt, model, LoRA, ControlNet, sampler, scheduler, cfg and strength. Unlike [TwoSamplersForMask](TwoSamplers.md), which has two areas, it takes any number of regions. It loses the harmony of the picture more easily than other regional methods.
 
-It is strongly recommended to use it with controlnet to fix the composition. If regional sampling is performed in a composition that deviates from the region, a blurry image is obtained because each region is denoised with a prompt that does not fit the target area.
+It is strongly recommended to use it with a ControlNet that fixes the composition. When the picture that forms does not fit the regions, each region is sampled with a prompt that does not fit what is there, and the result is blurry.
 
-The technical details of how the Regional Sampler works are as follows:
+The nodes:
 
-![workflow](regional_sampler.jpg)
+* [KSamplerAdvancedProvider](#ksampleradvancedprovider) makes a sampler, a `KSAMPLER_ADVANCED`, from the model and the prompts of a `BASIC_PIPE`.
+* [RegionalPrompt](#regionalprompt) binds a mask to such a sampler. Its output is `REGIONAL_PROMPTS`.
+* [CombineRegionalPrompts](#combineregionalprompts) joins several `REGIONAL_PROMPTS` into one.
+* [RegionalSampler](#regionalsampler) takes the `REGIONAL_PROMPTS`, a `base_sampler` for the rest of the picture and a latent, and returns the sampled latent. [RegionalSamplerAdvanced](#regionalsampleradvanced) does the same over a range of steps.
 
-1. The part set as a region from the entire image area is set as the base region excluding the mask.
-    * At this time, the base region's mask invades the region mask by the `overlap_factor`, creating an overlapping area. This prevents artifacts from being created at the boundary of the region mask.
-2. Base only sampling stage
-    * The entire area is sampled with the `base_sampler` for the `base_only_steps`.
-    * This option is used to set a stable initial composition.
-3. Regional sampling stage
-    * After base only sampling, the following actions are performed for denoising the region and base for each sampling step.
-        2-1. Perform base region sampling with the `base_sampler`
-            * This mitigates the phenomenon of boundaries appearing between regions.
-        2-2. Perform sampling with the sampler set in the `regional_prompt` for each region
-4. After all sampling is completed, additional sampling is performed for the base region.
+How `RegionalSampler` samples:
 
-The input is configured as follows:
+1. The base region is the part of the picture that no region mask covers. A pixel where any region mask is above 0 belongs to a region.
+    * Each region mask is grown by `overlap_factor`. So a region also samples a border into the base region and into its neighbours, which hides the seams.
+2. Base only stage: `base_sampler` samples the whole picture for `base_only_steps` steps. This sets the composition.
+3. Regional stage: then, in each further step,
+    1. `base_sampler` samples the base region,
+    2. the sampler of each region samples its grown mask, one region after the other, in the order of the `regional_prompts`.
 
-* `samples`: It is a latent input, just like KSampler.
-* `base_sampler`: It is a sampler applied to the remaining area, i.e., the base region, which is not set as a region.
-* `regional_prompts`: It is an input that bundles the model and conditioning and sampler to be applied to each region.
-    * You can connect any number of `regional_prompts` bundled through the `CombineRegionalPrompts` node to this input.
 
-Each widget is configured as follows:
+## regional prompts
 
-* `seed`: It is a noise seed that is basically applied.
-* `seed_2nd`: It is a setting value for additional noise seed to be applied.
-* `seed_2nd_mode`: It is the application method of seed_2nd.
-    * **ignore**: Do not use seed_2nd.
-        * In the base only sampling stage, the seed is applied as a noise seed, and in the regional sampling stage, denoising is performed as it is without additional noise.
-    * Others: In the base only sampling stage, the seed is applied as a noise seed, and once it is closed so that there is no leftover noise, new noise is added with **seed_2nd** and the regional samping stage is performed.
-        * **fixed**: Use `seed_2nd` as it is as an additional noise seed.
-        * **seed+seed_2nd**: Apply the value of `seed+seed_2nd` as an additional noise seed
-        * **seed-seed_2nd**: Apply the value of `seed-seed_2nd` as an additional noise seed
-        * **increment**: Use `seed_2nd` as it is, and add 1 to the `seed_2nd` widget for the next run.
-        * **decrement**: Use `seed_2nd` as it is, and subtract 1 from the `seed_2nd` widget for the next run.
-        * **randomize**: Use `seed_2nd` as it is, and put a random value into the `seed_2nd` widget for the next run.
-* `steps`: Total sampling steps
-* `base_only_steps`: Number of steps to be applied in the base only sampling stage. It is used to set a stable initial composition without regional sampling.
-* `denoise`: Denoise amount
-* `overlap_factor`: The size of the base mask invading the region mask. It is calculated by eroding the region mask by the `overlap_factor`.
-* `restore_latent`: When each regional sampling is performed, noise also occurs outside the region mask. If `restore_latent` is set to **enabled**, every time each regional sampling step is completed, the area outside the mask is restored to the latent created by base sampling.
-    * With a sampler that draws its own noise, the area outside the mask is restored after every step whatever this option is set to (V9.1.1 or later). See [Samplers that draw their own noise](#samplers-that-draw-their-own-noise).
-* `additional_mode`: 
-    **..._sde** or **uni_pc** and other special samplers are used, the region is not properly denoised, and it causes a phenomenon that destroys the overall harmony. To compensate for this, a recovery operation is performed using another sampler. This requires a longer time for sampling because a second sampling is performed at each step in each region using a special sampler.
-    * **DISABLE**: Disable this feature.
-    * **ratio additional**: After performing the denoise amount to be performed in the step with the sampler set in the region, the recovery sampler is additionally applied by the `additional_sigma_ratio`. If you use this option, the total denoise amount increases by `additional_sigma_ratio`.
-    * **ratio between**: The denoise amount to be performed in the step with the sampler set in the region and the denoise amount to be applied to the recovery sampler are divided by `additional_sigma_ratio`, and denoise is performed for each denoise amount. If you use this option, the total denoise amount does not change.
-* `additional_sampler`:
-    * **AUTO**: Automatically set the recovery sampler.
-        * If the sampler is **uni_pc, uni_pc_bh2, dpmpp_sde, dpmpp_sde_gpu**, the **dpm_fast** sampler is selected
-        * If the sampler is **dpmpp_2m_sde, dpmpp_2m_sde_gpu, dpmpp_3m_sde, dpmpp_3m_sde_gpu**, the **dpmpp_2m** sampler is selected
-    * Others: Manually set the recovery sampler.
-* `additional_sigma_ratio`: It is the ratio of denoise amount to be applied according to `additional_mode`.
+[![Regional prompts: a pink jacket, a green tie and a yellow skirt, each from its own region](../workflow/regionalsampling.png)](../workflow/regionalsampling.png)
+
+* The picture is 768x1104. The base prompt asks for a photo of a girl with black hair and a white collared shirt on a cafe terrace.
+* Three `Mask Rect Area (Advanced)` nodes draw the regions at the size of the picture: the upper body for the jacket, the lower body for the skirt, and a narrow strip down the middle of the shirt for the tie. Each node shows its rectangle.
+* Each region prompt asks for one piece of clothing in one color: a pink jacket, a `(yellow pleated skirt:1.2)` and a `(dark green necktie:1.2)`. It goes into an `Edit BasicPipe`, which takes the pipe of the base and replaces its positive prompt, and from there into its own `KSamplerAdvancedProvider` with cfg 7. The base provider has cfg 5.
+* `RegionalPrompt` binds each mask to its sampler, and `CombineRegionalPrompts` joins the three in the order jacket, skirt, tie. The tie comes after the jacket, so it is sampled over it.
+* `RegionalSampler` samples 25 steps with `base_only_steps` 2. The girl wears a pink jacket over the white shirt, a green tie and a yellow pleated skirt, on a terrace with tables, chairs and a plant.
+* `KSampler (pipe)`, on the left, gets one prompt with all four pieces of clothing, with the same seed, steps and sampler. It mixes up the colors: the jacket comes out yellow, the skirt cream, and there is no tie.
+* The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`. Every sampler uses `dpmpp_2m` and `karras`.
+* If a region keeps a color that the base only stage gave it, such as a dark skirt under the yellow one, lower `base_only_steps`. The regions then start earlier.
+
+`Regional Prompt Simple (Inspire)` and `Regional Prompt By Color Mask (Inspire)` of the [Inspire Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) make the prompt, the sampler and the `RegionalPrompt` of a region in one node. The second takes the regions from the colors of one picture.
+
+
+## RegionalSampler
+
+`RegionalSampler` has these inputs:
+
+* `samples`: the latent. An `Empty Latent Image` for a new picture, or a latent from `VAE Encode` for img2img.
+* `base_sampler`: the sampler of the base region, from `KSamplerAdvancedProvider`. It also samples the whole picture in the base only stage.
+* `regional_prompts`: the regions, from `RegionalPrompt` or `CombineRegionalPrompts`.
+
+Its widgets:
+
+* `seed`: the seed of the noise.
+* `steps`: the number of steps it samples. `denoise`: as in `KSampler`. Below 1.0 it starts from the latent with less noise, for img2img.
+* `base_only_steps`: how many of the `steps` the base only stage takes. It sets a stable composition before the regions are sampled.
+    * Keep it at 1 or more. With 0 the result is noise in V9.4.
+* `seed_2nd` and `seed_2nd_mode`: a second noise after the base only stage.
+    * **ignore** (the default): no second noise. The base only stage returns its latent with the noise that is left, and the regional stage samples it on.
+    * Every other mode: the base only stage removes all noise, then new noise with a second seed is added and the regional stage starts. In V9.4 the result is noise with these modes. Keep **ignore**.
+        * **fixed**: the second seed is `seed_2nd`.
+        * **seed+seed_2nd**: the second seed is `seed` + `seed_2nd`.
+        * **seed-seed_2nd**: the second seed is `seed` - `seed_2nd`.
+        * **increment**: the second seed is `seed_2nd`, and the pack adds 1 to the `seed_2nd` widget for the next run.
+        * **decrement**: the second seed is `seed_2nd`, and the pack subtracts 1 from the `seed_2nd` widget for the next run.
+        * **randomize**: the second seed is `seed_2nd`, and the pack puts a random value into the `seed_2nd` widget for the next run.
+* `overlap_factor`: grows each region mask with a square of this size. The mask grows by about half of `overlap_factor` on every side, in pixels of the mask.
+    * A mask at the size of the picture grows by about 5 pixels with the default 10. That is less than one pixel of the latent. Raise it for a wider border.
+* `restore_latent`: **enabled** (the default) keeps, after the step of each region, only the part inside its grown mask. The rest is put back as it was before that step. Keep it enabled; the option is there for old workflows.
+    * With a sampler that draws its own noise, the area outside the mask is put back after every step, whatever this option is set to (V9.1.1 or later). See [Samplers that draw their own noise](#samplers-that-draw-their-own-noise).
+* `additional_mode`, `additional_sampler` and `additional_sigma_ratio`: a second sampling of each step for the samplers `uni_pc`, `uni_pc_bh2`, `dpmpp_sde`, `dpmpp_sde_gpu`, `dpmpp_2m_sde`, `dpmpp_2m_sde_gpu`, `dpmpp_3m_sde` and `dpmpp_3m_sde_gpu`. With them a region is not denoised properly in a single step, and the harmony of the picture breaks. With any other sampler these three widgets do nothing.
+    * `additional_mode`:
+        * **DISABLE**: no second sampling.
+        * **ratio additional**: the sampler of the region samples the step, then `additional_sampler` samples it again with the noise levels times `additional_sigma_ratio`. The total denoise grows.
+        * **ratio between** (the default): the sampler of the region samples the step with the noise levels times 1 - `additional_sigma_ratio`, then `additional_sampler` with the noise levels times `additional_sigma_ratio`. The total denoise stays the same.
+    * `additional_sampler`: **AUTO** takes `dpm_fast` for `uni_pc`, `uni_pc_bh2`, `dpmpp_sde` and `dpmpp_sde_gpu`, and `dpmpp_2m` for the four `..._2m_sde` and `..._3m_sde` samplers. The other options take that sampler.
+    * The second sampling takes more time. The base only stage has none.
+    * For a new picture, prefer a sampler that these three widgets leave alone, such as `dpmpp_2m` or `euler`. With `dpmpp_2m_sde` and **ratio between** the picture comes out soft and flat, and with **DISABLE** its regions do not fit together.
+* While it runs, the node shows the step and the region it samples.
+
+
+### img2img
+
+For img2img, encode the picture with `VAE Encode` and give the latent to `samples`, with a `denoise` below 1.0. Each region is sampled with its prompt, and the composition of the picture stays.
+
+[![Regional prompts on an existing picture](../workflow/regional-sampler-img2img-v2.png)](../workflow/regional-sampler-img2img-v2.png)
+
+* `Load Image` loads [hugging-girls.png](../images/inputs/hugging-girls.png), a 768x576 illustration of two girls who hug on a street. Put it into `ComfyUI/input`.
+* `Upscale Image By` scales it 1.5 times, to 1152x864, before `VAE Encode`, so the photo is sampled at that size. The masks are drawn at 768x576; a region mask is scaled to the size of the latent.
+* The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`. The base prompt asks for a photo of two girls who hug, close up, on a street.
+* Two rectangles cover the girls. The prompt of the left girl asks for a green beret, dark green hair and a dark green school uniform, the prompt of the right girl for a black beret, red hair, a white blouse and a black ribbon.
+* `RegionalSampler` samples with `denoise` 0.6, 25 steps and `base_only_steps` 1. Every sampler uses `dpmpp_2m` and `karras`, with cfg 8 for the base and 10 for the girls.
+* The illustration becomes a photo with the same composition: the two girls cheek to cheek on the same street. Each girl comes out as her prompt asks: the left one in a green beret and a dark green uniform, with black and dark green hair, the right one with red hair, a black beret and a white blouse with a black ribbon.
+* At a lower `denoise` more of the drawing stays. A region needs enough denoise to follow its prompt.
+
+
+## KSamplerAdvancedProvider
+
+`KSamplerAdvancedProvider` makes a `KSAMPLER_ADVANCED` from a `BASIC_PIPE`: a sampler that the regional samplers call one step at a time.
+
+* It takes the model and the two prompts of the pipe. A pipe of its own for each region gives each region its own prompt, model and LoRA.
+* `cfg`, `sampler_name` and `scheduler` work as in `KSampler`. `scheduler` also lists the extra schedulers of the pack: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
+* `sigma_factor` multiplies the noise levels of the steps that this sampler samples. See [sigma factor](#sigma-factor).
+* `sampler_opt` takes a `SAMPLER`, such as the output of ComfyUI's `KSamplerSelect`. It replaces `sampler_name`.
+* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider`. Its noise schedule replaces `scheduler`.
+* There is no seed, steps or denoise. The node that samples sets them.
+* `RegionalPrompt`, the `base_sampler` of the regional samplers and both samplers of `TwoAdvancedSamplersForMask` take its output. `TwoSamplersForMask` takes a `KSAMPLER` from [KSamplerProvider](TwoSamplers.md#ksamplerprovider) instead.
+
+
+### sigma factor
+
+`sigma_factor` of `KSamplerAdvancedProvider` changes how much noise the sampler of a region removes.
+
+`denoise`, `steps` and `scheduler` set the noise schedule: the noise level, sigma, at each step. `sigma_factor` multiplies the noise levels of each step that its sampler samples, so the sampler takes the region for more or less noisy than it is.
+
+* 1.0: No effect
+* Less than 1.0: the sampler removes less noise than there is, and noise stays in the region.
+* More than 1.0: the sampler takes the region for noisier than it is and changes it more. A region can follow its prompt at a `denoise` that keeps the rest of the picture.
+
+[![sigma_factor 1.0, and 4.5 and 6.5 on two regions, at denoise 0.4](../workflow/regional-sampler-img2img-sigma_factor.png)](../workflow/regional-sampler-img2img-sigma_factor.png)
+
+* `Load Image` loads [sitting-girl.png](../images/inputs/sitting-girl.png), an illustration of a girl with light blue hair, a pink t-shirt and blue jeans. Put it into `ComfyUI/input`.
+* The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`. The base prompt asks for a photo of a girl who sits and holds a bag.
+* Two regions: her head, with a prompt that asks for `red hair`, and her legs, with a prompt that asks for a `simple yellow (pencil skirt:1.2)`.
+* Both `RegionalSampler` nodes sample with `denoise` 0.4, 25 steps and `base_only_steps` 1. They differ only in the `sigma_factor` of the two region samplers.
+* With `sigma_factor` 1.0 in every region, the illustration turns into a photo, but the hair stays light blue and the jeans stay. `denoise` 0.4 is too low for the regions to follow their prompts.
+* With `sigma_factor` 4.5 on the head and 6.5 on the legs, the hair turns red and the jeans become a yellow pencil skirt.
+* `Upscale Image By` shows both results at 1.5 times their size. It is there only for the preview.
+
+
+## RegionalPrompt
+
+`RegionalPrompt` binds a `mask` to an `advanced_sampler` from `KSamplerAdvancedProvider`. The result is `REGIONAL_PROMPTS` with one region.
+
+* The mask can have any size. It is scaled to the size of the latent.
+* `variation_seed`, `variation_strength` and `variation_method` give the region another variation of the noise, while the noise of the rest stays the same.
+    * `variation_strength` 0 (the default) changes nothing. At 1.0 the noise inside the mask is the noise of `variation_seed`.
+    * `variation_method`: **linear** mixes the two noises and scales the result back to the strength of a noise. **slerp** blends them along a sphere.
+    * The variation is mixed in where the noise is made: in the base only stage of `RegionalSampler`, and in the first step of `RegionalSamplerAdvanced` with `add_noise` enabled. With `add_noise` disabled it does nothing.
+    * With the variation on, the noise is 0 where the mask, scaled to the latent, is between 0 and 1, such as along a blurred edge. Use a mask with hard edges for it.
+
+[![The right girl of the img2img example with a variation of the noise of her region](../workflow/regional-prompt-variation.png)](../workflow/regional-prompt-variation.png)
+
+* The graph is that of [img2img](#img2img). The two `RegionalPrompt` nodes bind the mask of each girl to her sampler, and `CombineRegionalPrompts` joins them for the first `RegionalSampler`, whose result is the left preview.
+* A third `RegionalPrompt` binds the mask of the right girl to the same sampler with `variation_strength` 1.0 and `variation_seed` 1. A second `CombineRegionalPrompts` takes it in place of the first right-girl region, and the second `RegionalSampler` samples with the same seed. Its result is the right preview.
+* The left preview is the picture of the img2img example. In the right one the right girl is another take of her prompt, in the same black beret, red hair and white blouse with a black ribbon: the blouse now covers her shoulder, the ribbon is a large bow at the collar, and two small red buttons show on the blouse.
+* The left girl and the street stay nearly the same. They change a little, because each sampler samples the whole picture and keeps only its region.
+
+
+## CombineRegionalPrompts
+
+`CombineRegionalPrompts` joins several `REGIONAL_PROMPTS` into one.
+
+* It starts with `regional_prompts1`. Connecting the last input adds the next one.
+* An input can itself hold several regions, such as the output of another `CombineRegionalPrompts`.
+* The regions are sampled in the order of the inputs. Where grown masks overlap, the later region samples over the earlier one.
+    * In each step the later region starts from what the earlier one left, so the earlier region still shows. With the order tie, skirt, jacket the example of [regional prompts](#regional-prompts) still has its green tie.
+
+[![Two CombineRegionalPrompts nodes: the jacket and the skirt, then the tie](../workflow/regional-combine-nested.png)](../workflow/regional-combine-nested.png)
+
+* The graph is that of [regional prompts](#regional-prompts), without the `KSampler (pipe)`.
+* The first `CombineRegionalPrompts` joins the jacket and the skirt. The second takes its output on `regional_prompts1` and the tie on `regional_prompts2`, and gives `RegionalSampler` the three regions in the order jacket, skirt, tie.
+* The result is the picture of regional prompts, pixel for pixel: a pink jacket, a green tie and a yellow pleated skirt.
+
+
+## RegionalSamplerAdvanced
+
+`RegionalSamplerAdvanced` samples as `RegionalSampler` does, over a range of steps, with the widgets of `KSampler (Advanced)`: `add_noise`, `noise_seed`, `steps`, `start_at_step`, `end_at_step` and `return_with_leftover_noise`. `overlap_factor`, `restore_latent` and the three `additional_` widgets work as in `RegionalSampler`.
+
+* It has no base only stage, no `denoise` and no second seed. Every step from `start_at_step` on is a regional step.
+* Give it a latent that another sampler has started. Run the first steps on the whole picture with `KSampler (Advanced/pipe)` and `return_with_leftover_noise` enabled, then continue with `RegionalSamplerAdvanced` with `add_noise` disabled.
+    * With `add_noise` enabled on an empty latent, the picture comes out flat and blurry in V9.4, and the base prompt hardly shows.
+* To finish the picture with one prompt, stop at an `end_at_step` with `return_with_leftover_noise` enabled, and sample the rest with `KSampler (Advanced/pipe)` and `add_noise` disabled.
+* The last step of the range is sampled in the base region only, and with `restore_latent` enabled its result is dropped. So the regions stop one step early: the latent it returns has the noise level of step `end_at_step` - 1.
+
+[![RegionalSamplerAdvanced between two KSampler (Advanced/pipe) nodes](../workflow/regional-sampler-advanced.png)](../workflow/regional-sampler-advanced.png)
+
+* The masks, prompts and providers are those of [regional prompts](#regional-prompts). All three samplers take 25 steps with seed 5.
+* The first `KSampler (Advanced/pipe)` samples steps 0 to 2 with the base prompt on the whole picture and returns the latent with the noise that is left.
+* `RegionalSamplerAdvanced` samples steps 2 to 22 in the regions, with `add_noise` disabled and `return_with_leftover_noise` enabled.
+* The second `KSampler (Advanced/pipe)` takes the pipe of the first and samples from step 21, one step before the `end_at_step` of `RegionalSamplerAdvanced`, to the end, with `add_noise` disabled. The last steps run with the base prompt alone.
+* The result is nearly the same picture as in [regional prompts](#regional-prompts), which uses the same seed and 2 base only steps: the pink jacket, the green tie and the yellow pleated skirt.
 
 
 ## Samplers that draw their own noise
@@ -70,63 +188,43 @@ Samplers such as `euler_ancestral`, `dpmpp_2s_ancestral` and `lcm` add new noise
 * Since V9.1.1, such a sampler gets a seed of its own for each step, and the latent outside its mask is put back after the step. These samplers can be used in `KSamplerAdvancedProvider` like any other.
 * Samplers without noise, such as `euler` or `dpmpp_2m`, and the `..._sde` samplers are sampled as before. Their results do not change.
 
-The workflow below is the workflow of [regional prompts](#regional-prompts) with `euler_ancestral` in every `KSamplerAdvancedProvider`.
+The workflow below is the workflow of [regional prompts](#regional-prompts) with `euler_ancestral` in every `KSamplerAdvancedProvider` and in the `KSampler (pipe)`.
 
 [![Regional sampling with euler_ancestral](../workflow/regionalsampling-ancestral.png)](../workflow/regionalsampling-ancestral.png)
 
-
-## regional prompts
-
-The basic composition of regional prompts in the Impact Pack is as follows:
-
-![sample1](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/workflow/regionalsampling.png)
-
-* The four `Load Image` nodes of this workflow load the masks [rp-mask1.png](../images/rp-mask1.png), [rp-mask2.png](../images/rp-mask2.png), [rp-mask3.png](../images/rp-mask3.png) and [rp-mask4.png](../images/rp-mask4.png). The mask of a region is the area that was painted in the mask editor, which the file keeps as transparency. Put the files into `ComfyUI/input`, or paint your own masks.
-
-
-The Inspire Pack provides a node that integrates various stages of regional prompts creation, making it easy to set up regions.
-
-![sample1-inspire](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Inspire-Pack/workflow/regional-sampling.png)
-
-
-## img2img
-
-![sample2](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/workflow/regional-sampler-img2img.png)
-
-
-## sigma factor
-
-`sigma_factor` is a function that adjusts the denoise amount set for each region.
-
-denoise, steps, and scheduler determine what is called a noise schedule, sigma. The noise scheduler is the amount of denoise at each step.
-`sigma_factor` is multiplied by the amount of denoise at each step to change the denoise amount.
-
-* 1.0: No effect
-* Less than 1.0: Decreases denoise, resulting in lower denoise than the Regional Sampler
-* More than 1.0: Increases denoise, resulting in higher denoise than the Regional Sampler
-
-![sample3](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/workflow/regional-sampler-img2img-sigma_factor.png)
+* `RegionalSampler`, on the right, returns a picture, not noise: the girl wears the pink jacket, the dark green tie and the yellow pleated skirt, among the tables and chairs of the cafe.
+* `KSampler (pipe)`, on the left, with all colors in one prompt mixes them up: the jacket comes out yellow, the tie pink and the skirt pale green.
 
 
 ## regional lora
 
-If you apply lora separately to the model of the basic_pipe that is applied to each Regional Prompt, you can use a separate lora for each region.
+If you apply a LoRA to the model of the basic pipe of one region only, the LoRA works in that region only. Encode the prompt of that region with the CLIP of the LoRA as well, so that its trigger word means what the LoRA learned.
 
-![sample4](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/workflow/regional-loras.png)
+[![The same picture with the checkpoint alone, with a LoRA on the whole picture, and with the LoRA on the dress only](../workflow/regional-loras.png)](../workflow/regional-loras.png)
 
-* This workflow loads the mask [rp-mask5.png](../images/rp-mask5.png).
+* The workflow makes one picture three times with the same seed: with the checkpoint alone, with a LoRA on the whole picture, and with the LoRA in one region.
+* The LoRA is `ElementalMagicAIv2-000008`, an SD1.5 LoRA that draws things of fire when the prompt holds its trigger word `firemagicai`. `Load LoRA` (`LoraLoader`) applies it to the model and the CLIP of the checkpoint.
+* **1. The checkpoint alone.** `KSampler (pipe)` samples the base prompt with the pipe of the checkpoint: a young woman in a long white dress in a dark forest.
+* **2. The LoRA on the whole picture.** `Edit BasicPipe` puts the model and the CLIP of the LoRA into the pipe, with the base prompt and the trigger word. The LoRA changes all of the picture: the woman stands further away, her dress glows, and veils of light rise around her.
+* **3. Regional LoRA.** `RegionalSampler` takes the pipe of the checkpoint for its base sampler, so the picture starts as the first one.
+  * `Mask Rect Area (Advanced)` covers the dress: a rectangle of 384x438 at x 64, y 330 of the 512x768 picture.
+  * A second `Edit BasicPipe` takes the pipe of the LoRA and the prompt of the region, a dress made of fire with the trigger word. It goes through `KSamplerAdvancedProvider` to the `RegionalPrompt` of the mask.
+  * The dress becomes a bodice of glowing copper with flames at its edges and a skirt of blue fire. The woman, her pose and the forest are those of the first picture, lit by the fire.
+* Look at the picture of the checkpoint alone before you place the mask. The region has to lie where the base prompt draws the thing that the LoRA changes.
+* The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`. All three sample 25 steps with `dpmpp_2m` and `karras` at `cfg` 6, and `RegionalSampler` has `base_only_steps` 5.
 
 
 ## regional prompt with ControlNet
 
 A ControlNet fixes the composition of the whole picture, so that each region is sampled where its prompt belongs.
 
-* The ControlNet is part of the conditioning. Put ComfyUI's `Apply ControlNet` between the prompt and the `ToBasicPipe` of every sampler: the base sampler and the sampler of each region.
+* The ControlNet is part of the conditioning. Put ComfyUI's `Apply ControlNet` between the prompt and the pipe of every sampler: the `ToBasicPipe` of the base sampler and the `Edit BasicPipe` of each region.
 * Give all of them the same ControlNet image, made for the whole picture. Each sampler works on the whole latent and keeps the part inside its mask.
 * A region whose conditioning has no ControlNet is sampled without one, also when the base sampler has it.
 
 [![Regional prompts with one ControlNet for the whole picture](../workflow/regional-sampler-controlnet.png)](../workflow/regional-sampler-controlnet.png)
 
-* `Canny` makes the ControlNet image from the [example image](../images/sam-two-people.png). The three `Apply ControlNet` nodes give it to the base prompt and to the prompts of the left and the right half.
-* The two masks are the halves of the picture. `overlap_factor` lets the base sampler work across their border.
-
+* `Upscale Image By` scales the 1024x576 [example image](../images/sam-two-people.png) 1.5 times, to 1536x864, the size of the latent. Put the image into `ComfyUI/input`. `Detect Edges (Canny)` makes the ControlNet image from it. The three `Apply ControlNet` nodes give the ControlNet image to the base prompt and to the prompts of the man and the woman, with `strength` 0.8.
+* The two masks cover the man and the woman. The base sampler samples the park around them.
+* The result keeps the pose, the path and the trees of the example image. The man has a beard and a red leather jacket, the woman blonde hair and a blue blouse.
+* The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`, the ControlNet `control_v11p_sd15_canny_fp16.safetensors`. `RegionalSampler` samples 25 steps with `dpmpp_2m` and `karras`, `base_only_steps` 3.

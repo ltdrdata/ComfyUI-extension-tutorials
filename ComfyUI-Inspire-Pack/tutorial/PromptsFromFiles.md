@@ -148,7 +148,6 @@ my_prompts:
 * A prompt without `name:` gets the full path of its file on your disk as its name. Give each prompt a `name:` line when the name goes into `filename_prefix`: `Save Image` does not take a full path. See [Other errors](#other-errors).
 * With `reload` set to `if file changed`, the node reads the files at every run.
 * `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files. With `load_cap` 0, `remaining_count` is `False`.
-* [List Bridge](../../ComfyUI-Impact-Pack/tutorial/lists.md#list-bridge) in the tutorial of the Impact Pack shows a workflow with this node.
 
 ## Unzip Prompt and Zip Prompt
 

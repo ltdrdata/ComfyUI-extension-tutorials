@@ -7,7 +7,7 @@
 * To use `Tiled Diffusion`, you need shiimizu's [ComfyUI-TiledDiffusion](https://github.com/shiimizu/ComfyUI-TiledDiffusion) extension.
 
 ### Original
-![orignial](extreme-upscale-original.png)
+![orignial](extreme-upscale-original-v2.png)
 
 ### Upscale (x4)
 ![x4](extreme-upscale-x4.png)

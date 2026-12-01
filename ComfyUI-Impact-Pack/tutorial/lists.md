@@ -10,7 +10,7 @@ Several images, masks or other values can travel along one link in two forms: as
   * The items of a list can differ in size. A list can hold values of any type, such as conditionings, strings or `SEGS`.
   * When a node gets two lists of different lengths, it runs as often as the longer list has items. The shorter list repeats its last item.
   * A single value counts as a list of one item, so it goes with every item of a list.
-* Some nodes take a whole list in one run: `Image List to Image Batch`, `Mask List to Mask Batch`, `Select Nth Item (Any list)`, `List Bridge`, `String List to String`, and the SEGS nodes `Assemble (SEGS)`, `Decompose (SEGS list)` and `Assemble (SEGS list)`.
+* Some nodes take a whole list in one run: `Image List to Image Batch`, `Mask List to Mask Batch`, `Select Nth Item (Any list)`, `String List to String`, and the SEGS nodes `Assemble (SEGS)`, `Decompose (SEGS list)` and `Assemble (SEGS list)`.
 * [Batching with Detailer](batching-detailer.md) explains which Detailer nodes take a batch, and how to give the others a list.
 
 ## Making a list or a batch
@@ -30,6 +30,19 @@ Several images, masks or other values can travel along one link in two forms: as
 * `Select Nth Item (Any list)` with `index` -1 takes the last image of the list. The batch is a single item, so on the batch the node returns the whole batch.
 * The example images are [sam-two-people.png](../images/sam-two-people.png) and [combination-original.png](../images/combination-original.png).
 
+[![The people of two photos cut out, as lists and as batches](../workflow/make-mask-list-batch.png)](../workflow/make-mask-list-batch.png)
+
+* The two images of the example above each go through `SEGM Detector (combined)` with `segm/person_yolov8m-seg.pt`, which gives the mask of the people, and `InvertMask`, which turns it into the mask of the background.
+* `Join Image with Alpha` makes the masked part of an image transparent, so each result holds the people of its image without the background.
+* With `Make Image List` and `Make Mask List`, `Join Image with Alpha` runs once for each pair, and each cut-out keeps the size of its image.
+* With `Make Image Batch` and `Make Mask Batch`, it runs once on the two batches. The second image and its mask are cropped and scaled to 1024x576 in the same way, so the mask still fits the image: the second cut-out loses its top and bottom edges, and its people come out larger.
+
+[![Make List (Any) with three prompts, a picture for each](../workflow/make-any-list.png)](../workflow/make-any-list.png)
+
+* `Make List (Any)` gets three prompts from ComfyUI's `Text` nodes and gives them as a list of strings. A fourth input `value4` waits for the next link.
+* `CLIP Text Encode`, `KSampler` and `VAE Decode` run once for each item, and the preview shows a picture for each prompt: a lighthouse on a rocky island, a wooden cabin in a snowy forest, and a sailboat at sunset.
+* The checkpoint is `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`.
+
 ## Converting between list and batch
 
 * `Image Batch to Image List` (`ImpactImageBatchToImageList`) splits a batch into a list of single images.
@@ -40,10 +53,22 @@ Several images, masks or other values can travel along one link in two forms: as
 
 [![Two batches of different sizes in one list](../workflow/multibatch.png)](../workflow/multibatch.png)
 
-* Two samplers make a batch of two images each, one sampler at 512x768 and the other at 768x512.
-* `Image Batch to Image List` turns each batch into a list, and `Make Image List` puts both lists into one list of four images.
-* `FaceDetailer (pipe)` then runs once for each image, at the size of that image.
-* The two `MAKE_BASIC_PIPE` nodes are group nodes with a checkpoint and two prompts each. Select checkpoints that you have.
+* Two `KSampler (pipe)` nodes sample a batch of two images each from the same pipe, one at 512x768 and the other at 768x512: a young man and a young woman on a bench in a city street.
+* `Image Batch to Image List` turns each batch into a list of two, and `Make Image List` puts both lists into one list of four images.
+  * `Make Image List` takes no whole list. It runs once for each pair of items, so the list holds the images in the order 512x768, 768x512, 512x768, 768x512.
+* `FaceDetailer (pipe)` then runs once for each image, at the size of that image, and refines the small faces. Its detailer pipe is the same basic pipe with the face detector, made by `BasicPipe -> DetailerPipe`.
+* The model is `epicrealism_naturalSinRC1VAE` (an SD1.5 fine-tune).
+
+[![Image List to Image Batch on the faces of two photos](../workflow/image-list-to-batch.png)](../workflow/image-list-to-batch.png)
+
+* `Make Image List` puts two photos of different sizes into a list. `BBOX Detector (SEGS)` and `SEGSToImageList` run once for each photo and give one list with a crop of each face, each at its own size.
+* `Image List to Image Batch` joins the crops into one batch. Every crop is cropped and scaled to the size of the first.
+* The example images are [sam-two-people.png](../images/sam-two-people.png) and [combination-original.png](../images/combination-original.png).
+
+[![Dilate Mask on each mask of a batch](../workflow/dilate-mask-each.png)](../workflow/dilate-mask-each.png)
+
+* `SAMDetector (segmented)` returns in `batch_masks` a batch with the mask of each face. [Dilate Mask](masks.md#dilate-mask) takes one mask, so `Mask Batch to Mask List` turns the batch into a list of two masks first.
+* `Dilate Mask` runs once for each mask. `Mask List to Mask Batch` joins the two grown masks into a batch again.
 
 ## Select Nth Item (Any list)
 
@@ -54,19 +79,11 @@ Several images, masks or other values can travel along one link in two forms: as
 * A batch is a single item, so the node returns the whole batch. To take one image out of a batch, convert it with `Image Batch to Image List` first, or use ComfyUI's `Get Image from Batch`.
 * The result is a single value, and the nodes after it run once.
 
-## List Bridge
+[![Select Nth Item (Any list) on a list of faces](../workflow/select-nth-item.png)](../workflow/select-nth-item.png)
 
-`List Bridge` (`ImpactListBridge`) passes a list on unchanged.
-
-* It takes the whole list in one run and returns it as a list. It takes any type.
-* It collects the list before it passes it on, so the part of the workflow before it has finished for every item when the next node starts.
-
-[![List Bridge between a list of prompts and a sampler](../workflow/ListBridge.png)](../workflow/ListBridge.png)
-
-* `Load Prompts From Dir (Inspire)` and `Unzip Prompt (Inspire)` of the [Inspire Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) read a list of prompts from files.
-* `CLIP Text Encode (Prompt)` runs once for each prompt. `List Bridge` collects the conditionings and gives them to `ToBasicPipe` as a list.
-* `KSampler (pipe)` then samples once for each prompt.
-* The workflow uses a FLUX.1 model, with `Negative Cond Placeholder` in place of a negative prompt.
+* `SEGSToImageList` gives a list with a crop of each face that `BBOX Detector (SEGS)` finds.
+* With `index` 0, `Select Nth Item (Any list)` returns the first crop, the woman. With `index` -1 it returns the last, the man.
+* The example image is [sam-two-people.png](../images/sam-two-people.png).
 
 ## Lists from SEGS
 
@@ -93,7 +110,9 @@ Several images, masks or other values can travel along one link in two forms: as
 * `Concat Conditionings` uses only the first entry of each further input. When an input has more, the rest is dropped with a warning in the log.
 * With one input connected, both nodes return it unchanged.
 
-[![Combine Conditionings and Concat Conditionings](../workflow/combine-concat-conditionings.png)](../workflow/combine-concat-conditionings.png)
+[![Combine Conditionings with three prompts, and Concat Conditionings adding a fourth to each](../workflow/combine-concat-conditionings.png)](../workflow/combine-concat-conditionings.png)
 
-* The same two prompts, an apple and a car, go to both nodes. Both samplers use the same seed.
-* After `Combine Conditionings` the sampler gets the two prompts as two entries. After `Concat Conditionings` it gets one prompt that holds both.
+* `Prompt 1` is the whole room: `photo of a cozy living room with two armchairs, white walls, wooden floor`. ComfyUI's `Conditioning (Set Area)` gives `Prompt 2`, `a red velvet armchair`, the left half of the picture, and `Prompt 3`, `a blue velvet armchair`, the right half.
+* `Combine Conditionings` joins the three into one conditioning of three entries, and each entry keeps its area: the red armchair stands on the left, the blue one on the right.
+* `Concat Conditionings` appends `Prompt 4`, `at night, dark room lit by a warm floor lamp`, to every entry of that conditioning. The areas come from `conditioning1` and stay: the red armchair is still on the left and the blue one on the right, now in a dark room at night, lit by floor lamps.
+* Both samplers use the same seed. The model is `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, with 28 steps of `dpmpp_2m_sde` and `karras`.

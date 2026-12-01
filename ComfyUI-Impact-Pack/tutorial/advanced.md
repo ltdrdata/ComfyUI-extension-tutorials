@@ -1,25 +1,29 @@
 # Basic auto face detection and refine example.
 
-![workflow](advanced-simple-workflow.png)
-![original](advanced-simple-original.png) ![refined](advanced-simple-refined.png)
-* You can load models for **BBOX\_MODEL** or **SEGM\_MODEL** using ```MMDetDetectorProvider```. If you load a bbox model, only **BBOX_MODEL** is valid in the output, and if you load a segm model, only **SEGM_MODEL** is valid.
-   * Currently, Impact Pack is providing the more sophisticated **SAM model** instead of the **SEGM_MODEL** for silhouette extraction.
+This page is archived. For the same job take `FaceDetailer`, which detects and refines in one node, as [Detailers](detailers.md#facedetailer--facedetailer-pipe) shows. [Detectors](detectors.md) and [Detailers](detailers.md) explain every option.
 
-* The default downloaded bbox model currently only detects the face area as a rectangle, and the segm model detects the silhouette of a person.
-* The difference between ```BBOX Detector (Combine)``` and ```BBOX Detector (SEGS)``` is that the former outputs a single mask by combining all detected bboxes, and the latter outputs **SEGS** consisting of various information, including the cropped image, mask pattern, crop position, and confidence, for each detection. **SEGS** can be used in other ...ForEach nodes.
+[![DetailerDebug (SEGS/pipe) with noise_mask disabled and enabled](../workflow/advanced-simple.png)](../workflow/advanced-simple.png)
 
-* The "noise_mask" option determines whether to add noise only to the masked area when generating an image using "KSampler". If enabled, denoising will not be applied outside the masked area, which can result in a safer generation with stronger denoising, but it may not always produce good results. The middle image shows the result when the "noise_mask" option is disabled, and the image on the right shows the result when the "noise_mask" option is enabled.
+* `UltralyticsDetectorProvider` of the [Impact Subpack](https://github.com/ltdrdata/ComfyUI-Impact-Subpack) loads a detection model. A `bbox/` model gives a `BBOX_DETECTOR` only. A `segm/` model gives a `SEGM_DETECTOR` as well.
+  * `bbox/face_yolov8m.pt` finds faces as boxes. `segm/person_yolov8m-seg.pt` finds the silhouettes of people.
+  * A SAM model cuts the box of each detection to the silhouette inside it, more exactly than a SEGM model. See [Detectors](detectors.md#sam-detector).
+* `BBOX Detector (combined)` returns all detections as one mask. `BBOX Detector (SEGS)` returns `SEGS`: for each detection its crop, its mask, its crop region, its confidence and its label. The Detailer nodes take `SEGS`.
+* `noise_mask` decides what the Detailer samples. Enabled, it samples only the mask of each detection and keeps the rest of the crop. Disabled, it samples the whole crop region, and only the masked part is pasted back.
+* In the workflow, epiCRealism makes a photo of a woman in a black suit holding a book in an office at 512x768, and `Upscale Image By` makes it twice as large. `BBOX Detector (SEGS)` finds her face.
+* Two `DetailerDebug (SEGS/pipe)` nodes refine it with `denoise` 0.6, one with `noise_mask` disabled and one with it enabled. They take the checkpoint and the prompts from the `basic_pipe` that `KSampler (pipe)` passes on. `DetailerDebug (SEGS/pipe)` is `Detailer (SEGS/pipe)` with outputs for the crops.
+* `cropped` shows the crop before. `cropped_refined` shows the crop as it was sampled. With `noise_mask` disabled, the whole crop is new: the wall behind her, her hair and her blouse change too. With it enabled, only the box of the face is new. Both paste back only the box.
+* The large preview shows the result with `noise_mask` enabled.
 
-* Detector Node
-    * **threshold**: Detect only those object whose recognized confidence is above this set value.
-    * **dilation**: Expand the detected mask area.
-    * **crop_factor**: Determine how many times the surrounding area should be included in the detail recovery process based on the detected mask area. If this value is small, the restoration may not work well because the surrounding context cannot be known.
-  
-* Detailer Node
-    * **guide_size**: This feature attempt detail recovery only when the size of the detected mask is smaller than this value. If the size is larger, this feature increase the resolution and attempt detail recovery.
-    * **guide_size_for**: This parameter determines whether guide_size is used based on the size of the detected face (bbox) or the size of the crop area that includes the face and is broadly cropped by crop_factor.
-    * **max_size**: The guide_size increases the scale so that the shorter side reaches the guide_size. For masks with elongated shapes, this can cause a significant scale up. The max_size limits the maximum size of one side.
-    * **feather**: When compositing the recovered details onto the original image, this feature use a gradient to composite it so that the boundaries are not visible. The thickness of this gradient is determined.
-    * **force_inpaint**: force_inpaint will try to force regeneration even if it is smaller than guide_size . This function is useful when you simply want to change to another type of prompt other than the function to save details. However, in this case, upscale is forcibly fixed to 1.
-    * **noise_mask**: The decision to limit the area to be regenerated using KSampler with a mask depends on whether the noise_mask is enabled or disabled. When noise_mask is enabled, only the masked area of the image is regenerated, whereas when it is disabled, the image generation occurs for the entire cropped area, with only the mask area being cut and pasted.
-    * This feature adopt the properties of KSampler because this feature use it to recover details.
+* Detector node
+    * **threshold**: a detection whose confidence is lower is left out.
+    * **dilation**: grows the mask of each detection.
+    * **crop_factor**: the crop region is this many times as large as the box of the detection. With a small value the Detailer sees little of the surroundings, and the result can fit them badly.
+
+* Detailer node
+    * **guide_size**: the Detailer enlarges each crop until the shorter side of the box (or of the crop region) reaches this size, samples it there and scales it back.
+    * **guide_size_for**: whether `guide_size` applies to the box of the detection (`bbox`) or to the crop region around it (`crop_region`).
+    * **max_size**: the longer side of the enlarged crop is at most this size. It keeps a long, thin box from being enlarged too much.
+    * **feather**: blurs the edge of the mask with which the refined crop is pasted back, so the edge does not show. The value is the width of the blur.
+    * **force_inpaint**: when it is off, a detection whose box is already as large as `guide_size` is skipped. When it is on, such a detection is refined at its own size, without enlarging it. It is useful when the aim is to change the area with another prompt rather than to add detail.
+    * **noise_mask**: see above.
+    * The other options are those of `KSampler`, which the Detailer uses to sample each crop.

@@ -1,32 +1,31 @@
 ## Batching with Detailer
 
-All Detailer nodes, except for `FaceDetailer` and `Detailer For AnimateDiff`, do not allow image batch inputs. Because `SEGS` is already representing multiple parts within a single image, turning images into batches can lead to confusion. Therefore, we recommend handling this explicitly through List conversion.
-* FaceDetailer internally handles SEGS only, so it has allowed batches since V4.50.
+A batch holds several images in one value, and a node gets the whole batch in one run. A list holds separate values, and a node runs once for each of them. [Lists and batches](lists.md#a-list-or-a-batch) explains both. A `SEGS` belongs to one image, so most Detailer nodes take one image at a time. Turn a batch into a list, and such a node runs once for each image.
 
-This tutorial explains how to convert Batch to List and List to Batch.
+* These nodes stop with the error `does not allow image batches` on a batch of more than one image: `Detailer (SEGS)`, `Detailer (SEGS) with auto retry`, `DetailerDebug (SEGS)`, `Detailer (SEGS/pipe)`, `DetailerDebug (SEGS/pipe)`, `MaskDetailer (pipe)` and `SEGSDetailer`. The error links to this page.
+* The detector nodes, such as `BBOX Detector (SEGS)`, take one image as well ([Detectors](detectors.md#bbox-detector-segs-and-segm-detector-segs)).
+* `FaceDetailer` and `FaceDetailer (pipe)` take a batch. They detect and refine each image on its own, with `seed` plus the place of the image in the batch, and return a batch. A warning in the log says that they are not meant for video.
+* `Detailer For Video (SEGS/pipe)` and `SEGSDetailer For Video (SEGS/pipe)` take a batch as the frames of one video ([Detailers for video](detailers.md#detailers-for-video)).
 
 ### Rebatch Latents
 
-* Batch processing can only be applied to the latent space and cannot be applied to the pixel image targeted by the detailer.
-
-* You can use the **Rebatch Latents** node to remove separate latent images from their batches.
-
-* Once the latent image is passed through the **Rebatch Latents** node, no batch processing can be done. Putting the node directly before **VAE Decode** will allow your primary samplers to run with batched latents and will only unbatch them before VAE decoding.
-
-* Use a **batch_size** of 1 to obtain unbatched latents.
-
-![workflow](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/batching-detailer.png)
-
+* ComfyUI's `Rebatch Latents` with `batch_size` 1 splits a batch of latents into a list of single latents.
+* Put it right before `VAE Decode`. The sampler still samples the whole batch at once, and `VAE Decode` runs once for each latent and gives a list of images.
+* Every node after it runs once for each image.
 
 ### Image Batch to Image List
 
-* If you want to maintain as many batches as possible during the latent stage, you can convert the output, which is turned into an image through VAE Decode, into a format that FaceDetailer can handle using ImageBatchToImageList, just before the input to FaceDetailer.
+* `Image Batch to Image List` (`ImpactImageBatchToImageList`) splits a batch of images into a list. Put it after `VAE Decode`, just before the detector and the Detailer.
 
-![workflow2](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/imagebatch_to_imagelist.png)
+[![A batch of two pictures through a detector and DetailerDebug (SEGS/pipe)](../workflow/batching-detailer.png)](../workflow/batching-detailer.png)
+
+* `KSampler (pipe)` samples a batch of two pictures with epiCRealism (an SD1.5 fine-tune): a man in a grey suit and a woman in a white summer dress walking on a park path, at 768x512. `Upscale Image (using Model)` with `RealESRGAN_x2.pth` makes both twice as large, and `Image Batch to Image List` turns the batch into a list of two images.
+* `BBOX Detector (SEGS)` and `DetailerDebug (SEGS/pipe)` then run once for each picture. The detector finds the faces of that picture only, and the Detailer refines them in it with `denoise` 0.5.
+* The crop outputs of the two runs form one list: `cropped` holds the four faces of both pictures before, `cropped_refined` the same faces after. The faces, rough and blurred at this size, come out sharp, with clean eyes and mouths.
+* `Image List to Image Batch` joins the two refined pictures into one batch again, which the large preview shows.
 
 
 ## Image List to Image Batch
 
-* When you need to convert post-processed images, which have been converted into a list, back into a batch for handling, you can use the `Image List to Image Batch` node to convert them back into batch images and work with them using tools like the detailer.
-
-![workflow3](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/imagelist_to_imagebatch.jpg)
+* `Image List to Image Batch` joins the items of a list into one batch, for a node that wants a batch, such as one that saves an animation.
+* An image of another size than the first is cropped and scaled to the size of the first. See [Lists and batches](lists.md#converting-between-list-and-batch).
