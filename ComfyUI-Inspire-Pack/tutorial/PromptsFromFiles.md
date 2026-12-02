@@ -1,26 +1,26 @@
 # Prompts from files
 
-`Load Prompts From File (Inspire)`, `Load Prompts From Dir (Inspire)` and `Load Single Prompt From File (Inspire)` read prompts from text files. Each prompt has a positive text, a negative text and a name, and the nodes after the loader run once for each prompt.
+`Load Prompts From File (Inspire)`, `Load Prompts From Dir (Inspire)` and `Load Single Prompt From File (Inspire)` read prompts from text files. Each prompt has a positive text, a negative text and a name, and the nodes after the loader run once for each prompt. `Unzip Prompt (Inspire)` takes a prompt apart, `Zip Prompt (Inspire)` puts one together, and `Bind [ImageList, PromptList] (Inspire)` gives each picture of a list its own prompt.
 
 ## The smallest example
 
 1. Make a text file with this text and save it as `fruit.txt`, in UTF-8.
    ```text
-   positive: a red apple on a wooden table, photo
-   negative: blurry, text, watermark
+   positive: photo of a red apple on a rustic wooden table, soft window light
+   negative: blurry, lowres, text, watermark
    name: apple
    ---
-   positive: a yellow banana on a wooden table, photo
-   negative: blurry, text, watermark
+   positive: photo of a yellow banana on a rustic wooden table, soft window light
+   negative: blurry, lowres, text, watermark
    name: banana
    ---
-   positive: a bunch of purple grapes on a wooden table, photo
-   negative: blurry, text, watermark
+   positive: photo of a bunch of purple grapes on a rustic wooden table, soft window light
+   negative: blurry, lowres, text, watermark
    name: grapes
    ```
 2. Put the file into the `prompts` folder of the Inspire Pack: `ComfyUI/custom_nodes/ComfyUI-Inspire-Pack/prompts/fruit.txt`. Use the name of the pack's folder on your disk, such as `comfyui-inspire-pack`.
 3. When ComfyUI is open, press `R` on the canvas, so that the nodes list the new file.
-4. Save the picture below and drag the file onto the canvas. The workflow uses the SD1.5 checkpoint `v1-5-pruned-emaonly-fp16.safetensors`. Select a checkpoint that you have.
+4. Save the picture below and drag the file onto the canvas. The workflow uses the SDXL checkpoint `juggernautXL_juggernautX.safetensors` (Juggernaut XL) at 1216 x 832, with 30 steps of `dpmpp_2m_sde` and `karras`. Select a checkpoint that you have. For an SD1.5 checkpoint, set `Empty Latent Image` to 768 x 512.
 5. Click **Run**.
 
 [![Three prompts from a file](../workflow/prompts-from-file.png)](../workflow/prompts-from-file.png)
@@ -30,6 +30,7 @@
 * The two `CLIP Text Encode (Prompt)` nodes, `KSampler`, `VAE Decode` and `Save Image` run once for each prompt. A list runs the next node once for each item: see [Lists and batches](../../ComfyUI-Impact-Pack/tutorial/lists.md#a-list-or-a-batch).
 * `name` goes into `filename_prefix` of `Save Image`. The pictures are saved as `apple_00001_.png`, `banana_00001_.png` and `grapes_00001_.png` in the `output` folder.
 * All three pictures use the same seed.
+* `Save Image` shows the pictures in the order of the file: an apple, a banana and a bunch of grapes, each on a rustic wooden table.
 
 ## The form of a prompt file
 
@@ -38,7 +39,7 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 * `positive:` starts the positive text, `negative:` the negative text and `name:` the name of the prompt.
 * A line that holds only dashes, such as `---`, separates two prompts. One dash is enough. Spaces around the dashes and empty lines around the line do not matter.
 * Each part can be left out. A missing `positive:` or `negative:` gives an empty text.
-* A missing `name:` gives the name of the file as the `prompt_file` widget shows it, such as `fruit.txt` or `example/prompt1.txt`.
+* A missing `name:` gives the name of the file as the `prompt_file` widget shows it, such as `fruit.txt` or `example/prompt1.txt`. `Load Prompts From Dir (Inspire)` gives the full path of the file instead: see [Load Prompts From Dir](#load-prompts-from-dir).
 * The parts can come in any order.
 * A text can run over several lines. The line breaks stay in the text.
 * The keys can be in any letter case: `Positive:` and `POSITIVE:` work too.
@@ -46,6 +47,8 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 * A prompt must start with a key. A prompt that starts with any other line is skipped, and the log of ComfyUI shows `invalid prompt format`.
 * There are no comment lines. A line that starts with `#` or `//` skips the prompt when it is the first line, and becomes part of the text in any other place.
 * A key starts a new part wherever it stands, also in the middle of a line. `positive: a sign that says negative: no entry` gives the positive text `a sign that says` and the negative text `no entry`.
+* This holds inside a word too. `positive: a cat with a username: tag` gives the positive text `a cat with a user` and the name `tag`.
+* A line of dashes at the very end of the file, with no line end after it, does not separate. It stays in the text of the last prompt.
 * When a prompt has the same key twice, the last one counts.
 * Save the file as UTF-8. A byte order mark at the start of the file and Windows line ends work.
 * The name of the file must end in `.txt`, in lower case.
@@ -53,22 +56,22 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 This file shows the rules.
 
 ```text
-positive: a red apple on a wooden table, photo
-negative: blurry, text, watermark
+positive: photo of a red apple on a rustic wooden table, soft window light
+negative: blurry, lowres, text, watermark
 name: apple
 ---
 name: banana
-positive: a yellow banana on a wooden table,
-photo, soft light
+positive: photo of a yellow banana on a rustic wooden table,
+soft window light
 
 -----
 
-POSITIVE: a bunch of purple grapes on a wooden table, photo
+POSITIVE: photo of a bunch of purple grapes on a rustic wooden table, soft window light
 ```
 
 Saved as `rules.txt`, it gives three prompts.
 
-* `apple`: the positive text `a red apple on a wooden table, photo` and the negative text `blurry, text, watermark`.
+* `apple`: the positive text `photo of a red apple on a rustic wooden table, soft window light` and the negative text `blurry, lowres, text, watermark`.
 * `banana`: a positive text of two lines and an empty negative text.
 * `rules.txt`: the positive text of the grapes and an empty negative text.
 
@@ -109,11 +112,16 @@ my_prompts:
 * `load_cap` and `start_index` show on the node. The side panel of the node lists them under **Advanced inputs**.
 * `count` is the number of prompts in the file.
 * `remaining_count` is the number of prompts after the ones returned. With `load_cap` 0 it is 0.
-* A file with five prompts gives these results.
-  * `load_cap` 2, `start_index` 0: prompts 0 and 1, `remaining_count` 3.
-  * `load_cap` 2, `start_index` 2: prompts 2 and 3, `remaining_count` 1.
-  * `load_cap` 2, `start_index` 4: prompt 4, `remaining_count` 0.
-  * `load_cap` 0, `start_index` -1: prompt 4.
+
+[![load_cap and start_index over five prompts](../workflow/prompts-load-cap.png)](../workflow/prompts-load-cap.png)
+
+* `Text (Multiline)` of ComfyUI holds five prompts, named apple, banana, grapes, pear and lemon. It goes into `text_data_opt` of four loaders, so the workflow needs no prompt file of your own. See [Prompts typed in the workflow](#prompts-typed-in-the-workflow).
+* Each `Unzip Prompt (Inspire)` gives the names of the prompts that its loader returns.
+  * `load_cap` 2, `start_index` 0: apple and banana, `remaining_count` 3.
+  * `load_cap` 2, `start_index` 2: grapes and pear, `remaining_count` 1.
+  * `load_cap` 2, `start_index` 4: lemon, `remaining_count` 0.
+  * `load_cap` 0, `start_index` -1: lemon, the last prompt, `remaining_count` 0.
+* `count` is 5 for every setting. The workflow shows it once.
 * A `start_index` of 5 or more gives an empty list, and the next node fails. See [Other errors](#other-errors).
 
 ### Prompts typed in the workflow
@@ -125,6 +133,8 @@ my_prompts:
 * `Text (Multiline)` of ComfyUI holds three prompts and goes into `text_data_opt`.
 * `prompt_file` must still select a file that exists, but its text is not read. A prompt without `name:` gets the name of that file. The workflow selects `example/prompt1.txt`, the example that comes with the pack.
 * The workflow needs no prompt file of your own. It saves `car_00001_.png`, `boat_00001_.png` and `house_00001_.png`.
+* It uses the checkpoint and the settings of the first workflow. `Save Image` shows a red car on a road through green hills, a sailing boat on a calm sea at sunset and a wooden house in a pine forest.
+* An empty text in `text_data_opt` counts as no text: the node reads the file of `prompt_file`.
 * `Load Single Prompt From File (Inspire)` has `text_data_opt` too.
 
 ### Load Single Prompt From File
@@ -136,7 +146,7 @@ my_prompts:
 * `index` 1 selects the second prompt of `fruit.txt`, the banana. The first prompt is 0.
 * The picture is the second picture of the first workflow: the same prompt and the same seed give the same pixels.
 * An `index` past the last prompt selects the last prompt.
-* `index` counts every part between two separator lines. A separator line at the end of the file adds an empty part, so an `index` past the end then selects that empty part, and the node stops with an error.
+* `index` counts every part between two separator lines. A separator line and a line end at the end of the file add an empty part, so an `index` past the end then selects that empty part, and the node stops with an error.
 * The node has no `reload`. It reads the file again only when a widget of the node changes.
 
 ### Load Prompts From Dir
@@ -149,23 +159,92 @@ my_prompts:
 * With `reload` set to `if file changed`, the node reads the files at every run.
 * `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files. With `load_cap` 0, `remaining_count` is `False`.
 
+The workflow below reads a folder `still-life` with three files. Make the folder in the `prompts` folder of the pack, with a subfolder `more`, and save these three files in it, in UTF-8. Then press `R` on the canvas, so that `prompt_dir` lists the folder.
+
+`still-life/fruit.txt`:
+
+```text
+positive: photo of a red apple on a rustic wooden table, soft window light
+negative: blurry, lowres, text, watermark
+name: apple
+---
+positive: photo of a yellow banana on a rustic wooden table, soft window light
+negative: blurry, lowres, text, watermark
+name: banana
+```
+
+`still-life/flowers.txt`:
+
+```text
+positive: photo of red roses in a glass vase on a rustic wooden table, soft window light
+negative: blurry, lowres, text, watermark
+name: roses
+```
+
+`still-life/more/bread.txt`:
+
+```text
+positive: photo of a loaf of bread on a rustic wooden table, soft window light
+negative: blurry, lowres, text, watermark
+name: bread
+```
+
+[![The prompts of three files in one folder](../workflow/prompts-from-dir.png)](../workflow/prompts-from-dir.png)
+
+* `Load Prompts From Dir (Inspire)` reads `flowers.txt`, `fruit.txt` and `more/bread.txt`, in the order of their paths, and returns their four prompts as one list.
+* `Unzip Prompt (Inspire)` gives the name and the positive text of each prompt: roses, apple, banana and bread.
+* `count` is 4. `remaining_count` is `False`, because `load_cap` is 0.
+
 ## Unzip Prompt and Zip Prompt
 
 * The loaders return a `ZIPPED_PROMPT`, which holds the three parts of a prompt.
 * `Unzip Prompt (Inspire)` (`UnzipPrompt //Inspire`) returns the three parts as `positive`, `negative` and `name`.
 * `Zip Prompt (Inspire)` (`ZipPrompt //Inspire`) puts a positive text, a negative text and the optional `name_opt` into one `ZIPPED_PROMPT`. Without `name_opt` the name is empty.
+  * Its inputs take links only, such as from `String` or `Text (Multiline)` of ComfyUI.
+  * Use it to give `Unzip Prompt (Inspire)` or `Bind [ImageList, PromptList] (Inspire)` a prompt that does not come from a file. These two are the only nodes that take a `ZIPPED_PROMPT`.
+  * Given lists of texts, it runs once for each item and returns a list of prompts.
+
+[![Zip Prompt puts three texts into one prompt, and Unzip Prompt takes it apart](../workflow/zip-prompt.png)](../workflow/zip-prompt.png)
+
+* Three `Text` nodes of ComfyUI hold the positive text, the negative text and the name.
+* `Zip Prompt (Inspire)` puts them into one `ZIPPED_PROMPT`. `Unzip Prompt (Inspire)` takes it apart again, and the three previews show the texts that went in.
+
 * `name` can go into `filename_prefix` of `Save Image`, as in the workflows above.
   * A name with a slash saves into a subfolder of `output`: `fruit/banana` gives `output/fruit/banana_00001_.png`.
   * The name of the file, the default, does the same: `example/prompt1.txt` gives `output/example/prompt1.txt_00001_.png`.
+
+## Bind ImageList, PromptList
+
+`Bind [ImageList, PromptList] (Inspire)` (`BindImageListPromptList //Inspire`) pairs a list of pictures with a list of prompts. Use it when each picture of a list goes on to img2img, a Detailer or another node with a prompt of its own.
+
+[![Bind with more pictures than prompts, with fewer, and with a batch](../workflow/bind-image-prompt-list.png)](../workflow/bind-image-prompt-list.png)
+
+* `Text (Multiline)` of ComfyUI holds four prompts. `Load Prompts From File: load_cap 2` reads the first two, and `Load Prompts From File: all 4` reads all four. The workflow needs no prompt file of your own.
+* `Batch Images` of ComfyUI puts a red, a green and a blue square into one batch. `Rebatch Images` with `batch_size` 1 turns the batch into a list of three pictures.
+* `Bind: 3 images, 2 prompts`: the red square gets `a red apple` and the green square `a green leaf`. The blue square has no prompt, so it gets `default_positive`, `a blue sky`, and `default_negative`, `text, watermark`.
+* `Bind: 3 images, 4 prompts`: the three squares get the first three prompts. `a yellow lemon` has no picture and is dropped.
+* `Bind: a batch of 3 images, 2 prompts`: the node counts a batch as one picture. The batch gets `a red apple`, and `a green leaf` is dropped.
+* The image previews of the batch and of the list show the same three squares. The difference is in `positive`: one prompt for the batch, three for the list.
+
+What the node takes and returns:
+
+* `images` takes a list of pictures. Turn a batch into a list first, with `Rebatch Images` and `batch_size` 1, or with [Image Batch to Image List](../../ComfyUI-Impact-Pack/tutorial/lists.md#converting-between-list-and-batch) of the Impact Pack.
+* `zipped_prompts` takes the list of a loader, or prompts made with `Zip Prompt (Inspire)`.
+* `image`, `positive` and `negative` are lists with one item for each picture. The pictures come out unchanged.
+* Link `image` to `VAE Encode` and `positive` and `negative` to two `CLIP Text Encode (Prompt)` nodes. The nodes after them run once for each picture, each picture with its own prompt. See [Lists and batches](../../ComfyUI-Impact-Pack/tutorial/lists.md#a-list-or-a-batch).
+* `default_positive` and `default_negative` are used only when there are more pictures than prompts.
+* `prompt_label` gives nothing: the node returns only `image`, `positive` and `negative`, and the name of a prompt is lost. Leave `prompt_label` unlinked.
+  * A link to `prompt_label` stops the run at the node with `list index out of range`.
+  * When the node already ran without that link, a run with the link never ends, and no later run starts until you start ComfyUI again.
 
 ## A file with one prompt per line
 
 A file that holds one prompt on each line has no prompt in the form.
 
 ```text
-a red apple on a wooden table, photo
-a yellow banana on a wooden table, photo
-a bunch of purple grapes on a wooden table, photo
+photo of a red apple on a rustic wooden table, soft window light
+photo of a yellow banana on a rustic wooden table, soft window light
+photo of a bunch of purple grapes on a rustic wooden table, soft window light
 ```
 
 * **Run** stops at the loader. The page shows `Load Prompts From File (Inspire) failed`, and **View details** shows the message.
@@ -174,11 +253,11 @@ a bunch of purple grapes on a wooden table, photo
   ```
 * Put `positive:` before each prompt and a line of `---` between them.
   ```text
-  positive: a red apple on a wooden table, photo
+  positive: photo of a red apple on a rustic wooden table, soft window light
   ---
-  positive: a yellow banana on a wooden table, photo
+  positive: photo of a yellow banana on a rustic wooden table, soft window light
   ---
-  positive: a bunch of purple grapes on a wooden table, photo
+  positive: photo of a bunch of purple grapes on a rustic wooden table, soft window light
   ```
 * Each of the three prompts then has an empty negative text and the name of the file.
 * Put the file into the `prompts` folder of the pack, not into the `input` folder of ComfyUI. `example/prompt1.txt` in the list of `prompt_file` is the example of the pack, not a file of the `input` folder.

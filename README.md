@@ -78,14 +78,36 @@ ComfyUI-Impact-Pack provides various features such as detection, detailler, send
 
 * [workflow](ComfyUI-Inspire-Pack/workflow) contains workflows for ComfyUI.
 
-* Tutorials
-  * [Lora Block Weight](ComfyUI-Inspire-Pack/tutorial/LoraBlockWeight.md)
-  * [SEGS ControlNet](ComfyUI-Inspire-Pack/tutorial/SEGSControlNet.md)
-  * [GlobalSeed](ComfyUI-Inspire-Pack/tutorial/GlobalSeed.md)
+* [Node catalog](ComfyUI-Inspire-Pack/tutorial/nodes.md): every node of the pack, with a link to the part of the tutorial that explains it
+
+
+* Sampling and seeds
+  * [Samplers and noise](ComfyUI-Inspire-Pack/tutorial/Samplers.md)
+  * [Global Seed, Seed Logger and Global Sampler](ComfyUI-Inspire-Pack/tutorial/GlobalSeed.md)
+
+
+* Prompts
+  * [Prompts and conditioning](ComfyUI-Inspire-Pack/tutorial/Prompts.md)
   * [Prompts from files](ComfyUI-Inspire-Pack/tutorial/PromptsFromFiles.md)
-  * Load From Dir/File
-  * Regional Prompt Support
-  * KSampler Progress
+
+
+* Regions
+  * [Regional prompts](ComfyUI-Inspire-Pack/tutorial/RegionalPrompts.md)
+  * [Regional adapters](ComfyUI-Inspire-Pack/tutorial/RegionalAdapters.md)
+
+
+* LoRA
+  * [LoRA Block Weight](ComfyUI-Inspire-Pack/tutorial/LoraBlockWeight.md)
+
+
+* Detailing with the Impact Pack
+  * [SEGS ControlNet](ComfyUI-Inspire-Pack/tutorial/SEGSControlNet.md)
+
+
+* Images, lists and cache
+  * [Images and batches](ComfyUI-Inspire-Pack/tutorial/ImagesAndBatches.md)
+  * [Lists and loops](ComfyUI-Inspire-Pack/tutorial/Lists.md)
+  * [Backend cache](ComfyUI-Inspire-Pack/tutorial/BackendCache.md)
 
 
 ## Archived
