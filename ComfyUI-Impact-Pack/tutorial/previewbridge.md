@@ -1,14 +1,61 @@
 # PreviewBridge: Nodes for supporting 'Clipspace' utilization
 
-* The ```PreviewBridge``` node is a node designed to utilize the Clipspace feature. By right-clicking on the node, you can access a context menu where you can choose the ```Copy (Clipspace)``` option to copy to **Clipspace**. You can then edit the copied data using the **MaskEditor** in **Clipspace** and use ```Paste (Clipspace)``` to apply the changes back to the node.
+`Preview Bridge (Image)` (`PreviewBridge`) shows the picture that reaches it and passes it on, together with a mask that you paint on the picture in the MaskEditor of ComfyUI. The mask stays with the node from one run to the next, so the nodes after the bridge can redraw, cut out or detail the painted area.
 
-* Another way to achieve immediate reflection of changes in PreviewBridge is to edit and save changes directly in the MaskEditor using the ```Open in MaskEditor``` option, and then save the changes to the node using the ```Save to node``` button.
+* `Preview Bridge (Latent)` does the same with a latent, and puts the mask on the latent as its noise mask. See [Painting a noise mask](masks.md#painting-a-noise-mask).
+* [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md) makes the mask with the SAM Detector in place of a brush.
+* The [video](https://www.youtube.com/watch?v=O3EjONCS-rU) shows an older version of ComfyUI.
 
-![ContextMenu](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/PreviewBridge-ContextMenu.png)
-![Editor](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/PreviewBridge-Editor.png)
-![Result](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/images/PreviewBridge-Result.png)
+## Painting a mask
 
-* Here is tutorial [video](https://www.youtube.com/watch?v=O3EjONCS-rU).
+1. Click **Run**. The bridge shows the picture. With `block` set to `if_empty_mask`, the nodes after the bridge do not run yet.
+2. Right-click the bridge and choose **Open in MaskEditor | Image Canvas**.
+3. Paint the area with the brush.
+4. Click **Save**. The bridge shows the picture with the painted area.
+5. Click **Run** again. The `MASK` output is the painted area, and the nodes after the bridge run.
+
+* The context menu of the bridge also has **Open in SAM Detector**, which makes the mask with SAM. See [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md).
+* The MaskEditor has a brush, an eraser, and the buttons **Invert**, **Clear**, **Save** and **Cancel**. **Cancel** closes it without a change.
+
+[![The context menu of the bridge](../workflow/preview-bridge-menu.png)](../workflow/preview-bridge-menu.png)
+
+[![The MaskEditor](../workflow/preview-bridge-mask-editor.png)](../workflow/preview-bridge-mask-editor.png)
+
+[![Preview Bridge (Image) with a painted area, redrawn by a second sampler](../workflow/preview-bridge-image.png)](../workflow/preview-bridge-image.png)
+
+* `KSampler (pipe)` makes a rabbit in a red sleigh in a snowy forest, at 896 x 1152 with `SDXL/juggernautXL_juggernautX.safetensors`. The bridge shows it. Its `block` is `if_empty_mask`, so the first run stops there.
+* The ears and the top of the head were painted in the MaskEditor and saved, as above.
+* In the second run, `MaskDetailer (pipe)` takes the picture and the `MASK` of the bridge. It crops the painted area with the space around it (`crop_factor` 3), samples it at a larger size with `denoise` 0.75, and pastes back only the painted area, with a soft edge.
+* `Edit BasicPipe` gives `MaskDetailer (pipe)` the pipe with the prompt `close-up photograph of a rabbit wearing a black gentleman top hat, snowy forest, detailed fur` in place of the first positive. The rabbit now wears a black top hat. The rest of the picture is unchanged.
+* `MaskPreview` shows the painted area.
+* The picture holds the workflow with a bridge that has no mask yet. A run of it stops at the bridge: paint the area and run again.
+
+## The inputs and outputs
+
+* `images`: the picture to show and pass on.
+* `image`: the file that the bridge shows. A new bridge holds `$<node id>-0`, and the bridge sets it after a run and after **Save** in the MaskEditor. Do not edit it.
+* `block`:
+  * `never` (default): the run goes on, also without a mask.
+  * `if_empty_mask`: when the mask is empty, the nodes after the bridge do not run. The run ends without an error. The nodes after the bridge run once a mask is painted.
+* `restore_mask` decides what happens to a saved mask when a new picture reaches the bridge:
+  * `never` (default): the new picture comes with an empty mask.
+  * `always`: the last saved mask is put on every new picture.
+  * `if_same_size`: the last saved mask is put on a new picture of the same size only.
+  * `restore_mask` comes before `block`: a restored mask is not empty, so the run goes on.
+* `alpha_as_mask`: how the alpha channel of an RGBA picture is read. See [RGBA images: alpha_as_mask](#rgba-images-alpha_as_mask).
+* `IMAGE`: the picture.
+* `MASK`: the painted area. Without a mask it is ComfyUI's empty mask, 64 x 64.
+
+## Copy (Clipspace) and Paste (Clipspace)
+
+The context menu of every node with a picture has **Copy (Clipspace)**, and that of the bridge **Paste (Clipspace)**.
+
+* **Copy (Clipspace)** on a node keeps its picture. **Paste (Clipspace)** on the bridge puts that picture into the bridge.
+* The next run passes the pasted picture on in place of the picture at `images`, until a new picture reaches `images`.
+* Copy the result of the nodes after the bridge and paste it into the bridge to edit the same picture again: paint the next area, save, and run.
+
+* In the workflow above, **Copy (Clipspace)** on `the painted area redrawn: a gentleman hat` and **Paste (Clipspace)** on the bridge put the picture with the hat into the bridge. The next run passed that picture on, with an empty mask, ready for the next area.
+* **Paste (Clipspace)** appears in the menu only after a **Copy (Clipspace)**.
 
 ## A Preview Bridge without an image
 

@@ -1,59 +1,59 @@
 # Prompt per Tile Upscale (Highres img2img / I2I)
 
-This workflow is for upscaling a base image by using tiles. The difference to well-known upscaling methods like Ultimate SD Upscale or Multi Diffusion is that we are going to give each tile its individual prompt which helps to avoid hallucinations and improves the quality of the upscale.
+This workflow upscales a picture and then samples it again in tiles. Unlike Ultimate SD Upscale or Multi Diffusion, it gives each tile a prompt of its own, made from what a tagger sees in that tile. A tile then gets no prompt for things it does not show, which keeps the model from painting them into it.
 
 ## Requirements
 
-This tutorial requires the use of an external ComfyUI custom node: https://github.com/pythongosssss/ComfyUI-WD14-Tagger
-
-Please install before running the workflow, otherwise it won't work.
-
-**Remark**: Using control net tile is helpful as well but it is not used in this tutorial and it is not required.
+* The tagger is the `WD14 Tagger` node of [ComfyUI-WD14-Tagger](https://github.com/pythongosssss/ComfyUI-WD14-Tagger) by pythongosssss. Install that pack before you run the workflow. Without it, the two `WD14 Tagger` nodes load as missing nodes and the workflow does not run.
+* All other nodes are nodes of ComfyUI and of the Impact Pack.
+* The workflow loads `SD1.5/noosphere_v42.safetensors`. Select an SD1.5 checkpoint that you have.
+* A tile ControlNet helps as well, but this workflow does not use one.
 
 ## Workflow
 
-![prompt-per-tile](https://github.com/ltdrdata/ComfyUI-extension-tutorials/raw/Main/ComfyUI-Impact-Pack/workflow/prompt-per-tile.png)
+[![Prompt per Tile Upscale](../workflow/prompt-per-tile.png)](../workflow/prompt-per-tile.png)
 
-The idea is to automatically create a wildcard prompt for the SEGS detailer. The purpose is to have a single prompt per tile/SEG which guides the denoising process for each tile.
+The tagger writes a list of tags for each tile. `Wildcard Prompt from String` turns these lists into one wildcard prompt with a label for each tile, and `SEGS Assign (label)` gives each tile its label. The Detailer then samples each tile with the line of its label. [Special Syntax for Detailer Wildcard](ImpactWildcard.md#special-syntax-for-detailer-wildcard) explains labels in a Detailer wildcard.
 
-Detailers in the Impact Pack support a special syntax in the wildcard input which is based on assigning labels to SEGs. You can read more about this [here](https://github.com/ltdrdata/ComfyUI-extension-tutorials/blob/d6559e05557134f22c1136b2d38106016447e84c/ComfyUI-Impact-Pack/tutorial/ImpactWildcard.md#special-syntax-for-detailer-wildcard).
+With a prompt for each tile, the Detailer can use a higher denoise for more new detail, or the same denoise with fewer things painted where they do not belong.
 
-This strategy helps to be able to either increase the denoising strength for added details or protect against hallucinations at the same denoise level.
-
-The [WD14 tagger](https://github.com/pythongosssss/ComfyUI-WD14-Tagger) from pythongosssss works nicely for assigning tags on the fly for each tile.
-
-Let's go through the workflow step by step. The headlines below correspond to the groups in the workflow and explain what each group does.
+The headings below are the groups of the workflow.
 
 ### Base Image
 
-Nothing fancy here, just generating two different subjects to have something to work with.
+* A `KSampler` makes a 512x768 picture of two people to work with.
 
 ### Upscale and Create Tiles
 
-We upscale the image to the desired size (you can adapt this of course) and create the tiles which will be run through the detailer later.
-
-The size of the tiles is set to a value where it produces an image dimension close to the default of SD1.5 (768px). In case you want to use SDXL for the upscale (or another model like Stable Cascade or SD3) it is recommended to adapt the tile size so it matches the model's capabilities (consider the overlap px to reduce the number of required tiles).
+* `Upscale Image By` enlarges the picture 2.5 times with `bicubic`, to 1280x1920.
+* `Make Tile SEGS` (`ImpactMakeTileSEGS`) cuts the enlarged picture into tiles of 704x704 pixels (`bbox_size` 704), with `crop_factor` 1.1 and `min_overlap` 4. [Make Tile SEGS](upscale.md#make-tile-segs) explains these options.
+* A tile with its crop region is close to 768 pixels, a size that SD1.5 handles well. For SDXL or another model, set `bbox_size` to the size that model handles well.
+* `SEGSToImageList` returns the picture of each tile, for the tagger. `Preview Tiles` shows them.
 
 ### Tag Base Image
 
-We tag the base image to have some sort of boundary for the tags assigned to each tile. This is to prevent the WD14 tagger to go beyond what is seen in the original image when looking at each tile. The output of the WD14 tagger is fed into a node which converts the list of strings to a single string to match the expected input of the wilcard prompt to string list node.
+* The tagger tags the 512x768 picture first. These tags limit the tags of the tiles: a tile keeps only tags that the whole picture has as well.
+* `String List to String` (`StringListToString`) joins the tags into one string for `restrict_to_tags` of `Wildcard Prompt from String`.
 
 ### Tag Tiles
 
-Each tag is run through the WD14 tagger and get its individual tags. Again, we convert the list of strings to a single string to match the required input of the downstream node receiving it.
+* The tagger runs once for each tile and returns a list with the tags of each tile.
+* `String List to String` joins them into one string, with a line for each tile (`join_with` is `\n`).
 
 ### Assign Prompt to Tiles
 
-This step converts the received string into the format recognized by the detailer using labels. We also have converted the input "restrict_to_tags" to a widget (meaning we do not have a string input field on the node but have a connector which receives input from another node) so we can feed the restricted tags right into the node.
-
-We also apply some desired style features to the input field `postfix_all`. This is so we can control for what the general style of the image is. We also add some custom tags to be exluded so we do not confuse the model while it is working on each tile.
+* `Wildcard Prompt from String` (`WildcardPromptFromString`) splits its `string` at `delimiter`, `\n` here, so that each line is the tags of one tile.
+  * The tiles get the labels `1`, `2`, `3` and so on, in order.
+  * The `wildcard` output starts with `[LAB]`, followed by a line `[n] prefix_all tags postfix_all` for each tile.
+  * `restrict_to_tags` takes the tags of the whole picture by a link. In today's ComfyUI, a widget takes a link directly. Older versions had to convert the widget to an input first.
+  * `postfix_all` adds the style to every line, here `, realistic, high details, high saturation`.
+  * `exclude_tags` removes tags that would mislead the model in a single tile, here `1girl, 1boy, 2girls, multiple girls, realistic`.
+  * [Wildcard Prompt from String](ImpactWildcard.md#wildcard-prompt-from-string) describes the node.
+* `SEGS Assign (label)` (`ImpactSEGSLabelAssign`) takes the `segs_labels` output, `1, 2, 3, ...`, and gives the tiles these labels in order.
 
 ### Add Details
 
-The denoising takes place in this last step. Notice we are using a rather high denoising level of .5 which is more than is normally recommended for Ultimate SD Upscale or Multi Diffusion and we are not even using a control net here!
-
-As each tile is receiving its individual prompt the model is able to better generate details and avoid producing undesired artifacts.
-
-For best results for realistic generations a denoising value of .35 is recommended together with dpmpp 2m sde and a cfg around 2-3. For anime/comic more testing is needed.
-
-Performance can be increased even more when using control net tile, a recommended strength value is from .4 - .75 depending on the generation.
+* `Detailer (SEGS)` (`DetailerForEach`) samples each tile with the line of its label and pastes it back. It samples with `dpmpp_2m_sde_gpu`, `cfg` 3.5 and `denoise` 0.5.
+* A denoise of 0.5 is more than Ultimate SD Upscale or Multi Diffusion take without a ControlNet. The prompt of each tile keeps the model from adding things that the tile does not show.
+* For a realistic picture, the author of this workflow suggests `denoise` 0.35 with `dpmpp_2m_sde` and a `cfg` of 2 to 3. Anime and comic pictures need tests of their own.
+* With a tile ControlNet, the author suggests a strength of 0.4 to 0.75, depending on the picture.

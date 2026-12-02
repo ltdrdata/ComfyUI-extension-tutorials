@@ -2,7 +2,8 @@
 
 A hook adds behavior to a Detailer through its `detailer_hook` input. Use one to
 change denoise across cycles, inject noise, supply a custom sampler, choose
-which detections to refine, or watch the image as regions are pasted back.
+which detections to refine, set the shape of the crop regions, round the
+corners of the masks, or watch the image as regions are pasted back.
 `DetailerHookCombine` lets several hooks share that input.
 
 Start with a working [Detailer workflow](detailers.md), then choose the behavior
@@ -18,6 +19,11 @@ to change, and how to combine it with another hook.
 | Use a sampler supplied by another node | [Custom sampler](#use-a-custom-sampler) |
 | Watch regions being pasted into the image | [Preview](#watch-detailing-progress) |
 | Keep detections by size, position or label | [SEGS filters](#choose-which-detections-to-refine) |
+| Give a tall or wide detection the same margin on all sides | [Equal margin](#give-the-long-side-the-margin-of-the-short-side) |
+| Set the crop factor of width and height apart | [Crop factor per side](#use-a-crop-factor-per-side) |
+| Make the sides of each crop region a multiple of a size | [Multiple](#make-crop-regions-a-multiple-of-a-size) |
+| Give SEGS from a node without a hook input the crop region of a hook | [Apply Crop Region Hook (SEGS)](#apply-a-crop-region-hook-to-existing-segs) |
+| Round the corners of each mask | [Round corners](#round-the-corners-of-the-mask) |
 | Remove a masked region with Lama | [Lama Remover](#remove-regions-with-lama) |
 | Retry a dark, nearly uniform patch | [Black-patch retry](#retry-a-black-patch) |
 | Match a CoreML model's fixed dimensions | [CoreML](#match-a-coreml-models-resolution) |
@@ -38,35 +44,48 @@ For example, connect a denoise scheduler to `hook1` and a Preview hook to
 shows the image when a processed region is pasted back. The same arrangement
 works when your existing hook is already a combination of several hooks.
 
+[![DetailerHookCombine joins an ordered filter and round corners at FaceDetailer](../workflow/hooks-combine.png)](../workflow/hooks-combine.png)
+
+* `FaceDetailer` refines the faces of [sam-two-people.png](../images/sam-two-people.png) with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt`, `denoise` 0.65 and the prompt `photo of the face of a smiling clean-shaven man in his thirties wearing round sunglasses, detailed skin`.
+* `DetailerHookCombine` joins two hooks at its `detailer_hook` input. `hook1` is `SEGSOrderedFilterDetailerHookProvider` with `target` `x1`, `ascending`, `take_start` 0 and `take_count` 1: it keeps the leftmost face, the man's. `hook2` is `SEGSRoundCornersDetailerHookProvider` with `radius` 40: it rounds the corners of the mask of the face that is left.
+* The `mask` output shows one face with round corners, and `cropped_enhanced_alpha` the refined face through that mask. In the result the man wears round sunglasses and stays the man he was. The woman's face is not refined.
+
 Combine order matters:
 
 | Behavior | Rule |
 | --- | --- |
-| Transforming latents, images or detections | `hook1` runs first; `hook2` receives its result. Two filters therefore operate in sequence. |
+| Transforming latents, images, crop regions or detections | `hook1` runs first; `hook2` receives its result. Two filters therefore operate in sequence. |
 | Custom sampler | The first hook that supplies a sampler wins. A second sampler does not replace it. |
 | Advanced Options | For duplicate explicit settings, `hook2` wins, including `False`. VAE `inherit` contributes no override. |
 | Skipping sampling | All processing hooks must request a skip. Advanced Options is neutral; adding an ordinary scheduler or Preview hook to Lama enables sampling again. |
 | Retrying a patch | Either hook can request a retry from an AutoRetry Detailer. |
 
+Each node uses the parts of a hook that fit what it does:
+
+* The Detailers that sample and paste use the sampling hooks and the Preview hook: `FaceDetailer`, `FaceDetailer (pipe)`, `Detailer (SEGS)` with its pipe, debug and auto retry variants, and `MaskDetailer (pipe)`.
+* The hooks that filter detections, set crop regions or round masks act where the detections are made. [Set the crop region of each detection](#set-the-crop-region-of-each-detection) lists those nodes. `FaceDetailer` and `FaceDetailer (pipe)` detect as well, so these hooks work there too.
+* `Detailer For Video (SEGS/pipe)` uses its hook only after pasting. Only the Preview hook does something there.
+* `SEGSDetailer` has no `detailer_hook` input.
+
 The socket type matters too. `DenoiseSchedulerDetailerHookProvider` supplies a
 `DETAILER_HOOK`; the similarly named `DenoiseScheduleHookProvider` supplies a
 `PK_HOOK` for iterative upscalers. Use [PK_HOOK](pk_hook.md) and
 `PixelKSampleHookCombine` for those upscalers. The
-[pixel-sampling workflow](../workflow/pk_hook.png) shows CFG and denoise
+[pixel-sampling workflow](../workflow/pk_hook-v2.png) shows CFG and denoise
 schedules applied during iterative upscaling.
 
 <details>
 <summary>Workflow PNG: CFG and denoise schedules for iterative upscaling</summary>
 
-[![CFG and denoise hooks combined for iterative upscaling](../workflow/pk_hook.png)](../workflow/pk_hook.png)
+[![CFG and denoise hooks combined for iterative upscaling](../workflow/pk_hook-v2.png)](../workflow/pk_hook-v2.png)
 
 </details>
 
-Expand a workflow example below to view its image. Click the image to open the
-original PNG, then save and drag it onto ComfyUI to load its embedded nodes,
-connections and settings. Older examples
-can also require Workflow Component definitions, input images, models and extra
-node packs. Their saved settings are examples to adapt to your installed models.
+Click a workflow picture to open the original PNG, then save it and drag it onto
+ComfyUI to load its nodes, connections and settings. Put the example image that
+a section names in the `input` folder of ComfyUI. Where a loader names a model
+you do not have, select one of yours. A section whose example needs another node
+pack names it.
 
 ## Change denoise across cycles
 
@@ -83,28 +102,15 @@ cycle samples the preceding latent, without a VAE roundtrip between cycles.
 The scheduler changes sampling strength; the Detailer normally returns only
 the final image.
 
-The shared cycle-hook example combines this scheduler with a Switch that selects
-noise injection or Unsampler. To try only the denoise schedule in your own
-workflow, connect the scheduler directly to the Detailer.
+[![MaskDetailer (pipe) with three cycles on a knight's armor: the denoise schedule alone, and with Unsampler before each cycle](../workflow/detailer-hook-v2.png)](../workflow/detailer-hook-v2.png)
 
-<details>
-<summary>Workflow PNG: denoise scheduler with noise injection or Unsampler</summary>
-
-[![Denoise scheduler combined with noise injection or Unsampler](../workflow/detailer-hook.png)](../workflow/detailer-hook.png)
-
-</details>
-
-The [hand-refinement workflow](../workflow/meshgraphomer_dwpose_tile-segs-handfix.png)
-uses the same hook on a two-cycle Detailer: denoise starts at 0.7 and reaches 0.4.
-Other Detailers in that graph use a single cycle. This lets you spend additional
-refinement cycles only on the stage that needs them.
-
-<details>
-<summary>Workflow PNG: two-cycle denoise schedule for hand refinement</summary>
-
-[![Two-cycle denoise scheduler in the hand-refinement workflow](../workflow/meshgraphomer_dwpose_tile-segs-handfix.png)](../workflow/meshgraphomer_dwpose_tile-segs-handfix.png)
-
-</details>
+* The example image is [hooks-armor.png](../images/inputs/hooks-armor.png), a woman knight in steel plate armor in the ruins of a city. Put it in the `input` folder of ComfyUI.
+* The mask is the alpha channel of that picture, as the mask editor of ComfyUI saves it. `Load Image` gives it at its `MASK` output and shows the masked armor as a gray hole. The face and the hair are outside the mask and stay as they are.
+* Two `MaskDetailer (pipe)` nodes redraw the armor with `SDXL/juggernautXL_juggernautX.safetensors`, the prompt `photo of steel plate armor, (rusty:1.3), mud stains, detailed`, `cycle` 3, `denoise` 0.6 and 25 steps of `dpmpp_2m` and `karras`.
+* The lower one, titled `denoise schedule only`, has only `DenoiseSchedulerDetailerHookProvider` with `target_denoise` 0.3. Its three cycles sample at denoise 0.6, 0.45 and 0.3. The polished armor comes out rusty: patches of rust on the thigh plates, a rust stain at the waist, and boots stained with mud and rust.
+* The upper one, titled `denoise schedule + Unsampler`, joins the same scheduler on `hook1` and a `Switch (Any)` on `hook2` with `DetailerHookCombine`. The Switch selects input 1, `UnsamplerDetailerHookProvider`, and the bar after `input1` shows it. That hook takes the latent back towards noise before each cycle. The armor comes out rustier: rust covers most of the thigh plates, and the lower edge of the waist plates is rusty too.
+* The three previews at the bottom right show the picture before, the result of the schedule alone and the result with Unsampler, side by side at the same size.
+* Input 2 of the Switch is `NoiseInjectionDetailerHookProvider`. It needs the ComfyUI_Noise node pack; without it, `select` 2 stops the run with the error `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.`
 
 Combine the scheduler with noise injection or Unsampler using the next two
 sections. Add [Advanced Options](detailer_advanced_options.md) when you also
@@ -125,19 +131,13 @@ The hook requires the ComfyUI_Noise node pack.
    settings. `start_strength` controls the first injection; `end_strength`
    sets the target toward which subsequent injections progress.
 
-In the [original hook workflow](../workflow/detailer-hook.png), set the Switch's
-`select=1` to choose this branch. The saved hook uses `from_start`, GPU noise,
-`start_strength=9` and `end_strength=1`, alongside three cycles of denoise
-0.5 → 0.4 → 0.3. Those are the example's settings, not defaults for every model.
-The injection schedule does not necessarily reach `end_strength` on the last
-cycle: here the strengths are 9, about 6.33 and about 3.67.
-
-<details>
-<summary>Workflow PNG: noise injection with a denoise scheduler — select 1</summary>
-
-[![Shared cycle-hook workflow with the noise-injection branch on Switch input 1](../workflow/detailer-hook.png)](../workflow/detailer-hook.png)
-
-</details>
+In the [cycle hook example](../workflow/detailer-hook-v2.png), set `select` of the
+`Switch (Any)` to 2 to take this branch. The hook there uses `from_start`, CPU
+noise, `start_strength` 9 and `end_strength` 1, with three cycles of denoise 0.6,
+0.45 and 0.3. The strengths of the three cycles are 9, about 6.33 and about 3.67:
+the injection does not reach `end_strength` on the last cycle. Those are the
+settings of the example, not defaults for every model. That branch does not run
+without the ComfyUI_Noise node pack.
 
 With `skip_start` and `cycle=1`, no injection occurs. When comparing the noise
 and Unsampler branches, keep the input, Detailer seed and denoise schedule fixed.
@@ -159,20 +159,19 @@ let you control that preparation separately from the following refinement.
 4. Combine its output with the denoise scheduler, then connect the result to
    the Detailer's `detailer_hook` input.
 
-In the [original hook workflow](../workflow/detailer-hook.png), `select=2` on the
-Switch selects Unsampler, which is also the saved selection. The hook uses
-`steps=20`, `start_end_at_step=16`, `end_end_at_step=20`, `cfg=8`, `euler`,
-`normal`, `normalize=disable` and `from_start`. Its stopping points are 16, 17
-and 18 over the three cycles. The hook's separate positive prompt is
-`perfect armor, clean, glassy, blue`; the subsequent Detailer uses the pipe's
-conditioning.
+In the [cycle hook example](../workflow/detailer-hook-v2.png), `select` 1 of the
+`Switch (Any)` takes the Unsampler hook. The hook there uses `steps` 20,
+`start_end_at_step` 16, `end_end_at_step` 20, `cfg` 8, `euler`, `normal`,
+`normalize` disable and `from_start`. It stops at step 16, 17 and 18 in the three
+cycles. It uses the model and the negative prompt of the `MaskDetailer (pipe)`,
+and its own positive prompt `perfect armor, clean, glossy, polished`.
 
-<details>
-<summary>Workflow PNG: Unsampler with a denoise scheduler — select 2</summary>
-
-[![Shared cycle-hook workflow with the Unsampler branch on Switch input 2](../workflow/detailer-hook.png)](../workflow/detailer-hook.png)
-
-</details>
+* The Unsampler is part of the Impact Pack. It needs no other node pack.
+* It runs the sampler backwards with its own prompts. In the example the positive
+  prompt describes the clean armor that the next cycle should take away, and the
+  result shows more rust than the scheduler alone.
+* A lower `start_end_at_step` and `end_end_at_step` take the latent further back
+  towards noise, so the next cycle changes more.
 
 The Switch chooses one preparation hook while keeping the denoise scheduler
 connected. It does not run noise injection and Unsampler together. To compare
@@ -199,6 +198,15 @@ current latent before a cycle.
 You can combine multiple variation hooks. They mix in order, so later hooks
 receive the noise already mixed by earlier ones. Add Preview for progress or
 Advanced Options for cycle-image selection using the same Combine connection.
+
+[![FaceDetailer (pipe) with the variation hook at strength 0 and 0.6](../workflow/hooks-variation-seed.png)](../workflow/hooks-variation-seed.png)
+
+* `ToDetailerPipe` holds `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, the prompts, `bbox/face_yolov8m.pt`, the wildcard and a `VariationNoiseDetailerHookProvider` at `strength` 0. `Edit DetailerPipe` makes a copy of that pipe with a second variation hook at `strength` 0.6. Both hooks use `seed` 100.
+* Two `FaceDetailer (pipe)` nodes, one with each pipe, refine the faces of [sam-two-people.png](../images/sam-two-people.png) with the same seed 1, `denoise` 0.7 and 25 steps of `dpmpp_2m` and `karras`.
+* The `wildcard` of the pipe gives each face its own prompt, from left to right: `[ASC]` sorts the faces by their left edge and `[SEP]` separates the prompts. The wildcard prompt replaces the positive prompt. With one prompt for both faces, `denoise` 0.6 already turned the man into a woman. His prompt also names his age and a clean-shaven face, and the negative prompt has `beard, stubble`, so that he stays as he was.
+* `Crop Image` cuts the two faces out of each result, and `Upscale Image By` doubles them for the preview. The upper preview shows the faces at `strength` 0, the lower one at `strength` 0.6.
+* At `strength` 0 the faces come from the noise of the Detailer seed.
+* At `strength` 0.6 the noise is mostly that of seed 100. The faces stay the same people, in the same light and pose, and their details change: the man's smile is wider, and the woman has more freckles.
 
 ## Use a custom sampler
 
@@ -237,45 +245,23 @@ and you want to see the image as each processed region is pasted back.
    quality, not the sampling quality or the saved output.
 3. Run the workflow and watch the image displayed on the hook node.
 
-The example shares one Preview hook between two Detailers for person and
-background refinement. Each stage updates the same preview. Use separate Preview
-hooks when you want to monitor each Detailer on its own.
+[![The picture on the Preview hook node after Detailer (SEGS/pipe) pasted the last tile](../workflow/PreviewDetailerHookProvider-v2.png)](../workflow/PreviewDetailerHookProvider-v2.png)
 
-<details>
-<summary>Workflow PNG: shared Preview for person and background refinement</summary>
-
-[![One Preview hook shared by person and background Detailers](../workflow/PreviewDetailerHookProvider.png)](../workflow/PreviewDetailerHookProvider.png)
-
-</details>
+* `KSampler (pipe)` samples a 512 x 768 photo of a woman in a white linen shirt, black jeans and white sneakers walking in a white room, with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` and 30 steps of `dpmpp_2m_sde` and `karras`. `Upscale Image By` enlarges it to 1024 x 1536.
+* `Make Tile SEGS` cuts the enlarged picture into tiles of 512 pixels with `crop_factor` 1.5. `Detailer (SEGS/pipe)` takes the models and prompts from the `basic_pipe` of `KSampler (pipe)` and redraws the crop region of each tile at `denoise` 0.35 with the prompt of the picture.
+* The picture is taken after the run. `PreviewDetailerHookProvider` shows the whole image as it was after the last paste. During the run it changes after each tile.
+* The picture on the hook node is a WebP file of `quality` 95, so it is close to the Detailer's output, not equal to it.
 
 Combine Preview with a scheduler or a custom sampler to keep both behaviors.
 Preview updates after pasting; it does not select a cycle or provide an `IMAGE`
 output for Save Image. Use the Detailer's image output for downstream work.
-It has no effect on the SEGS-only `SEGSDetailer`, which does not paste into a
-full image.
+One Preview hook can go to several Detailers: each of them updates the same
+picture. `SEGSDetailer` has no `detailer_hook` input, and it does not paste.
+On `Detailer For Video (SEGS/pipe)` the hook shows the first frame.
 
-The [SDXL-Lightning and IPAdapter tile workflow](../workflow/MakeTileSEGS_upscale_sdxl-lightning_ipadapter.png)
-uses separate Preview hooks for its background and subject Detailers.
-
-<details>
-<summary>Workflow PNG: separate Preview hooks for SDXL-Lightning tile refinement</summary>
-
-[![Separate Preview hooks in the SDXL-Lightning and IPAdapter tile workflow](../workflow/MakeTileSEGS_upscale_sdxl-lightning_ipadapter.png)](../workflow/MakeTileSEGS_upscale_sdxl-lightning_ipadapter.png)
-
-</details>
-
-The [AnimateDiff tile workflow](../workflow/MakeTileSEGS_upscale_AnimateDiff_ControlNet.png)
-uses separate Preview hooks on its AnimateDiff Detailers.
-
-<details>
-<summary>Workflow PNG: Preview hooks for AnimateDiff tile refinement</summary>
-
-[![Separate Preview hooks in the AnimateDiff and ControlNet tile workflow](../workflow/MakeTileSEGS_upscale_AnimateDiff_ControlNet.png)](../workflow/MakeTileSEGS_upscale_AnimateDiff_ControlNet.png)
-
-</details>
-
-For iterative upscaling, use the hook's `UPSCALER_HOOK` output at the matching input, as in
-[Extreme Highresolution Upscale](extreme-upscale.md).
+The second output, `UPSCALER_HOOK`, goes to the `upscaler_hook_opt` input of
+`Upscaler (SEGS)` and `Upscaler (SEGS/pipe)`. There the hook shows the image
+after each SEG is pasted. See [Upscaler (SEGS)](upscale.md#upscaler-segs).
 
 ## Choose which detections to refine
 
@@ -288,12 +274,13 @@ and the Detailer instead.
 | --- | --- | --- |
 | `SEGSOrderedFilterDetailerHookProvider` | `target=area(=w*h)`, `order=descending`, `take_start=0`, `take_count=1` | Keep the region with the largest crop area. With `target=x1` and ascending order, keep the leftmost crop. |
 | `SEGSRangeFilterDetailerHookProvider` | `target=width`, `mode=inside`, `min_value=100`, `max_value=500` | Keep crops whose width is from 100 through 500 pixels. `outside` keeps those outside the range. |
-| `SEGSLabelFilterDetailerHookProvider` | Put the detector's desired labels in `labels`, separated by commas | Keep matching labels. The `preset` picker helps fill the text field; the `labels` text determines the filter. |
+| `SEGSLabelFilterDetailerHookProvider` | Put the detector's desired labels in `labels`, separated by commas | Keep matching labels. Picking an entry of `preset` appends it to `labels`; the `labels` text determines the filter. |
 
 Connect the chosen hook to the detection consumer's `detailer_hook` input. Size
 and position filters measure the crop region, so `crop_factor` can affect the
 selection. See [Detectors](detectors.md) for how bounding boxes and crops differ.
-Label filtering uses the labels produced by your detector; it does not detect
+The range filter also takes `length_percent`: the long side of the crop region in
+percent of its short side, 100 for a square. Label filtering uses the labels produced by your detector; it does not detect
 new categories from a text prompt.
 
 For example, to refine only the largest region of a particular label, connect
@@ -301,6 +288,150 @@ the label filter to Combine's `hook1` and the area-order filter to `hook2`.
 Reversing them first selects the largest region overall, then checks its label,
 which can leave no regions. Combine that result with a scheduler if you also
 want several refinement cycles on the selected region.
+
+[![The ordered and the range filter hook at BBOX Detector (SEGS)](../workflow/hooks-segs-filters.png)](../workflow/hooks-segs-filters.png)
+
+* Three `BBOX Detector (SEGS)` nodes with `bbox/face_yolov8m.pt` find the faces of [combination-original.png](../images/combination-original.png), with `crop_factor` 3. `SEGSPreview` shows the crop region of each face that the detector keeps, with the box in full light.
+* Without a hook the detector keeps all three faces.
+* `SEGSOrderedFilterDetailerHookProvider` with `area(=w*h)`, `descending`, `take_start` 0 and `take_count` 1 keeps the largest crop region: the face in front.
+* `SEGSRangeFilterDetailerHookProvider` with `width` `inside` 0 to 200 keeps the two faces whose crop regions are at most 200 pixels wide.
+
+A detector node can keep labels with its own `labels` widget. `FaceDetailer` has
+none, so there the label filter hook chooses what it refines:
+
+[![FaceDetailer with a clothes model and the label filter hook redraws only the skirt](../workflow/hooks-label-filter.png)](../workflow/hooks-label-filter.png)
+
+* epiCRealism makes a 512 x 768 photo of a young woman on a cafe terrace in a pink jacket over a white shirt and a yellow pleated skirt.
+* `UltralyticsDetectorProvider` loads `segm/deepfashion2_yolov8s-seg.pt`, a model of clothes. `BBOX Detector (SEGS)` with it finds two pieces, labeled `long_sleeved_outwear` (the jacket) and `skirt`, and `SEGSPreview` shows them.
+* `FaceDetailer` takes the same model as `bbox_detector` and `segm_detector_opt`, the prompt `photo of a light blue pleated skirt, detailed fabric`, `denoise` 0.75 and `bbox_dilation` 16. `SEGSLabelFilterDetailerHookProvider` with `labels` `skirt` at its `detailer_hook` keeps the skirt and drops the jacket.
+* The `mask` output holds the skirt only. In the result the skirt is light blue, and the jacket, the shirt and the face are as they were. Without the hook, `FaceDetailer` would redraw the jacket with the skirt prompt too.
+* At `denoise` 0.75 the new skirt keeps the lightness of the old one: with `black` in the prompt it came out white, with `navy blue` light blue.
+
+## Set the crop region of each detection
+
+A detector gives each detection a crop region: the part of the image that the
+Detailer cuts out, enlarges and samples. By default the crop region is
+`crop_factor` times the box in width and in height, and stays inside the image.
+The hooks of this section change it.
+
+* They act where the detections are made: at `BBOX Detector (SEGS)`,
+  `SEGM Detector (SEGS)` and `ONNX Detector (SEGS/legacy)`, at `FaceDetailer`
+  and `FaceDetailer (pipe)`, and at `Simple Detector (SEGS/pipe)`, which takes the
+  hook of its `DETAILER_PIPE`.
+* `Detailer (SEGS)` takes crop regions that are already made, and
+  `MaskDetailer (pipe)` makes them from its mask without the hook, so these hooks
+  change nothing there. For SEGS from a node without a
+  `detailer_hook` input, use
+  [Apply Crop Region Hook (SEGS)](#apply-a-crop-region-hook-to-existing-segs).
+* The detector applies the hook before the filter hooks, so a size or position
+  filter measures the new crop region.
+* Two crop region hooks joined by `DetailerHookCombine` act in order: `hook2`
+  changes the crop region that `hook1` made.
+* The mask and the box of a detection stay as they are. The Detailer samples
+  the larger or smaller crop region around them.
+
+### Give the long side the margin of the short side
+
+`CropRegionEqualMarginDetailerHookProvider` came with V9.4. It has no options.
+
+* `crop_factor` multiplies both sides of the box, so a tall or wide box gets a
+  much larger margin on its long side. With `crop_factor` 3, a box of 100 x 300
+  gets a crop region of 300 x 900: 100 pixels on the left and right, 300 above
+  and below.
+* The hook gives the long side the margin of the short side. The same box gets
+  a crop region of 300 x 500, with 100 pixels on every side.
+* Only the long side changes. A square box keeps the crop region that the
+  detector made.
+* The hook reads the `crop_factor` back from the crop region. Where the image
+  cut the long side short, the long side still gets the margin of the short side.
+
+[![The crop region of a standing person without a hook and with the same margin on all sides](../workflow/hooks-crop-equal-margin.png)](../workflow/hooks-crop-equal-margin.png)
+
+* The example image is [hooks-hiker.png](../images/inputs/hooks-hiker.png), a hiker in a red jacket on a beach. Put it in the `input` folder of ComfyUI.
+* Two `BBOX Detector (SEGS)` nodes find the hiker with the `BBOX_DETECTOR` of `segm/person_yolov8m-seg.pt`, both with `crop_factor` 2. The box is 53 x 162 pixels.
+* `Dilate Mask (SEGS)` fills each crop region with the mask, and `SEGSPaste` pastes the crop regions in full light onto a dark copy of the picture. The bright rectangle is the crop region.
+* Without a hook the crop region is 106 x 324, twice the box in each direction, so most of its margin lies above and below the hiker.
+* With `CropRegionEqualMarginDetailerHookProvider` it is 106 x 215: the width stays, and the margin above and below is as wide as the margin at the sides.
+
+### Use a crop factor per side
+
+`CropRegionXYFactorDetailerHookProvider` came with V9.4.
+
+* `crop_factor_x` sets the width of the crop region as a multiple of the width
+  of the box, and `crop_factor_y` the height as a multiple of its height. Both
+  are 3.0 by default, and at least 1.0.
+* The hook replaces the crop region of the detector, so the `crop_factor` of
+  the detector no longer counts.
+* At the edge of the image the crop region moves inward, as it does without
+  the hook. It is cut only where the image is smaller than the crop region.
+
+[![The crop region of a standing person without a hook and with a crop factor per side](../workflow/hooks-crop-region.png)](../workflow/hooks-crop-region.png)
+
+* The example image, the detector and the bright crop region are those of the example above.
+* `CropRegionXYFactorDetailerHookProvider` with `crop_factor_x` 4.0 and `crop_factor_y` 1.2 makes a wide, low crop region of 213 x 194: four times the width of the box and 1.2 times its height.
+
+### Make crop regions a multiple of a size
+
+`CropRegionMultipleDetailerHookProvider` came with V9.4.
+
+* `multiple` is 64 by default, from 8 to 1024 in steps of 8. The width and the
+  height of each crop region become a multiple of it.
+* The crop region grows on both sides and stays inside the image.
+* Where the image is too small for the grown size, the crop region takes the
+  largest multiple that fits, and can become smaller than before. A side of the
+  image shorter than `multiple` keeps its size.
+
+[![The crop region of a standing person without a hook and in multiples of 64](../workflow/hooks-crop-multiple.png)](../workflow/hooks-crop-multiple.png)
+
+* The example image, the detector and the bright crop region are those of [the equal margin example](#give-the-long-side-the-margin-of-the-short-side).
+* Without a hook the crop region is 106 x 324.
+* `CropRegionMultipleDetailerHookProvider` with `multiple` 64 makes it 128 x 384.
+
+### Apply a crop region hook to existing SEGS
+
+`Apply Crop Region Hook (SEGS)` (`ImpactSEGSApplyCropRegionHook`) came with V9.4.
+It gives each SEG of `segs` the crop region that `detailer_hook` makes of it, as a
+detector with that hook does.
+
+* Use it on SEGS from nodes that take no hook, such as `Make Tile SEGS` and
+  `MASK to SEGS`. With `CropRegionMultipleDetailerHookProvider`, the tiles of
+  `Make Tile SEGS` get sides that are multiples of 64.
+* Only the crop region part of the hook acts here. A filter, the round corners
+  or a sampling hook in the same hook does nothing in this node.
+* A SEG whose crop region changes keeps its mask at the same place in the image.
+  It loses its cropped image: the Detailer crops the image it details, and
+  `SEGSPreview` needs its `fallback_image_opt`.
+* `ControlNetApply (SEGS)` cuts its control image to the crop region that the SEG
+  has at that point. Apply the crop region hook before it.
+
+[![Apply Crop Region Hook (SEGS) gives the SEG of a painted mask a tighter crop region](../workflow/hooks-apply-crop-region.png)](../workflow/hooks-apply-crop-region.png)
+
+* The example image is [hooks-armor.png](../images/inputs/hooks-armor.png), the picture of [the cycle hook example](#change-denoise-across-cycles). Its alpha channel is a mask painted over the armor, and `Load Image` gives it at `MASK`.
+* `MASK to SEGS` makes a SEG of the mask with `crop_factor` 3. Its `drop_size` 50 drops two specks of the mask outside the armor. Three times the size of the mask is more than the picture, so the crop region is the whole picture, 832 x 1216.
+* `Apply Crop Region Hook (SEGS)` with `CropRegionXYFactorDetailerHookProvider` (`crop_factor_x` 1.5, `crop_factor_y` 1.1) gives the SEG a crop region of 532 x 973 around the mask. A Detailer that takes these SEGS samples the armor larger than it would sample the whole picture.
+* Each `SEGSPreview` shows the crop region, with the mask in full light and the size below. Both take the picture at `fallback_image_opt`: the SEGS of `MASK to SEGS` carry no cropped image.
+
+## Round the corners of the mask
+
+`SEGSRoundCornersDetailerHookProvider` came with V9.4. It rounds the corners of
+the mask of each detection. A box detector gives a rectangular mask, and the
+Detailer pastes the refined crop through it, so the corners of the box can show.
+
+* `radius` is the radius of the corners in pixels, 16 by default, from 0 to 512.
+  It is limited to half the shorter side of the mask.
+* The hook rounds the mask at the bounds of what it covers, after the
+  `dilation` of the detector. The Detailer then samples inside the rounded mask
+  when `noise_mask` is on, and feathers it by `feather` when it pastes.
+* It acts where the detections are made, like the crop region hooks: at the
+  detector nodes and at `FaceDetailer`. On `Detailer (SEGS)` it does nothing.
+* A mask that is not a rectangle, such as a SEGM silhouette, also gets its
+  bounds rounded: the parts of it that lie in the corners are cut.
+
+[![FaceDetailer without and with rounded mask corners](../workflow/hooks-round-corners.png)](../workflow/hooks-round-corners.png)
+
+* Two `FaceDetailer` nodes refine the faces of [sam-two-people.png](../images/sam-two-people.png) with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt`, `denoise` 0.75, `feather` 3 and `noise_mask_feather` 0. Their `wildcard` gives the man and the woman each a prompt for blue face paint, as in [the variation example](#apply-a-variation-seed).
+* The `mask` output of the first one holds two boxes. With `SEGSRoundCornersDetailerHookProvider` at `radius` 40 the boxes have round corners.
+* `cropped_enhanced_alpha` shows each refined crop through its mask: a rectangle without the hook, a rounded rectangle with it. The Detailer pastes the crop into the image through the same mask.
 
 ## Remove regions with Lama
 
@@ -317,13 +448,21 @@ crop processing. Install the `comfyui-lama-remover` node pack first.
 For example, use Lama alone for a removal pass, then compare it with a run that
 samples afterward using your chosen prompt and denoise. Ensure the region is
 actually processed by the Detailer; its normal size/skip conditions still apply.
-This hook is for image Detailers, not AnimateDiff Detailers.
+This hook does nothing on `Detailer For Video (SEGS/pipe)`.
 
 When combined, every processing hook must allow skipping. Adding a denoise
 scheduler or Preview hook therefore causes sampling to run, even if Lama's own
 `skip_sampling` is True. Combining Lama only with Advanced Options preserves
 its skip choice; cycle output then repeats the processed Lama result in each
 cycle slot because no sampling cycles occurred.
+
+[![Detailer (SEGS) with the Lama hook removes a hiker and his shadow: the Lama fill alone, and sampled afterwards](../workflow/hooks-lama.png)](../workflow/hooks-lama.png)
+
+* The example image is [hooks-hiker.png](../images/inputs/hooks-hiker.png). `Mask Rect Area (Advanced)` draws a rectangle over the hiker and his shadow, as a mask painted in the mask editor would cover them, and `MASK to SEGS` makes a SEG of it.
+* Two `Detailer (SEGS)` nodes take that SEG with `guide_size` 384 and `max_size` 768, each with a `LamaRemoverDetailerHookProvider` at `mask_threshold` 250 and `gaussblur_radius` 8.
+* With `skip_sampling` on, Lama fills the rectangle with the sand, the shore and the sea around it, and the Detailer pastes the fill back without sampling. The hiker and his shadow are gone.
+* With `skip_sampling` off, the Detailer then samples the filled crop at `denoise` 0.35 with the prompt `photo of an empty sandy beach, sea, sunny day, detailed`. The beach stays empty, and the sand of the fill is redrawn.
+* Lama fills the crop at the size the Detailer enlarges it to. With `guide_size` 512 the fill of this example came out as a mottled patch; 384 keeps it clean.
 
 ## Retry a black patch
 
@@ -338,13 +477,19 @@ uniform crop.
    This value limits the total attempts, including the first attempt.
 
 A rejected patch is sampled again with an incremented seed. If every permitted
-attempt is rejected, the node reports that the maximum retries were reached.
+attempt is rejected, the run stops with the error `Max retries reached`.
 Keep the thresholds low enough to accept intentionally dark image regions.
 Connecting the hook to an ordinary Detailer does not give it extra attempts.
 
 Combine it with a denoise scheduler to keep the cycle schedule on each attempt.
 With Advanced Options, the returned cycle images come from the successful
 attempt; rejected attempts are excluded.
+
+[![Detailer (SEGS) with auto retry and BlackPatchRetryHookProvider](../workflow/detailer-auto-retry.png)](../workflow/detailer-auto-retry.png)
+
+* epiCRealism makes a photo of a man and a woman on a park path, `Upscale Image By` makes it twice as large, and `BBOX Detector (SEGS)` finds the two faces, as in [the Detailer (SEGS) example](detailers.md#detailer-segs-and-its-variants).
+* `Detailer (SEGS) with auto retry` refines the faces with `denoise` 0.5 and `max_retries` 3. `BlackPatchRetryHookProvider` with its defaults, `mean_thresh` 10 and `var_thresh` 5, is at its `detailer_hook`.
+* A crop that comes out black is sampled again with the next seed, up to three tries in all. In this run no crop came out black, so both faces were kept from the first try.
 
 ## Match a CoreML model's resolution
 
@@ -361,9 +506,32 @@ scaled size for regions that reach that stage. For example, choose `512x768` for
 a model compiled for that portrait resolution. Combine with a denoise scheduler
 when the same fixed-size crop needs several refinement cycles.
 
+What the hook does:
+
+* At a detector, it cuts the crop region of each detection to the aspect ratio
+  of `mode`, so that the crop is not stretched. The box keeps its place in the
+  region. Before V9.3.1 the region was cut from one side, and a box in the middle
+  of its region could end up at the edge of the new region or partly outside it.
+* While sampling, it samples each crop at the size of `mode`, whatever
+  `guide_size` and `max_size` say. It samples a batch of two latents and keeps
+  the first.
+* `FaceDetailer` and `FaceDetailer (pipe)` give the hook to their detector and
+  to their sampling, so both happen there. With `Detailer (SEGS)`, connect the
+  hook to the detector as well, or apply it to the SEGS with
+  [Apply Crop Region Hook (SEGS)](#apply-a-crop-region-hook-to-existing-segs).
+* The hook does not check that the model is a CoreML model. Any model samples
+  with it.
+
+[![The CoreML hook at a detector and in DetailerDebug (SEGS): a crop region of the shape 512 x 768, sampled at 512 x 768](../workflow/hooks-coreml.png)](../workflow/hooks-coreml.png)
+
+* The example image is [hooks-hiker.png](../images/inputs/hooks-hiker.png), the picture of [the crop region examples](#give-the-long-side-the-margin-of-the-short-side). The model is `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`.
+* `BBOX Detector (SEGS)` finds the hiker with `segm/person_yolov8m-seg.pt` and `crop_factor` 3, with `CoreMLDetailerHookProvider` in `512x768` at its `detailer_hook`. The hook cuts the tall crop region to 160 x 240, the shape of 512 x 768. `SEGSPreview` shows it.
+* `DetailerDebug (SEGS)` gets the same hook through `DetailerHookCombine`, joined with `Detailer Advanced Options Hook` with `return_upscaled_crops` on, so that its crop outputs keep the size they were sampled at. `cropped` shows the crop enlarged to 512 x 768, and `cropped_refined` the same crop after sampling at `denoise` 0.5 with the prompt `photo of a hiker in a red hooded jacket and dark trousers standing on a sandy beach, seen from behind, sea, sunny day, detailed`: the hiker comes out sharp.
+* The last preview shows the refined hiker pasted back into the picture.
+
 ## Return cycle images and set VAE options
 
-Use `DetailerAdvancedOptionsHook` to return intermediate cycle results or choose
+Use `Detailer Advanced Options Hook` to return intermediate cycle results or choose
 VAE encoding and decoding modes.
 
 1. Put your existing hook on Combine's `hook1` and Advanced Options on `hook2`.
@@ -383,43 +551,26 @@ The [Advanced Options tutorial](detailer_advanced_options.md) separates
 [cycle selection](detailer_advanced_options.md#select-a-result-from-each-cycle) and
 [VAE tiling](detailer_advanced_options.md#configure-vae-tiling-on-its-own).
 It also explains [combining them](detailer_advanced_options.md#combine-options-after-checking-them-separately)
-after checking each feature separately.
-
-<details>
-<summary>Workflow PNG: cycle selection with denoise, Advanced Options and Preview</summary>
-
-[![Denoise scheduler, Advanced Options and Preview with cycle-2 selection](../workflow/detailer-advanced-options.png)](../workflow/detailer-advanced-options.png)
-
-</details>
-
-<details>
-<summary>Workflow PNG: ordinary VAE baseline — cycle output disabled</summary>
-
-[![Ordinary VAE baseline with one cycle](../workflow/detailer-vae-untiled.png)](../workflow/detailer-vae-untiled.png)
-
-</details>
-
-<details>
-<summary>Workflow PNG: tiled VAE only — cycle output disabled</summary>
-
-[![Tiled VAE with one cycle](../workflow/detailer-vae-tiled.png)](../workflow/detailer-vae-tiled.png)
-
-</details>
-
-<details>
-<summary>Workflow PNG: combined application — cycle selection and VAE tiling</summary>
-
-[![Combined cycle-selection and VAE workflow](../workflow/detailer-advanced-options-vae.png)](../workflow/detailer-advanced-options-vae.png)
-
-</details>
+after checking each feature separately, and has an example workflow for cycle
+selection, one for VAE tiling and one for crops at the sampled size.
 
 ## Example validation
 
-The original hook PNGs covered by the regression suite are retained as fixed
-references. Their hook
-connections and widget names, order and saved values are checked through native
-loading, Export and reload in both positional and named restoration modes.
-These loading checks do not establish that every historical model and extension
-in those graphs can execute in a current installation. The
-[Advanced Options validation notes](detailer_advanced_options.md#regression-checks)
-describe the separate sampling and workflow checks for those examples.
+What each example of this page needs to run:
+
+| Example | Models | Example image | Other node pack |
+| --- | --- | --- | --- |
+| [detailer-hook-v2.png](../workflow/detailer-hook-v2.png) | `SDXL/juggernautXL_juggernautX.safetensors` | [hooks-armor.png](../images/inputs/hooks-armor.png) | ComfyUI_Noise, only for Switch input 2 |
+| [hooks-variation-seed.png](../workflow/hooks-variation-seed.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | [sam-two-people.png](../images/sam-two-people.png) | none |
+| [detailer-with-detail-daemon.png](../workflow/detailer-with-detail-daemon.png) | an SD1.5 model, `bbox/face_yolov8m.pt`, `sam_vit_b_01ec64.pth` | none | Detail Daemon |
+| [PreviewDetailerHookProvider-v2.png](../workflow/PreviewDetailerHookProvider-v2.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` | none | none |
+| [hooks-segs-filters.png](../workflow/hooks-segs-filters.png) | `bbox/face_yolov8m.pt` | [combination-original.png](../images/combination-original.png) | none |
+| [hooks-combine.png](../workflow/hooks-combine.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | [sam-two-people.png](../images/sam-two-people.png) | none |
+| [hooks-label-filter.png](../workflow/hooks-label-filter.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `segm/deepfashion2_yolov8s-seg.pt` | none | none |
+| [hooks-crop-equal-margin.png](../workflow/hooks-crop-equal-margin.png), [hooks-crop-region.png](../workflow/hooks-crop-region.png), [hooks-crop-multiple.png](../workflow/hooks-crop-multiple.png) | `segm/person_yolov8m-seg.pt` | [hooks-hiker.png](../images/inputs/hooks-hiker.png) | none |
+| [hooks-apply-crop-region.png](../workflow/hooks-apply-crop-region.png) | none | [hooks-armor.png](../images/inputs/hooks-armor.png) | none |
+| [hooks-coreml.png](../workflow/hooks-coreml.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `segm/person_yolov8m-seg.pt` | [hooks-hiker.png](../images/inputs/hooks-hiker.png) | none |
+| [detailer-auto-retry.png](../workflow/detailer-auto-retry.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | none | none |
+| [hooks-lama.png](../workflow/hooks-lama.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` | [hooks-hiker.png](../images/inputs/hooks-hiker.png) | comfyui-lama-remover, with `big-lama.pt` in its `ckpts` folder |
+| [hooks-round-corners.png](../workflow/hooks-round-corners.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | [sam-two-people.png](../images/sam-two-people.png) | none |
+| [detailer-advanced-options-v2.png](../workflow/detailer-advanced-options-v2.png), [detailer-vae-tiled.png](../workflow/detailer-vae-tiled.png), [detailer-upscaled-crops.png](../workflow/detailer-upscaled-crops.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | none | none |
