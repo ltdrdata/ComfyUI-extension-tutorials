@@ -93,6 +93,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [ImpactNeg](logic.md#impactlogicaloperators-and-impactneg) | `ImpactNeg` | Returns the opposite of a BOOLEAN. | [Logic and flow control](logic.md) |
 | [ImpactValueReceiver](logic.md#impactvaluesender-and-impactvaluereceiver) | `ImpactValueReceiver` | Gives the value that an ImpactValueSender sent last, as the type in typ. | [Logic and flow control](logic.md) |
 | [ImpactValueSender](logic.md#impactvaluesender-and-impactvaluereceiver) | `ImpactValueSender` | Sends a number, text or boolean to every ImpactValueReceiver with the same link_id. | [Logic and flow control](logic.md) |
+| [MASK isn't Empty](logic.md#mask-isnt-empty) | `ImpactIsNotEmptyMask` | Returns true when a mask has a pixel that is not 0. | [Logic and flow control](logic.md) |
 | [SEGS isn't Empty](logic.md#segs-isnt-empty) | `ImpactIsNotEmptySEGS` | Returns true when a SEGS holds at least one SEG. | [Logic and flow control](logic.md) |
 
 ## ImpactPack/Logic/_for_test

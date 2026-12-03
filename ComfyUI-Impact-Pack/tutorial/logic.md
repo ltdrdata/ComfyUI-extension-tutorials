@@ -126,6 +126,29 @@ These nodes hold values, compare them and choose with the result: which value go
 * `Count Elts in SEGS` and `Preview as Text` show the number of SEGs that the branch returns. In a real workflow, a detailer takes the `SEGS` of the branch.
 * The example image is [sam-two-people.png](../images/sam-two-people.png).
 
+### MASK isn't Empty
+
+After V9.4, `MASK isn't Empty` (`ImpactIsNotEmptyMask`) is true when the mask has at least one pixel that is not 0, and false for a black mask. Give it a mask to skip the work on a picture where nothing is masked.
+
+* A mask batch is true when any mask of the batch has such a pixel.
+* A faint pixel counts too. To count faint values as black, put [ToBinaryMask](masks.md#tobinarymask) before it.
+* Up to V9.4, `MASK to SEGS` with `combined` on and `SEGS isn't Empty` after it give the same answer.
+
+The workflow below inpaints the area that is painted in the mask editor of `Load Image`, and passes a picture without a mask on as it is.
+
+[![MASK isn't Empty and ImpactConditionalBranch inpaint the area painted in the mask of Load Image](../workflow/logic-mask-isnt-empty.png)](../workflow/logic-mask-isnt-empty.png)
+
+* `Load Image` loads [sam-rough-top.png](../images/inputs/sam-rough-top.png): the photo [sam-two-people.png](../images/sam-two-people.png) with a rough mask painted over the top of the woman.
+* `VAE Encode (for Inpainting)`, `KSampler` and `VAE Decode` paint the prompt `photo of a woman wearing a red knitted sweater, in a park` into the mask, with the inpainting model `SD1.5/epicrealism_v10-inpainting.safetensors`.
+* `MASK isn't Empty` is true, so `ImpactConditionalBranch` returns the inpainted picture.
+
+[![The same workflow with a picture without a mask returns the picture as it was](../workflow/logic-mask-isnt-empty-skip.png)](../workflow/logic-mask-isnt-empty-skip.png)
+
+* The same workflow with [sam-two-people.png](../images/sam-two-people.png), which has no mask. For such a picture `Load Image` gives a black mask, so `MASK isn't Empty` is false and the branch returns the picture of `Load Image`.
+* The six nodes from `Load Checkpoint` to `VAE Decode` do not run, and the model is not loaded, because the branch computes only the value it returns.
+* Without the branch, the picture without a mask is encoded, sampled for all its steps and decoded. Nothing is painted, and the pass through the VAE still changes most of its pixels a little.
+* Put the two pictures into `ComfyUI/input`.
+
 ### ImpactMinMax
 
 `ImpactMinMax` returns the greater of `a` and `b` with `mode` at `max`, and the smaller with `min`.
