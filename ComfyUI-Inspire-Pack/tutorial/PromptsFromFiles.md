@@ -156,8 +156,8 @@ my_prompts:
 * `prompt_dir` lists the folders directly in the `prompts` folder, and in the folders of `inspire_prompts`.
 * The node also reads the files in the subfolders of the selected folder. It reads the files in the order of their paths.
 * A prompt without `name:` gets the full path of its file on your disk as its name. Give each prompt a `name:` line when the name goes into `filename_prefix`: `Save Image` does not take a full path. See [Other errors](#other-errors).
-* With `reload` set to `if file changed`, the node reads the files at every run.
-* `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files. With `load_cap` 0, `remaining_count` is `False`.
+* With `reload` set to `if file changed`, the node reads the files again only when one of them changed. Up to V1.25 it reads them at every run.
+* `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files. Up to V1.25, with `load_cap` 0, `remaining_count` is `False` in place of 0.
 
 The workflow below reads a folder `still-life` with three files. Make the folder in the `prompts` folder of the pack, with a subfolder `more`, and save these three files in it, in UTF-8. Then press `R` on the canvas, so that `prompt_dir` lists the folder.
 
@@ -193,7 +193,7 @@ name: bread
 
 * `Load Prompts From Dir (Inspire)` reads `flowers.txt`, `fruit.txt` and `more/bread.txt`, in the order of their paths, and returns their four prompts as one list.
 * `Unzip Prompt (Inspire)` gives the name and the positive text of each prompt: roses, apple, banana and bread.
-* `count` is 4. `remaining_count` is `False`, because `load_cap` is 0.
+* `count` is 4. With `load_cap` 0, `remaining_count` is 0 after V1.25 and `False` up to V1.25.
 
 ## Unzip Prompt and Zip Prompt
 
@@ -233,7 +233,8 @@ What the node takes and returns:
 * `image`, `positive` and `negative` are lists with one item for each picture. The pictures come out unchanged.
 * Link `image` to `VAE Encode` and `positive` and `negative` to two `CLIP Text Encode (Prompt)` nodes. The nodes after them run once for each picture, each picture with its own prompt. See [Lists and batches](../../ComfyUI-Impact-Pack/tutorial/lists.md#a-list-or-a-batch).
 * `default_positive` and `default_negative` are used only when there are more pictures than prompts.
-* `prompt_label` gives nothing: the node returns only `image`, `positive` and `negative`, and the name of a prompt is lost. Leave `prompt_label` unlinked.
+* After V1.25 `prompt_label` gives the name of each prompt, one for each picture.
+* Up to V1.25 `prompt_label` gives nothing: the node returns only `image`, `positive` and `negative`, and the name of a prompt is lost. Leave `prompt_label` unlinked there.
   * A link to `prompt_label` stops the run at the node with `list index out of range`.
   * When the node already ran without that link, a run with the link never ends, and no later run starts until you start ComfyUI again.
 

@@ -30,7 +30,7 @@ The samplers of the Inspire Pack sample as the `KSampler` of ComfyUI does, with 
 
 * `CPU` makes the noise on the CPU, as the `KSampler` of ComfyUI does. With `batch_seed_mode` set to `comfy` and no variation, `KSampler (inspire)` gives the picture of the `KSampler` of ComfyUI.
 * `GPU(=A1111)` makes the noise on the GPU, the way the A1111 WebUI makes it. The same seed then gives other noise, and another picture.
-* The pack seeds the GPU noise with `torch.cuda.manual_seed`, which seeds the CUDA device only. On a machine where ComfyUI does not run on CUDA, such as a Mac or a machine with a CPU only, the seed does not set the noise of `GPU(=A1111)`. Use `CPU` there.
+* After V1.25, on a machine where ComfyUI runs on the CPU only, `GPU(=A1111)` follows the seed and gives the picture of `CPU`. Up to V1.25 the seed does not set its noise there. On a device that is neither CUDA nor the CPU, such as a Mac, the pack seeds the noise with `torch.cuda.manual_seed`, which seeds the CUDA device only, so the seed does not set the noise of `GPU(=A1111)`. Use `CPU` there.
 * `GPU+internal_seed` and `CPU+internal_seed` make the noise in the same places, and read `internal_seed`. See [internal_seed](#internal_seed).
 
 To make a picture of the A1111 WebUI again, match two more things.
@@ -166,10 +166,10 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 
 ### What to watch for
 
-* On a machine with an NVIDIA GPU, use `GPU(=A1111)`. With `CPU` there, every `seed:strength` is skipped, and the log shows `IGNORED: SeedExplorer failed to processing` for each: `3, 8:1.0` gives the picture of `3`.
+* Up to V1.25, on a machine with an NVIDIA GPU, use `GPU(=A1111)`. With `CPU` there, every `seed:strength` is skipped, and the log shows `IGNORED: SeedExplorer failed to processing` for each: `3, 8:1.0` gives the picture of `3`. After V1.25 `CPU` mixes the seeds too: `3, 8:1.0` gives the picture of `8`.
 * Keep the strengths small, 0.05 or less in all, or use 1. Seed Explorer mixes the noises without scaling the sum back, as `linear` of the samplers does, so each item makes the noise weaker: with Juggernaut XL, `1, 20:0.05, 33:0.05` turns the armor and the ruin of the example above into a plain suit and a plain wall.
 * `variation_method` is not read: `slerp` gives the same pixels as `linear`.
-* Without CUDA, `GPU(=A1111)` does not follow the seed. See [noise_mode](#noise_mode).
+* Up to V1.25, without CUDA, `GPU(=A1111)` does not follow the seed. See [noise_mode](#noise_mode).
 
 ## Composite Noise
 
@@ -178,7 +178,7 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * `mode` decides where the source goes: `center`, `left-top`, `right-top`, `left-bottom`, `right-bottom`, or `xy` at `x` and `y`.
 * `x` and `y` count cells of the latent, and a cell is 8 x 8 pixels of the picture. `x` 32 is 256 pixels from the left, though the widget steps by 8. On a 512 x 512 destination, a 256 x 256 source at `xy` 32, 32 gives the pixels of `right-bottom`.
 * A source that reaches past the destination is cut at its edge.
-* On a destination that is not square, `right-top`, `left-bottom` and `right-bottom` take the height for the width, and paste at the wrong place or not at all. On a 384 x 256 destination with a 256 x 256 source, `right-top` gives the pixels of `left-top`. Use `center`, `left-top` or `xy` there.
+* Up to V1.25, on a destination that is not square, `right-top`, `left-bottom` and `right-bottom` take the height for the width, and paste at the wrong place or not at all. On a 384 x 256 destination with a 256 x 256 source, `right-top` gives the pixels of `left-top`. Use `center`, `left-top` or `xy` there. After V1.25 the three modes paste at their corners: on a 384 x 320 destination with a 256 x 256 source, `right-top` gives the pixels of `xy` at 16, 0, and `right-bottom` those of `xy` at 16, 8.
 
 [![The noise of seed 2 pasted into the noise of seed 1](../workflow/composite-noise.png)](../workflow/composite-noise.png)
 
@@ -200,7 +200,7 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * `KSampler Progress (Inspire)` has `omit_start_latent` on by default, and `KSampler Advanced Progress (Inspire)` has it off.
 * The two nodes have no `batch_seed_mode` and no variation.
 * With `denoise` below 1, `KSampler Progress (Inspire)` runs the last steps of a longer schedule, as `KSampler` does, and the progress counts those steps only.
-* With a FLUX.1 model, or another model with 16 latent channels, `KSampler Advanced Progress (Inspire)` with `omit_start_latent` off stops on an `Empty Latent Image` of ComfyUI with `Sizes of tensors must match except in dimension 0. Expected size 4 but got size 16`. Turn `omit_start_latent` on, or use the empty latent of that model, such as `EmptySD3LatentImage`.
+* Up to V1.25, with a FLUX.1 model, or another model with 16 latent channels, `KSampler Advanced Progress (Inspire)` with `omit_start_latent` off stops on an `Empty Latent Image` of ComfyUI with `Sizes of tensors must match except in dimension 0. Expected size 4 but got size 16`. Turn `omit_start_latent` on, or use the empty latent of that model, such as `EmptySD3LatentImage`. After V1.25 it runs on that latent too.
 
 [![The steps of a sampling](../workflow/ksampler-progress.png)](../workflow/ksampler-progress.png)
 
@@ -267,7 +267,7 @@ This workflow raises the CFG on SDXL from 1 to 4 with `exp`. It uses the SDXL ch
 * For each attention call, the node picks one of the `swap_size` largest numbers of tiles that divide the size. `seed` decides the picks, where the `HyperTile` of ComfyUI picks at random.
 * With `swap_size` 1 there is one choice, and `seed` changes nothing.
 * `max_depth` and `scale_depth` work as in the `HyperTile` of ComfyUI.
-* The picks start from `seed` when the node runs, which is when its inputs change. While they stay the same, every sampling goes on with the picks of the samplings before it. With seed 3, then 4, then 3 again in the sampler, the second picture of seed 3 differs from the first.
+* After V1.25 the picks start from `seed` at every sampling: with seed 3, then 4, then 3 again in the sampler, the two pictures of seed 3 are equal. Up to V1.25 the picks start from `seed` only when the node runs, which is when its inputs change. While they stay the same, every sampling goes on with the picks of the samplings before it, and the second picture of seed 3 differs from the first.
 
 [![HyperTile on the second pass of a hires fix](../workflow/hypertile-inspire.png)](../workflow/hypertile-inspire.png)
 

@@ -67,8 +67,9 @@ Several images, masks or other values can travel along one link in two forms: as
 
 [![Dilate Mask on each mask of a batch](../workflow/dilate-mask-each.png)](../workflow/dilate-mask-each.png)
 
-* `SAMDetector (segmented)` returns in `batch_masks` a batch with the mask of each face. [Dilate Mask](masks.md#dilate-mask) takes one mask, so `Mask Batch to Mask List` turns the batch into a list of two masks first.
+* `SAMDetector (segmented)` returns in `batch_masks` a batch with the mask of each face. `Mask Batch to Mask List` turns the batch into a list of two masks.
 * `Dilate Mask` runs once for each mask. `Mask List to Mask Batch` joins the two grown masks into a batch again.
+* Up to V9.4, [Dilate Mask](masks.md#dilate-mask) takes one mask and needs the list. After V9.4 it takes the batch itself. The list is still the way to run a node that takes one mask once for each mask of a batch.
 
 ## Select Nth Item (Any list)
 

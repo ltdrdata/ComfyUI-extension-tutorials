@@ -103,7 +103,7 @@ image: 100
 * The box fills when the node is placed or loaded, when the node runs, and when you click **Refresh**. The text that a workflow file holds is replaced.
 * **Refresh** shows the cache as it is now.
 * **Remove Key** removes the text key typed into `key`, and empties `key`. A key that is not in the cache, or a number key, makes the server answer with an error, and nothing is removed.
-* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. An empty line among them makes the server refuse the whole text with `not enough values to unpack (expected 2, got 1)`, and the sizes stay as they were.
+* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. Up to V1.25 an empty line among them makes the server refuse the whole text with `not enough values to unpack (expected 2, got 1)`, and the sizes stay as they were. After V1.25 empty lines are skipped.
 * **Clear** removes every key of the cache. The sizes stay.
 * The node returns nothing. Its run only fills the box.
 
@@ -126,7 +126,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 `Remove Backend Data (Inspire)` (`RemoveBackendData //Inspire`) removes `key` from the cache when it runs.
 
-* `*` removes every key, of every workflow. The sizes set with **Save Settings** go back to those of `cache_settings.json`.
+* `*` removes every key, of every workflow. Up to V1.25 the sizes set with **Save Settings** go back to those of `cache_settings.json`. After V1.25 they stay.
 * A key that is not there writes `[Inspire Pack] RemoveBackendData: invalid data key <key>` into the log. The run goes on.
 * `signal_opt` takes any value and passes it on as `signal` after the removal. Link it to make the removal wait for a node, and link `signal` to make other nodes wait for the removal.
 * Removal takes the data out of the cache. A model stays in memory while another node or ComfyUI still holds it.
@@ -139,6 +139,45 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 **Remove Key** and **Clear** of [Show Cached Info](#show-cached-info) do the same without a run.
 
+## Cache Bridge
+
+`Cache Bridge (Inspire)` (`CacheBridge //Inspire`) came after V1.25. It sits on a link, keeps the data that passes through it under `key`, and on later runs gives that data out without running the nodes before it. Use it to hold the result of a slow part of a workflow, such as a sampled picture, while you work on the nodes after it.
+
+* `key` and `tag` are those of [Cache Backend Data](#cache-backend-data). The data is an entry of the backend cache, so `Show Cached Info (Inspire)`, `Retrieve Backend Data (Inspire)` and `Remove Backend Data (Inspire)` see it as any other.
+* `data` is the input. The output `data` gives what is cached under `key`.
+* The first run with a key that is not in the cache takes the input: the nodes before the bridge run, and their result is cached and passed on.
+* After that, a run gives the cached data, and the nodes before the bridge do not run, also when their widgets changed. A new seed there changes nothing.
+* `trigger` asks for the input again. A flip in either direction is the trigger: neither position means "refresh", only the change counts, and nothing has to be set back. The run after a flip runs the nodes before the bridge, replaces the cached data with their result and passes it on.
+* The triggered run takes what the nodes before the bridge make on that run. When nothing there changed since their last run, ComfyUI gives their last result again.
+* While the bridge gives the cached data, you can mute the nodes before it (Ctrl+M) or unlink `data`. Mute at least the node that is linked to `data`. With only an earlier node muted, the node at `data` misses an input, and ComfyUI refuses the prompt with `Required input is missing`.
+* With nothing cached under `key` and `data` unlinked or muted, the run stops at the bridge with ``[CacheBridge] Nothing is cached under '<key>'. Connect `data` to a node that is not muted and run again.``
+* A list is kept as a whole.
+* The cache lives in the memory of the server. After ComfyUI starts again, the first run takes the input again.
+
+[![Five runs: the picture is kept, a flip of trigger takes a new one, and the node at data is muted](../video/cache-bridge.gif)](../video/cache-bridge.mp4)
+
+The video runs the workflow below five times. The `seed` of `KSampler` is on `randomize` there, so it changes after every **Run**.
+
+1. The first **Run** samples a lighthouse, and the bridge keeps the picture under `lighthouse`.
+2. The second **Run** has another seed. The bridge gives the kept picture, and the sampler does not run: the run ends at once.
+3. A click on `trigger`, then **Run**: the sampler runs, and the bridge keeps and gives the new picture.
+4. **Run** without another flip gives that picture again.
+5. `VAE Decode`, the node at `data`, is muted. **Run** still gives the kept picture.
+
+Click the picture for the video file.
+
+[![A sampler, Cache Bridge and a preview after the first run](../workflow/cache-bridge.png)](../workflow/cache-bridge.png)
+
+* `KSampler` samples a lighthouse on a cliff at 768 x 512 with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, and `VAE Decode` gives the picture to `data` of `Cache Bridge (Inspire)`.
+* The bridge has the key `lighthouse` and the tag `image`. Nothing was cached under that key, so this run took the picture and passed it on to the preview.
+
+[![The same workflow with every node before the bridge muted](../workflow/cache-bridge-muted.png)](../workflow/cache-bridge-muted.png)
+
+* The checkpoint, the prompts, the latent, the sampler and `VAE Decode` are muted. The prompt of this run holds only the bridge and the preview.
+* The preview shows the picture of the run above, pixel for pixel. No checkpoint is loaded for it.
+* Run the first workflow before this one: after a start of ComfyUI, the key is not in the cache.
+
+
 ## Lists
 
 `Cache Backend Data List (Inspire)` (`CacheBackendDataList //Inspire`) and `Cache Backend Data List [NumberKey] (Inspire)` (`CacheBackendDataNumberKeyList //Inspire`) keep a whole list under one key.
@@ -146,7 +185,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 * They take the list in one run. `data opt` passes the list on.
 * `Retrieve Backend Data (Inspire)` returns the list, and the next node runs once for each item.
 * `Cache Backend Data (Inspire)` is not for lists: it runs once for each item, and the key keeps the last item.
-* Do not use `*` as the key of a list form. It caches the list under `*`, and `Remove Backend Data (Inspire)` with `*` then removes every key, not that one.
+* `*` is not a key of a list form either. After V1.25 the node caches nothing with it, passes `None` on, and the log shows `[Inspire Pack] CacheBackendDataList: '*' is reserved key. Cannot use that key`. Up to V1.25 it caches the list under `*`, and `Remove Backend Data (Inspire)` with `*` then removes every key, not that one.
 
 The two workflows below cache lists and number keys, and read them back. Run the first, then the second. They need no model.
 

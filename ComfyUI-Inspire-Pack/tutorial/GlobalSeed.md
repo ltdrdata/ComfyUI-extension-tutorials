@@ -21,6 +21,10 @@
 * Global Seed and Seed Logger are output nodes, so they run without a link.
 * Click **Run** again: every seed becomes 104, and both pictures change together.
 
+[![Two runs: every seed becomes 103, then 104](../video/global-seed.gif)](../video/global-seed.mp4)
+
+* The video shows the two runs. The nodes are moved closer together there, and the workflow is the same. Click the picture for the video file.
+
 ## Global Seed
 
 `Global Seed (Inspire)` (`GlobalSeed //Inspire`) changes every number widget named `seed` or `noise_seed` in the workflow: the seeds of `KSampler`, `KSampler (Advanced)`, `RandomNoise`, the samplers and detailers of the Inspire and Impact Packs, `Seed Logger (Inspire)`, and any other node with such a widget.
@@ -91,7 +95,7 @@ The widget of a node shows the seed of the run only when its own `control_after_
 To link a seed, add `Int` (**Add Node** > `utilities` > `primitive`, or search for `Int`), and drag a link from its output onto the `seed` widget.
 
 * The `Primitive` node of older workflows does not keep a seed out. It puts its number into the prompt like a typed value, and Global Seed replaces it.
-* After a Run, a linked seed widget holds the link in place of a number. When you remove the link, the widget shows `NaN`. Type a seed into it before the next Run. With `NaN`, the Run sends the old link in place of a seed, and when the linked node is gone, it stops with `Failed to convert an input value to a INT value`.
+* Up to V1.25, after a Run, a linked seed widget holds the link in place of a number. When you remove the link, the widget shows `NaN`. Type a seed into it before the next Run. With `NaN`, the Run sends the old link in place of a seed, and when the linked node is gone, it stops with `Failed to convert an input value to a INT value`. After V1.25 the widget keeps its number through a Run and shows it again when the link is removed.
 
 To stop Global Seed for a while, mute or bypass it: right-click the node and use **Mode** or **Bypass**. The seeds then keep their values, and `$GlobalSeed.value$` stays as it is in a text.
 
@@ -142,7 +146,7 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 * With the same sampler, scheduler and seed on both sides, the pictures differ only by `cfg`: they are the pictures of the first example.
 * It sets `KSampler (inspire)` and any other node with both widgets in the same way. `KSamplerSelect` has only `sampler_name` and `BasicScheduler` only `scheduler`. Both keep theirs.
 * Like Global Seed, it works when the page sends the prompt, needs no link and has no output. Mute or bypass it to stop it.
-* `scheduler` lists the schedulers of ComfyUI and the extra schedulers of the Inspire Pack, such as `AYS SD1` and `GITS[coeff=1.2]`. `KSampler` and `KSampler (Advanced)` of ComfyUI list only the schedulers of ComfyUI. With an extra scheduler, **Run** shows `Invalid input: The value AYS SD1 for KSampler's scheduler is not available.`, and that sampler does not run. The samplers of the Inspire and Impact Packs take them.
+* `scheduler` lists the schedulers of ComfyUI and the extra schedulers of the Inspire Pack, such as `AYS SD1` and `GITS[coeff=1.2]`. `KSampler` and `KSampler (Advanced)` of ComfyUI list only the schedulers of ComfyUI. After V1.25 Global Sampler leaves the `scheduler` of such a node as it is and still sets its `sampler_name`: with `dpmpp_2m` and `AYS SD1`, `KSampler` runs with `dpmpp_2m` and its own scheduler. Up to V1.25, with an extra scheduler, **Run** shows `Invalid input: The value AYS SD1 for KSampler's scheduler is not available.`, and that sampler does not run. The samplers of the Inspire and Impact Packs take the extra schedulers.
 * A link does not keep a node out. A `KSampler (inspire)` with `scheduler` linked from `Impact Scheduler Adapter` of the Impact Pack got the scheduler of Global Sampler in place of the link. With `sampler_name` or `scheduler` linked from the `Primitive` node, the node got the sampler and the scheduler of Global Sampler.
 
 ## Nodes inside a subgraph

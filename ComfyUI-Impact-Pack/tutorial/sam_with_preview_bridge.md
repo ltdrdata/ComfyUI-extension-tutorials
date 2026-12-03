@@ -9,6 +9,11 @@
 * The mask is saved on the node, not in the workflow. A workflow loaded from the picture has no mask on its `Preview Bridge` until you make one as below.
 * The example image is [sam-two-people.png](../images/sam-two-people.png).
 
+[![The whole way in one video: Run, Open in SAM Detector, points, Detect, Save to node, Run](../video/interactive-sam.gif)](../video/interactive-sam.mp4)
+
+* The video shows the steps of the next section on this workflow: two points on the shirt, three points to leave out, `Detect`, `Save to node`, and a second **Run** that repaints only the shirt. Click the picture for the video file.
+
+
 ## Making a mask with the SAM Detector
 
 1. Run the workflow once. A `Preview Bridge` shows its picture only after it ran. Before that, the SAM Detector shows a notice in place of opening.

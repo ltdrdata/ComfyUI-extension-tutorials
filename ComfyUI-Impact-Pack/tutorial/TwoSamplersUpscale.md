@@ -21,7 +21,7 @@
 * Each sampler takes the model and the prompts of its own `BASIC_PIPE`. The provider takes only the VAE from its own `basic_pipe`, or from `vae` on the variant without a pipe.
 * In each step, the base sampler first samples everything where the mask is below 1.0. The mask sampler then samples the mask. The mask is resized to the size of each step.
 * `pk_hook_base_opt` and `pk_hook_mask_opt` are hooks for the two samplers. See [Hooks (PK_HOOK)](upscale.md#hooks-pk_hook).
-* A hook that works on the whole latent before the samplers, such as `UnsamplerHookProvider`, acts from `pk_hook_base_opt`. With `upscale_model_opt` connected, it acts from `pk_hook_mask_opt` instead.
+* A hook that works on the whole latent before the samplers, such as `UnsamplerHookProvider`, acts from `pk_hook_base_opt`. Up to V9.4, with `upscale_model_opt` connected, it acts from `pk_hook_mask_opt` instead, and one at `pk_hook_base_opt` does nothing.
 * Since V8.33 the tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension does not need to be installed, and a tiled sampler as the base sampler works on current ComfyUI again.
 * A `TiledKSamplerProvider` samples each tile with the whole prompt, so at a high denoise a tile can paint the subject of the prompt again. Keep its denoise low.
 

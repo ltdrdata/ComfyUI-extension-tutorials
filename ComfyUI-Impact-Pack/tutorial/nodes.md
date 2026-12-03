@@ -44,7 +44,8 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [DetailerDebug (SEGS)](detailers.md#detailer-segs-and-its-variants) | `DetailerForEachDebug` | Refine each SEG like Detailer (SEGS) and also return the crops before and after sampling | [Detailers](detailers.md) |
 | [DetailerDebug (SEGS/pipe)](detailers.md#detailer-segs-and-its-variants) | `DetailerForEachDebugPipe` | Refine each SEG from a basic pipe and return the SEGS, the pipe and the crops before and after | [Detailers](detailers.md) |
 | [MaskDetailer (pipe)](detailers.md#maskdetailer-pipe) | `MaskDetailerPipe` | Refine each separate area of a mask with the models of a basic pipe | [Detailers](detailers.md) |
-| [NoiseInjectionDetailerHookProvider](detailer_hooks.md#inject-noise-between-cycles) | `NoiseInjectionDetailerHookProvider` | Adds noise to the latent before each Detailer cycle; needs ComfyUI_Noise. | [Detailer hooks](detailer_hooks.md) |
+| [NoiseInjectionDetailerHookProvider](detailer_hooks.md#inject-noise-between-cycles) | `NoiseInjectionDetailerHookProvider` | Adds noise to the latent before each Detailer cycle; needs ComfyUI_Noise up to V9.4. | [Detailer hooks](detailer_hooks.md) |
+| [SamplingSizeDetailerHookProvider](detailer_hooks.md#sample-each-crop-at-a-listed-resolution) | `SamplingSizeDetailerHookProvider` | Samples each crop at the listed resolution closest to its shape, and fits the crop region to that shape. | [Detailer hooks](detailer_hooks.md) |
 | [SEGSDetailer](detailers.md#segsdetailer-and-segspaste) | `SEGSDetailer` | Refine each SEG of a SEGS without pasting it, and return the SEGS with the refined crops | [Detailers](detailers.md) |
 | [SEGSDetailer For Video (SEGS/pipe)](detailers.md#detailers-for-video) | `SEGSDetailerForAnimateDiff` | Refine each SEG in all frames of a video and return the SEGS without pasting | [Detailers](detailers.md) |
 | [SEGSPaste](detailers.md#segsdetailer-and-segspaste) | `SEGSPaste` | Paste the crops of a SEGS into an image, frame by frame for a batch | [Detailers](detailers.md) |
@@ -88,7 +89,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [ImpactConvertDataType](logic.md#impactconvertdatatype) | `ImpactConvertDataType` | Turns any value into a STRING, a FLOAT, an INT and a BOOLEAN at once. | [Logic and flow control](logic.md) |
 | [ImpactFloat](logic.md#values) | `ImpactFloat` | Holds a decimal number and returns it. | [Logic and flow control](logic.md) |
 | [ImpactIfNone](logic.md#impactifnone) | `ImpactIfNone` | Tells whether a value exists, and passes a signal on. | [Logic and flow control](logic.md) |
-| [ImpactInt](logic.md#values) | `ImpactInt` | Holds a whole number from 0 up and returns it. | [Logic and flow control](logic.md) |
+| [ImpactInt](logic.md#values) | `ImpactInt` | Holds a whole number from 0 up and returns it. Linked to the select of a switch, it takes the range of that switch. | [Logic and flow control](logic.md) |
 | [ImpactLogicalOperators](logic.md#impactlogicaloperators-and-impactneg) | `ImpactLogicalOperators` | Combines two BOOLEANs with and, or or xor. | [Logic and flow control](logic.md) |
 | [ImpactNeg](logic.md#impactlogicaloperators-and-impactneg) | `ImpactNeg` | Returns the opposite of a BOOLEAN. | [Logic and flow control](logic.md) |
 | [ImpactValueReceiver](logic.md#impactvaluesender-and-impactvaluereceiver) | `ImpactValueReceiver` | Gives the value that an ImpactValueSender sent last, as the type in typ. | [Logic and flow control](logic.md) |
@@ -196,7 +197,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Iterative Upscale (Image)](upscale.md#iterative-upscale-latenton-pixel-space-iterative-upscale-image) | `IterativeImageUpscale` | Enlarge an image in several steps, resizing and sampling it with an UPSCALER in each step | [Iterative upscale](upscale.md) |
 | [Iterative Upscale (Latent/on Pixel Space)](upscale.md#iterative-upscale-latenton-pixel-space-iterative-upscale-image) | `IterativeLatentUpscale` | Enlarge a latent in several steps, resizing and sampling it with an UPSCALER in each step | [Iterative upscale](upscale.md) |
 | [Latent Scale (on Pixel Space)](upscale.md#latent-scale-on-pixel-space) | `LatentPixelScale` | Resize a latent through pixel space by decoding, resizing and encoding it, without sampling | [Iterative upscale](upscale.md) |
-| [NoiseInjectionHookProvider](upscale.md#noiseinjectionhookprovider) | `NoiseInjectionHookProvider` | Adds noise to the latent of each iterative upscale step; needs ComfyUI_Noise. | [Iterative upscale](upscale.md) |
+| [NoiseInjectionHookProvider](upscale.md#noiseinjectionhookprovider) | `NoiseInjectionHookProvider` | Adds noise to the latent of each iterative upscale step; needs ComfyUI_Noise up to V9.4. | [Iterative upscale](upscale.md) |
 | [PixelKSampleHookCombine](pk_hook.md#join-two-hooks) | `PixelKSampleHookCombine` | Joins two PK_HOOKs into one for an iterative upscaler; hook1 acts first. | [PK_HOOK (Pixel KSample Hook)](pk_hook.md) |
 | [PixelKSampleUpscalerProvider](upscale.md#pixelksampleupscalerprovider-pixelksampleupscalerproviderpipe) | `PixelKSampleUpscalerProvider` | Make an upscaler that resizes each step of an iterative upscale and samples it like a KSampler | [Iterative upscale](upscale.md) |
 | [PixelKSampleUpscalerProviderPipe](upscale.md#pixelksampleupscalerprovider-pixelksampleupscalerproviderpipe) | `PixelKSampleUpscalerProviderPipe` | Make the KSampler upscaler from a BASIC_PIPE, with an optional tile ControlNet | [Iterative upscale](upscale.md) |
@@ -226,7 +227,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Count Elts in SEGS](segs.md#count-elts-in-segs) | `ImpactCount_Elts_in_SEGS` | Returns the number of SEGs in a SEGS | [Working with SEGS](segs.md) |
 | [Decompose (SEGS list)](segs_list.md#decompose-segs-list--assemble-segs-list) | `ImpactDecomposeSEGSList` | Takes a list of SEGS apart and notes on each element which SEGS it came from | [Decompose (SEGS list) / Assemble (SEGS list)](segs_list.md) |
 | [Decompose (SEGS)](segs.md#decompose-and-assemble) | `ImpactDecomposeSEGS` | Takes a SEGS apart into its header and a list of SEG_ELT elements | [Working with SEGS](segs.md) |
-| [Dilate Mask](masks.md#dilate-mask) | `ImpactDilateMask` | Grows a mask by a number of pixels, or shrinks it with a negative number. | [Mask nodes](masks.md) |
+| [Dilate Mask](masks.md#dilate-mask) | `ImpactDilateMask` | Grows a mask, or each mask of a batch, by a number of pixels, or shrinks it with a negative number. | [Mask nodes](masks.md) |
 | [Dilate Mask (SEG_ELT)](segs.md#change-the-mask-or-the-bbox-of-one-seg) | `ImpactDilate_Mask_SEG_ELT` | Grows or shrinks the mask of one SEG_ELT | [Working with SEGS](segs.md) |
 | [Dilate Mask (SEGS)](segs.md#masks) | `ImpactDilateMaskInSEGS` | Grows or shrinks the mask of every SEG in a SEGS | [Working with SEGS](segs.md) |
 | [Edit SEG_ELT](segs.md#edit-a-seg) | `ImpactEdit_SEG_ELT` | Replaces the parts of a SEG_ELT that you connect and keeps the others | [Working with SEGS](segs.md) |
@@ -253,6 +254,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Make List (Any)](lists.md#making-a-list-or-a-batch) | `ImpactMakeAnyList` | Puts values of any type from its inputs into a list | [Lists and batches](lists.md) |
 | [Make Mask Batch](lists.md#making-a-list-or-a-batch) | `ImpactMakeMaskBatch` | Joins its mask inputs into one batch at the size of the first | [Lists and batches](lists.md) |
 | [Make Mask List](lists.md#making-a-list-or-a-batch) | `ImpactMakeMaskList` | Puts its mask inputs into a list, each at its own size | [Lists and batches](lists.md) |
+| [Make Tile SEGS](upscale.md#make-tile-segs) | `ImpactMakeTileSEGS` | Cut a picture into overlapping square tiles as SEGS, with optional irregular edges and filters; in the `ImpactPack/__for_testing` menu up to V9.4 | [Iterative upscale](upscale.md) |
 | [Picker (SEGS)](segs.md#by-hand) | `ImpactSEGSPicker` | Passes on the SEGs you pick in a gallery of their pictures | [Working with SEGS](segs.md) |
 | [Preview Bridge (Image)](previewbridge.md#painting-a-mask) | `PreviewBridge` | Shows a picture and passes it on with a mask that you paint on it in the MaskEditor | [PreviewBridge: Nodes for supporting 'Clipspace' utilization](previewbridge.md) |
 | [Preview Bridge (Latent)](masks.md#painting-a-noise-mask) | `PreviewBridgeLatent` | Shows a latent as a picture and puts a mask painted on it on the latent as its noise mask. | [Mask nodes](masks.md) |
@@ -289,12 +291,6 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Switch (latent/legacy)](logic.md#legacy-switches) | `LatentSwitch` | Passes on the input that select names; the same node as Switch (Any) under an older ID. | [Logic and flow control](logic.md) |
 | [Switch (SEGS/legacy)](logic.md#legacy-switches) | `SEGSSwitch` | Passes on the input that select names; the same node as Switch (Any) under an older ID. | [Logic and flow control](logic.md) |
 | [Wildcard Prompt from String](ImpactWildcard.md#wildcard-prompt-from-string) | `WildcardPromptFromString` | Turns one line of tags for each SEG into a [LAB] wildcard for a Detailer | [ImpactWildcardProcessor/ImpactWildcardEncode](ImpactWildcard.md) |
-
-## ImpactPack/__for_testing
-
-| Node | ID | What it does | Page |
-| --- | --- | --- | --- |
-| [Make Tile SEGS](upscale.md#make-tile-segs) | `ImpactMakeTileSEGS` | Cut a picture into overlapping square tiles as SEGS, with optional irregular edges and filters | [Iterative upscale](upscale.md) |
 
 ## ImpactPack/sampling
 

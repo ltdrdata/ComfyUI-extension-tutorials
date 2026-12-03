@@ -9,6 +9,10 @@
 * Select **Run (Instant)** in the menu next to the Run button and click Run once. The workflow runs for the numbers 0, 1, 2 and 3, and then stops. The picture shows the workflow after that run: the last prompt had the number 3, and the widget already holds 4 for the next one.
 * The run mode is not saved in a workflow. Select it again after loading the picture.
 
+[![Run (Instant) repeats the workflow for 0, 1, 2 and 3, then stops](../video/conditional-stop-iteration.gif)](../video/conditional-stop-iteration.mp4)
+
+* The video selects **Run (Instant)** and clicks Run once. The preview counts 0, 1, 2 and 3, and the repetition ends. Click the picture for the video file.
+
 What the node does when the condition is true:
 
 * **Run (Instant)** stays selected and goes back to idle, as after its own Stop button. Click Run to start again.

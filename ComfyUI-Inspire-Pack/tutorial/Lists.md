@@ -147,7 +147,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 * `signal` passes the list on unchanged. Here it brings the prompts to `CLIP Text Encode (Prompt)`, so each prompt runs with its own seed.
 * `List Counter (Inspire)` counts the prompts: 1, 2, 3 with `base_value` 1. With `base_value` 0 it counts 0, 1, 2.
 * `file name` is a `Format Text` with `landscape_{a}_seed_{b}`: the count and the seed. `file names` shows the three names, and `Save Image` saves the pictures as `landscape_1_seed_…_00001_.png` and so on, so the seed of each picture is in its file name.
-* The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors` at 768 x 512, with 28 steps of `dpmpp_2m_sde` and `karras`. Your run gets other random seeds, so your pictures differ from these.
+* The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors` at 768 x 512, with 28 steps of `dpmpp_2m_sde` and `karras`. The pictures are from V1.25, where every run gets other random seeds, so your pictures differ from these.
 
 ### List Counter
 
@@ -166,9 +166,9 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 ### Random Generator for List
 
 * `random_value` can go to `seed` of a sampler, to give each item a random seed.
-* `seed` does not change the values. Each run of the node gives other values, also with the same `seed`, and two nodes with the same `seed` give different values.
+* After V1.25 `seed` sets the values: the same `seed` gives the same values in every run and in every node. The item at place n gets the value of `seed` + n, so `seed` 8 gives the values of `seed` 7 moved by one item. Up to V1.25 `seed` does not change the values: each run of the node gives other values, also with the same `seed`, and two nodes with the same `seed` give different values.
 * A run in which nothing before the node changed does not run it again, and the values stay.
-* For seeds that you can repeat, use `List Counter (Inspire)` and set the first seed with `base_value`, or keep the seed in the file name, as in the [first workflow of this section](#list-counter-and-random-generator-for-list).
+* Up to V1.25, for seeds that you can repeat, use `List Counter (Inspire)` and set the first seed with `base_value`, or keep the seed in the file name, as in the [first workflow of this section](#list-counter-and-random-generator-for-list).
 
 ## RGB Hex To HSV
 

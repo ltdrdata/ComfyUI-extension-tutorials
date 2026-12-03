@@ -13,6 +13,7 @@ Every node of the Inspire Pack, under the menu it is in. The name of a node lead
 | [Cache Backend Data [NumberKey] (Inspire)](BackendCache.md#number-keys) | `CacheBackendDataNumberKey //Inspire` | Keeps any data in the server's cache under a number key | [Backend cache](BackendCache.md) |
 | [Cache Backend Data List (Inspire)](BackendCache.md#lists) | `CacheBackendDataList //Inspire` | Keeps a whole list in the server's cache under one text key | [Backend cache](BackendCache.md) |
 | [Cache Backend Data List [NumberKey] (Inspire)](BackendCache.md#lists) | `CacheBackendDataNumberKeyList //Inspire` | Keeps a whole list in the server's cache under one number key | [Backend cache](BackendCache.md) |
+| [Cache Bridge (Inspire)](BackendCache.md#cache-bridge) | `CacheBridge //Inspire` | Keeps the data that passes through it in the server's cache and gives it out on later runs, so the nodes before it run only after a flip of trigger | [Backend cache](BackendCache.md) |
 | [Is Cached (Inspire)](BackendCache.md#is-cached) | `IsCached //Inspire` | Returns True when a text key is in the cache | [Backend cache](BackendCache.md) |
 | [Remove Backend Data (Inspire)](BackendCache.md#removing-data) | `RemoveBackendData //Inspire` | Removes a text key from the cache, or every key with * | [Backend cache](BackendCache.md) |
 | [Remove Backend Data [NumberKey] (Inspire)](BackendCache.md#number-keys) | `RemoveBackendDataNumberKey //Inspire` | Removes a number key from the cache | [Backend cache](BackendCache.md) |

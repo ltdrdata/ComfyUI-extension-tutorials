@@ -263,7 +263,7 @@ The node works as follows.
 * In the result, the lake changes most: deep snow covers the near shore, with snow-covered pine trees in it. The forest keeps its place, with snow on the trees near the water. The peaks keep their shape and their rocks and get a little more snow, and the sky keeps the clouds of the summer picture.
 
 * `spec` has one line for each color, in the form `#RRGGBB:value`, such as `#FF0000:1.0`.
-  * Write the hex code in capital letters. A line with `#ff0000` or with a color name is skipped without a message.
+  * A line with a color name is skipped without a message. Up to V1.25 a line with small letters, such as `#ff0000`, or with a space before the code is skipped too, so write the hex code in capital letters there.
   * The value is a number of 0 or more. A value above 1 becomes 1.
 * `base_value` is the value where none of the colors of `spec` is.
 * `dilation` grows each color of `spec` by that many pixels, or shrinks it with a negative value.
