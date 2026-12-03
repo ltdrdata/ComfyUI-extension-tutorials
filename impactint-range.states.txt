@@ -1,0 +1,5 @@
+start: value 0, range 0..9223372036854776000
+linked to Switch (Any): value 1, range 1..3
+linked to both: value 1, range 1..3
+after typing 9: value 3, range 1..3
+after Run: value 3, range 1..3

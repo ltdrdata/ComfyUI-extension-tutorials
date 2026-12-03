@@ -1,0 +1,44 @@
+Measured on 2026-12-03 on an isolated ComfyUI 0.46.0 (a20552b), frontend 1.59.15, Chrome, RTX 4080.
+Impact Pack Main 76c66939, Inspire Pack main 5483ee5, Impact Subpack.
+
+hooks-sampling-size.png (j_sampling.py, shot.py), server log of the Detailer:
+  segment upscale for (86.86, 132.77) | crop region (265, 398) x 2.574 -> (512, 768)
+  segment upscale for (90.07, 118.80) | crop region (285, 356) x 2.877 -> (512, 640)
+  cropped_refined pictures: 512x768 and 512x640
+
+dilate-mask-batch.png (j_dilate.py), Dilate Mask 50 on batch_masks of two faces, bounds of each mask:
+  104 x 129 -> 153 x 178
+  108 x 168 -> 157 x 217
+
+ImpactInt (j_int.py):
+  logic-ifnone.png after loading: value 2, range 1..1 (one linked input)
+  logic-switch-none.png after loading: value 3, range 1..2 (two linked inputs)
+  a new ImpactInt: value 0, range of the node
+  linked to select of a Switch (Any) with three inputs: value 1, range 1..3
+  impactint-range video: 9 typed -> 3
+
+switch-toolbox (j_switch.py, v_switch.py):
+  select before {Inversed Switch: 1, Switch: 1}
+  menu rows: All | Inversed Switch (Any): output2 | Switch (Any): input2
+  select after All {Inversed Switch: 2, Switch: 2}
+
+Cache Bridge (j_cache.py, v_cache.py), five runs, seed on randomize:
+  pixel hash of the preview: A, A, B, B, B (first run, second run, run after a flip of trigger, run without a flip, run with VAE Decode muted)
+  time of each prompt in one recording: 2.49 s, 0.02 s, 1.15 s, 0.03 s, 0.02 s
+  cache-bridge-muted.png: the prompt holds nodes 7 and 8 only, and the preview equals the picture of cache-bridge.png pixel for pixel
+  with only the KSampler muted: "Failed to validate prompt for output 8: VAEDecode 6: Required input is missing: samples"
+
+Z-Image block weights (j_zimage.py and one API prompt), populated_vector:
+  %default=0, base=1, layer11-20=1 -> 1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+  ZIMAGE-11to20                    -> the same
+  1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1 (the default) -> unchanged, 17 entries
+  %default=0, base=1, layer3=1     -> 1,0,0,1,0,...
+  LoRA Block Info: [Layers(DiT)] (30, Subs=240), LAYER0..LAYER29: 8, [Base blocks] (0, Subs=0)
+
+Existing examples recorded as they are in the tutorial:
+  conditional-stop-iteration: the preview showed 3 after the repetition, the number widget held 4, mode instant-idle
+  logic-remote: select 1 -> 2, cond false -> true, the switch gave 'a green apple', the branch gave 'on a wooden table'
+  global-seed: 102/1/2/3 -> all 103 -> all 104, both pictures changed at each run
+  interactive-sam: /sam/detect 200, /upload/mask 200, the second run repainted the shirt
+
+Every new workflow picture was loaded back into the page through the file input: the node types match and no node has an error.

@@ -1,0 +1,5 @@
+first run: seed 519295157139779, trigger False, picture 86b72f8035
+second run, seed changed: seed 158246949393174, trigger False, picture 86b72f8035
+run after the flip: seed 700409698837560, trigger True, picture 8f03a5425d
+run without a flip: seed 859688202630174, trigger True, picture 8f03a5425d
+run with VAE Decode muted: seed 361011884766973, trigger True, picture 8f03a5425d

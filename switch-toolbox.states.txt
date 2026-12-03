@@ -1,0 +1,3 @@
+start: {'ImpactInversedSwitch': 1, 'ImpactSwitch': 1}
+menu: ['All', 'Inversed Switch (Any): output2', 'Switch (Any): input2']
+after All: {'ImpactInversedSwitch': 2, 'ImpactSwitch': 2}

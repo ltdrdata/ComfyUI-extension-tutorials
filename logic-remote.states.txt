@@ -1,0 +1,2 @@
+start: select 1, cond False, switch gave '', branch gave ''
+after Run: select 2, cond True, switch gave 'a green apple', branch gave 'on a wooden table'

@@ -1,0 +1,2 @@
+start: number widget 0, last prompt showed '', mode disabled
+after the repetition: number widget 4, last prompt showed '3', mode instant-idle
