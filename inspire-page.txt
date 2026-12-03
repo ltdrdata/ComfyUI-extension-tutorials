@@ -1,0 +1,29 @@
+## load_image
+  a new node (0-first.png is blue, 0-second.png green): {'image': '0-first.png', 'image_data': 'text of 402 characters, RU5ErkJggg=='} | Run success, the preview shows 64 x 64, centre rgb 0,0,255
+  after 0-second.png was picked in `image`: {'image': '0-second.png', 'image_data': 'text of 390 characters, SUVORK5CYII='} | Run success, the preview shows 64 x 64, centre rgb 0,255,0
+  widgets of the node: [['image', 'combo'], ['image_data', 'text'], ['upload', 'button'], ['$$canvas-image-preview', 'custom']]
+  after the yellow c-upload.png was uploaded with the button: {'image': 'c-upload.png', 'image_data': 'text of 394 characters, RU5ErkJggg=='} | Run success, the preview shows 64 x 64, centre rgb 255,255,0
+  the workflow opened again after c-upload.png in the input folder was replaced by a red picture: {'image': 'c-upload.png', 'image_data': 'text of 394 characters, RU5ErkJggg=='} | Run success, the preview shows 64 x 64, centre rgb 255,255,0
+## wildcard
+  loaded, mode populate, before a run: {'mode': 'populate', 'populated_text': '', 'populated_text box': 'disabled', 'seed': 1}
+  after a run in populate: {'mode': 'populate', 'populated_text': 'photo of a green car', 'populated_text box': 'disabled', 'seed': 363617221930230} | Run error in WildcardEncode //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+  after reproduce was picked: {'mode': 'reproduce', 'populated_text': 'photo of a green car', 'populated_text box': 'can be typed into', 'seed': 363617221930230}
+  after `photo of a pink car` was typed into populated_text: {'mode': 'reproduce', 'populated_text': 'photo of a pink car', 'populated_text box': 'can be typed into', 'seed': 363617221930230}
+  after a run in reproduce: {'mode': 'populate', 'populated_text': 'photo of a pink car', 'populated_text box': 'disabled', 'seed': 1029868936238508} | Run error in WildcardEncode //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+    the text the server got in that run: photo of a pink car | mode reproduce
+  after the next run: {'mode': 'populate', 'populated_text': 'photo of a white car', 'populated_text box': 'disabled', 'seed': 582333523536076} | Run error in WildcardEncode //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+    the text the server got in that run: photo of a white car | mode reproduce
+## basic_pipe
+  loaded, wildcard_mode populate: {'wildcard_mode': 'populate', 'positive_populated_text': '', 'positive_populated_text box': 'disabled', 'negative_populated_text': '', 'negative_populated_text box': 'disabled', 'stop_at_clip_layer': -1, 'weight_interpretation': 'comfy'}
+  after a run in populate: {'wildcard_mode': 'populate', 'positive_populated_text': 'photo of a green car', 'positive_populated_text box': 'disabled', 'negative_populated_text': 'blurry, noisy', 'negative_populated_text box': 'disabled', 'stop_at_clip_layer': -1, 'weight_interpretation': 'comfy'} | Run error in MakeBasicPipe //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+  widgets_values of the node in the workflow of that run, which Save Image writes into its pictures: ['SD1.5/epicrealism_naturalSinRC1VAE.safetensors', '', 'photo of a {red|blue|green|white|black} car', 'blurry, {lowres|noisy}', True, 'Select the LoRA to add to the text', 'Select Wildcard 🟢 Full Cache', 'reproduce', 'photo of a green car', 'blurry, noisy', 'none', 'comfy', -1, 1, 'randomize']
+  that workflow loaded into the page: {'wildcard_mode': 'reproduce', 'positive_populated_text': 'photo of a green car', 'positive_populated_text box': 'can be typed into', 'negative_populated_text': 'blurry, noisy', 'negative_populated_text box': 'can be typed into', 'stop_at_clip_layer': -1, 'weight_interpretation': 'comfy'}
+## global_seed
+  loaded, the seed of KSampler is linked (link 17): {'seed': 1}
+  after Run: {'seed': 1} | Run success | the seed input the server got: ['12', 0]
+    widgets_values of KSampler in the workflow of that run: [1, 'fixed', 28, 3, 'dpmpp_2m_sde', 'karras', 1]
+  after the link was removed: {'seed': 1}
+## global_sampler
+  loaded, Global Sampler holds dpmpp_2m and AYS SD1: KSampler {'sampler_name': 'euler', 'scheduler': 'normal'}, KSampler (inspire) {'sampler_name': 'euler', 'scheduler': 'normal'}
+  after Run: KSampler {'sampler_name': 'dpmpp_2m', 'scheduler': 'normal'}, KSampler (inspire) {'sampler_name': 'dpmpp_2m', 'scheduler': 'AYS SD1'} | Run success
+    the server got: KSampler dpmpp_2m, normal | KSampler (inspire) dpmpp_2m, AYS SD1 | pictures 2

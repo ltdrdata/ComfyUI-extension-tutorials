@@ -1,0 +1,4 @@
+loaded: image #DATA, image_data 70387 characters ending D8yaYH/9k=, picture on the node 512 x 512
+after sam-two-people.png (1024 x 576) was picked: image sam-two-people.png, image_data 1507390 characters ending 5ErkJggg==, picture on the node 1024 x 576
+errors of the page after the pick: none
+adapter mp4 186 KiB, gif 1108 KiB

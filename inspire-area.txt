@@ -1,0 +1,4 @@
+ConditioningUpscale //Inspire, area in percentage: success  | area before ["('percentage', 1.0, 0.5, 0.0, 0.0)"] | after ["('percentage', 1.0, 0.5, 0.0, 0.0)"]
+ConditioningUpscale //Inspire, area in pixels: success  | area before ['(64, 32, 0, 0)'] | after ['(128, 64, 0, 0)']
+ConditioningStretch //Inspire, area in percentage: success  | area before ["('percentage', 1.0, 0.5, 0.0, 0.0)"] | after ["('percentage', 1.0, 0.5, 0.0, 0.0)"]
+ConditioningStretch //Inspire, area in pixels: success  | area before ['(64, 32, 0, 0)'] | after ['(64, 48, 0, 0)']

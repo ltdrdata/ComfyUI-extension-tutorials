@@ -1,0 +1,83 @@
+## seed_explorer
+  noise_mode CPU          seed_prompt '3'          success | picture 54f6b6cf73 | IGNORED lines in the log: 0
+  noise_mode CPU          seed_prompt '8'          success | picture 4b2e5efc93 | IGNORED lines in the log: 0
+  noise_mode CPU          seed_prompt '3, 8:1.0'   success | picture 4b2e5efc93 | IGNORED lines in the log: 0
+  noise_mode CPU          seed_prompt '3, 8:0.5'   success | picture 0a33b10f1e | IGNORED lines in the log: 0
+  noise_mode GPU(=A1111)  seed_prompt '3'          success | picture 5a6592f869 | IGNORED lines in the log: 0
+  noise_mode GPU(=A1111)  seed_prompt '8'          success | picture 9393828172 | IGNORED lines in the log: 0
+  noise_mode GPU(=A1111)  seed_prompt '3, 8:1.0'   success | picture 9393828172 | IGNORED lines in the log: 0
+  noise_mode GPU(=A1111)  seed_prompt '3, 8:0.5'   success | picture 6349a67e9c | IGNORED lines in the log: 0
+## composite_noise
+  384 x 320 destination, 256 x 256 source, mode left-top     x 0  y 0: success | picture 456a4758b6
+  384 x 320 destination, 256 x 256 source, mode right-top    x 0  y 0: success | picture 2c534367d8
+  384 x 320 destination, 256 x 256 source, mode xy           x 16 y 0: success | picture 2c534367d8
+  384 x 320 destination, 256 x 256 source, mode left-bottom  x 0  y 0: success | picture b1af6f9c75
+  384 x 320 destination, 256 x 256 source, mode xy           x 0  y 8: success | picture b1af6f9c75
+  384 x 320 destination, 256 x 256 source, mode right-bottom x 0  y 0: success | picture 9570180d63
+  384 x 320 destination, 256 x 256 source, mode xy           x 16 y 8: success | picture 9570180d63
+  384 x 320 destination, 256 x 256 source, mode center       x 0  y 0: success | picture 17acf5157e
+  384 x 320 destination, 256 x 256 source, mode xy           x 8  y 4: success | picture 17acf5157e
+## hypertile
+  no HyperTile, sampler seed 3: success | picture 019d7098b7 | cached nodes ['1', '2', '3']
+  HyperTile seed 5, sampler seed 3: success | picture bd302f5b65 | cached nodes ['1', '2', '3', '4']
+  HyperTile seed 5, sampler seed 4: success | picture dcc4b3cd52 | cached nodes ['1', '2', '3', '4', '5']
+  HyperTile seed 5, sampler seed 3: success | picture bd302f5b65 | cached nodes ['1', '2', '3', '4', '5']
+  HyperTile seed 5, sampler seed 4: success | picture dcc4b3cd52 | cached nodes ['1', '2', '3', '4', '5']
+  HyperTile seed 6, sampler seed 3: success | picture 5977b89647 | cached nodes ['1', '2', '3', '4']
+## adv_clip_message
+  BNK_CLIPTextEncodeAdvanced is served: False
+  Wildcard Encode (Inspire), weight_interpretation comfy: error in WildcardEncode //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+  Make Basic Pipe (Inspire): error in MakeBasicPipe //Inspire: [ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'
+## conditioning_percentage
+  ConditioningUpscale //Inspire, area in percentage: success | no area in the text
+  ConditioningUpscale //Inspire, area in pixels: success | no area in the text
+  ConditioningStretch //Inspire, area in percentage: success | no area in the text
+  ConditioningStretch //Inspire, area in pixels: success | no area in the text
+## lbw_bypass
+  without the LoRA: success | picture 2e6d4ef3c9 | populated_vector None
+  bypass off: success | picture 77d73a8976 | populated_vector ['1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1']
+  bypass on: success | picture 2e6d4ef3c9 | populated_vector ['']
+## directories
+  LoadImagesFromDir //Inspire, folder missing, start_index 0: error in LoadImagesFromDir //Inspire: Directory '<input>/t300/missing' cannot be found.
+  LoadImagesFromDir //Inspire, folder empty, start_index 0: error in LoadImagesFromDir //Inspire: No files in directory '<input>/t300/empty'.
+  LoadImagesFromDir //Inspire, folder nopicture, start_index 0: error in LoadImagesFromDir //Inspire: No picture to load in directory '<input>/t300/nopicture' from start_index 0.
+  LoadImagesFromDir //Inspire, folder pictures, start_index 5: error in LoadImagesFromDir //Inspire: No picture to load in directory '<input>/t300/pictures' from start_index 5.
+  LoadImagesFromDir //Inspire, folder pictures, start_index 0: success
+  LoadImageListFromDir //Inspire, folder missing, start_index 0: error in LoadImageListFromDir //Inspire: Directory '<input>/t300/missing' cannot be found.
+  LoadImageListFromDir //Inspire, folder empty, start_index 0: error in LoadImageListFromDir //Inspire: No files in directory '<input>/t300/empty'.
+  LoadImageListFromDir //Inspire, folder nopicture, start_index 0: error in PreviewImage: list index out of range
+  LoadImageListFromDir //Inspire, folder pictures, start_index 5: error in PreviewImage: list index out of range
+  LoadImageListFromDir //Inspire, folder pictures, start_index 0: success
+## color_map
+  one 64 x 64 picture of one color, min_pixels 500: success | Select Nth Mask gives (64, 64), the node itself (64, 64) | warnings of the node in the log: 0
+  one 64 x 64 picture of one color, min_pixels 5000: success | Select Nth Mask gives (64, 64), the node itself (64, 64) | warnings of the node in the log: 0
+## prompts_from_dir
+  reload on, first run: success | count ['4'] | remaining_count ['0'] | names 4
+  reload on, the same prompt again: success | cached nodes ['1', '2', '3', '4', '5']
+  reload on, after a byte was added to prompt1.txt: success | cached nodes []
+  Bind [ImageList, PromptList] with prompt_label linked: success | prompt_label ['prompt1.txt', 'prompt2.txt'] | positive texts 2
+## float_range
+  0 to 1, step 0.25, limit 3, ensure_end on: success | [0.0, 0.25, 1.0]
+  0 to 1, step 0.3, limit 100, ensure_end on: success | [0.0, 0.3, 0.6, 0.9, 1.0]
+  0 to 1, step 0.3, limit 5, ensure_end on: success | [0.0, 0.3, 0.6, 0.9, 1.0]
+  0 to 1, step 0.3, limit 4, ensure_end on: success | [0.0, 0.3, 0.6, 1.0]
+## random_for_list
+  first run: success | seed 7: ['889063173131575', '834092212512051', '601533248003824'] | another node with seed 7: ['889063173131575', '834092212512051', '601533248003824'] | seed 8: ['834092212512051', '601533248003824', '73373380473043']
+  a run with another limit, so the nodes run again: success | seed 7: ['889063173131575', '834092212512051', '601533248003824'] | another node with seed 7: ['889063173131575', '834092212512051', '601533248003824'] | seed 8: ['834092212512051', '601533248003824', '73373380473043']
+## backend_cache
+  Cache Backend Data List with key *: success | data opt ['None'] | with key numbers ['0.0', '0.5', '1.0']
+    log: ["CacheBackendDataList: '*' is reserved key. Cannot use that key"]
+    cache list: ---- [String Key Caches] ---- / numbers: text /  / ---- [Number Key Caches] ---- /  / ---- [TagCache Settings] ---- / ckpt: 5 / latent: 100 / image: 100 / text: 20 / 
+  Save Settings with an empty line before `fruit: 2`: 200 'OK'
+    cache list: ---- [String Key Caches] ---- / numbers: text /  / ---- [Number Key Caches] ---- /  / ---- [TagCache Settings] ---- / ckpt: 5 / latent: 100 / image: 100 / text: 20 / fruit: 2 / 
+  Remove Backend Data with *: success
+    cache list: ---- [String Key Caches] ---- /  / ---- [Number Key Caches] ---- /  / ---- [TagCache Settings] ---- / ckpt: 5 / latent: 100 / image: 100 / text: 20 / fruit: 2 / 
+  keys `a+b & c` and `a b` cached: success | 
+    remove `a+b & c`, the key encoded as the page now sends it: 200 | left: 
+## ipadapter_pipe
+  ToIPAdapterPipe without clip_vision: success | clip_vision of FromIPAdapterPipe ['None']
+## depth_mask
+  a red picture, spec '#FF0000:1.0': success | the mask is white
+  a red picture, spec '#ff0000:1.0': success | the mask is white
+  a red picture, spec ' #FF0000:1.0': success | the mask is white
+  a red picture, spec 'red:1.0': success | the mask is black

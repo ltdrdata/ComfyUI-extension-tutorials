@@ -1,0 +1,1 @@
+Z-Image, Empty Latent Image of ComfyUI, omit_start_latent off, 4 steps, interval 1: success | pictures of progress_latent: 6

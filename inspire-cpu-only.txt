@@ -1,0 +1,9 @@
+devices of the server: [('cpu', 'cpu')]
+noise_mode GPU(=A1111)  seed 3: success | picture 9958294de3
+noise_mode GPU(=A1111)  seed 4: success | picture 5dd595a5d2
+noise_mode GPU(=A1111)  seed 3: success | picture 9958294de3
+noise_mode GPU(=A1111)  seed 4: success | picture 5dd595a5d2
+noise_mode CPU          seed 3: success | picture 9958294de3
+noise_mode CPU          seed 4: success | picture 5dd595a5d2
+noise_mode CPU          seed 3: success | picture 9958294de3
+noise_mode CPU          seed 4: success | picture 5dd595a5d2

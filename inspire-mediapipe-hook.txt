@@ -1,0 +1,2 @@
+detailer_hook not linked: success | crop regions ['[260, 0, 551, 402]'] | bbox ['(357, 105, 454, 239)']
+detailer_hook linked: success | crop regions ['[260, 0, 551, 402]'] | bbox ['(357, 105, 454, 239)']
