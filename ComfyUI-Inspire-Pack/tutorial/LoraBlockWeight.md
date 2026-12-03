@@ -47,7 +47,7 @@ There is a [video](https://www.youtube.com/watch?v=X9v0xQrInn8) of this tutorial
 `block_vector` is a list of weights separated by commas.
 
 * The first entry is the **base**. It weights everything of the LoRA outside the blocks, such as the text encoder.
-* Each further entry weights one block of the LoRA, in this order: the input blocks, the middle blocks and the output blocks of the UNet of SD1.5 and SDXL, then the double blocks and the single blocks of FLUX.
+* Each further entry weights one block of the LoRA, in this order: the input blocks, the middle blocks and the output blocks of the UNet of SD1.5 and SDXL, then the double blocks and the single blocks of FLUX, then the layers of Z-Image. The layers are blocks of their own after V1.25, see [Z-Image layers](#z-image-layers).
 * The entries follow the blocks that the LoRA has, not the blocks of the model. [LoRA Block Info](#lora-block-info) lists them. The LoRA of the examples has 16 blocks, so its vector has 17 entries, as the `SD-` presets have.
 * A LoRA for another model, such as SD3, has none of these blocks. All its weights then fall under the base. In V1.25 the loader left out part of the weights of an SD3 LoRA. After V1.25 it applies all of them.
 * A vector needs at least 12 entries. With fewer, the node stops with `invalid block_vector`.
@@ -87,7 +87,7 @@ A block of a LoRA holds several weights, its sub-blocks. [LoRA Block Info](#lora
 
 A vector that starts with `%` names the blocks instead of listing them.
 
-* The items are separated by commas: `default`, `base`, `in`, `mid`, `out`, `double` and `single`.
+* The items are separated by commas: `default`, `base`, `in`, `mid`, `out`, `double` and `single`, and after V1.25 `layer` for the [layers of Z-Image](#z-image-layers).
 * `default=<value>` sets every block that no other item sets. Without it, the default is 1.
 * `base=<value>` sets the base. Without it, the base gets the default.
 * `in=<value>` sets all input blocks. `mid`, `out`, `double` and `single` do the same for theirs.
@@ -113,12 +113,33 @@ A vector that starts with `%` names the blocks instead of listing them.
 * The picture shows the node after picking `SD-INALL`: `preset` shows the name and the vector, and `block_vector` holds the vector.
 * Type in the list to filter it.
 * The node uses only `block_vector`. After you edit `block_vector`, `preset` still shows the last pick.
-* The names start with the model they are for: `SD-` for SD1.5 (17 entries), `SDXL-` (12 entries) and `FLUX-` (58 entries). The `LyC` presets are for LoRAs with more blocks: 27 entries for SD1.5 and 21 for SDXL.
+* The names start with the model they are for: `SD-` for SD1.5 (17 entries), `SDXL-` (12 entries), `FLUX-` (58 entries) and, after V1.25, `ZIMAGE-` (31 entries). The `LyC` presets are for LoRAs with more blocks: 27 entries for SD1.5 and 21 for SDXL.
 * `SD-ALL` applies all blocks and `SD-NONE` none. `SD-INALL` and `SD-OUTALL` apply the base and the input or the output blocks. `SD-ROUT`, `SD-AOUT` and `SD-AB` use the letters `R`, `A` and `B`.
 * To add your own presets, copy `resources/lbw-preset.custom.txt.example` to `resources/lbw-preset.custom.txt` and edit it. Each line is a name, a colon and a vector: `MYPRESET:1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`. The example file holds presets such as `SD-FACE` and `SD-PALETTE`.
 * Keep your presets in `lbw-preset.custom.txt`. `lbw-preset.txt` comes with the pack.
 * The list is made when the page loads. After you edit the file, press `R` on the canvas.
 * Lines that start with `@` are test presets. Only `XY Input: LoRA Block Weight` lists them. See [XY Input LoRA Block Weight](#xy-input-lora-block-weight).
+
+### Z-Image layers
+
+After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`, is a block of its own. In V1.25 every weight of such a LoRA takes the first entry of the vector, and the other entries do nothing.
+
+* A Z-Image vector has 31 entries: the base, then one for each layer. The base weights what lies outside the layers: the refiners, the embedders and the final layer.
+* The presets `ZIMAGE-ALL`, `ZIMAGE-1to10`, `ZIMAGE-11to20` and `ZIMAGE-21to30` apply the base and all layers, or the base and ten of the layers.
+* In [named weights](#named-weights), `layer=<value>` sets all layers, `layer3=<value>` the third one and `layer1-10=<value>` the first ten: `%default=0, base=1, layer11-20=1` is the vector of `ZIMAGE-11to20`.
+* [LoRA Block Info](#lora-block-info) lists the layers in a section `[Layers(DiT)]`, as `LAYER0` to `LAYER29`.
+* The default `block_vector` of the node, `1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`, turns the first seven layers off and applies the others: the last entry holds for the remaining layers. Pick `ZIMAGE-ALL` to apply the whole LoRA. A workflow that used the node with the default vector as a plain loader of a Z-Image LoRA gives another picture after V1.25.
+* The same holds for other models whose diffusion model keeps its blocks as `layers.N`, such as Lumina Image 2.0. Only Z-Image was run for this page.
+
+[![A Z-Image LoRA with all layers, and with ten layers at a time](../workflow/lbw-zimage.png)](../workflow/lbw-zimage.png)
+
+* The model is Z-Image Turbo: `z_image_turbo_bf16.safetensors` in `Load Diffusion Model`, `qwen_3_4b.safetensors` with the type `lumina2` in `Load CLIP`, and `ae.safetensors` in `Load VAE`. `ModelSamplingAuraFlow` has `shift` 3. Each `KSampler` samples 8 steps with `cfg` 1, `res_multistep` and `simple`, with the same seed.
+* The LoRA is `z_image_turbo_childrens_drawings.safetensors`, which draws in the style of a child's drawing. `LoRA Block Info` lists its 30 layers, `LAYER0` to `LAYER29`, with 8 sub-blocks each, and nothing under `[Base blocks]`.
+* The first picture has no LoRA: a photo of a fox in front of a cabin.
+* `ZIMAGE-ALL` gives a crayon drawing on white paper.
+* `ZIMAGE-1to10` and `ZIMAGE-21to30` leave the photo nearly as it is. `ZIMAGE-11to20` gives a marker drawing: with this LoRA, the style sits in the middle layers.
+* Each `block_vector` holds the name of the preset alone, which stands for its vector.
+
 
 ## LoRA Block Info
 
@@ -144,7 +165,7 @@ A vector that starts with `%` names the blocks instead of listing them.
 * Three `Apply LoRA Block Weight` nodes apply it at `strength_model` and `strength_clip` 1, 0.5 and 0.25. The three samplers have the same prompt and seed.
 * Each sampler has its own preview, titled with its strength. At strength 1, in the upper preview, the woman wears a frosted top of ice with an icy collar and belt. At 0.5 she wears a jacket of clear ice. At 0.25, in the lower preview, only a glossy, icy sheen is left on a pale blue suit.
 * `Save LoRA Block Weight` writes the `LBW_MODEL` to a file. See the next section.
-* `bypass` of `Make LoRA Block Weight` does nothing: the node returns the block weights also with `bypass` on. The last node of [the vectors picture](#the-block-vector) shows it. To run without the LoRA, connect the model and the CLIP of the checkpoint past `Apply LoRA Block Weight`.
+* After V1.25, `bypass` of `Make LoRA Block Weight` gives an `LBW_MODEL` without weights: `populated_vector` is empty, and `Apply LoRA Block Weight` returns the model as it is without the LoRA. Up to V1.25 `bypass` does nothing: the node returns the block weights also with `bypass` on, and the last node of [the vectors picture](#the-block-vector) shows it. To run without the LoRA there, connect the model and the CLIP of the checkpoint past `Apply LoRA Block Weight`.
 * Apply an `LBW_MODEL` to a model of the family it was made with.
 
 ## Save and Load LoRA Block Weight

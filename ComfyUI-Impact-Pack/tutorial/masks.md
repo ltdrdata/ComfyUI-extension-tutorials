@@ -71,12 +71,12 @@ These nodes take a `MASK` and return a `MASK` of the same size.
 * A negative `dilation` shrinks the mask instead. 0 returns it unchanged.
 * The square makes a grown mask boxy: a round shape such as a head gets square corners. A shrunk mask gets thin where it was narrow.
 * Where the mask touches the edge of the picture, shrinking leaves it at the edge.
-* It takes one mask. A batch of several masks stops it with `cannot select an axis to squeeze out which has size not equal to one`. Turn the batch into a list with `Mask Batch to Mask List` first. `Dilate Mask` then runs once for each mask, and `Mask List to Mask Batch` joins the results again.
+* After V9.4 it takes a batch too, and grows each mask of the batch. Up to V9.4 it takes one mask, and a batch of several masks stops it with `cannot select an axis to squeeze out which has size not equal to one`. There, turn the batch into a list with `Mask Batch to Mask List` first, as [Lists and batches](lists.md#converting-between-list-and-batch) shows.
 
-[![Dilate Mask on each mask of a batch](../workflow/dilate-mask-each.png)](../workflow/dilate-mask-each.png)
+[![Dilate Mask on a batch of two masks](../workflow/dilate-mask-batch.png)](../workflow/dilate-mask-batch.png)
 
 * `SAMDetector (segmented)` returns in `batch_masks` a batch with the mask of each face, shown under `before`.
-* `Mask Batch to Mask List` turns the batch into a list. `Dilate Mask` with 50 runs once for each mask and grows it by about 25 pixels on each side, with square corners. `Mask List to Mask Batch` joins the two masks into a batch again, shown under `after`.
+* `Dilate Mask` with 50 takes the batch and grows each of the two masks by about 25 pixels on each side, with square corners: the mask of the woman from 104 x 129 to 153 x 178 pixels, and the mask of the man from 108 x 168 to 157 x 217. The result is a batch of two masks again, shown under `after`.
 * The example image is [sam-two-people.png](../images/sam-two-people.png).
 
 ### Gaussian Blur Mask

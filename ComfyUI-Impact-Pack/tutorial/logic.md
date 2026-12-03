@@ -16,6 +16,25 @@ These nodes hold values, compare them and choose with the result: which value go
 
 * Each node gives the value of its widget: 768, 6.5 and true. `Preview as Text` shows them.
 
+### ImpactInt on the select of a switch
+
+After V9.4, an `ImpactInt` that is linked to the `select` of a switch takes the range of that `select`. One `ImpactInt` can then set several switches together without naming an input that a switch does not have.
+
+* It holds for `Switch (Any)`, the legacy switches and `Inversed Switch (Any)`. The range goes from 1 to the number of linked inputs, or of linked outputs for `Inversed Switch (Any)`.
+* A new `ImpactInt` holds 0. When you link it to `select` it becomes 1, and a number above the range comes down to its top.
+* Linked to the `select` of several switches, it takes the smallest of their ranges. When a switch gets or loses an input, the range follows. Without a switch left, it is the range of the node again, from 0.
+* Only a direct link to `select` counts, not one through a `Reroute` or into a subgraph. An `ImpactInt` linked to another input of a switch keeps its range.
+* Only `ImpactInt` takes the range. The core `Int` node linked to `select` takes any number, also one without an input. [When the switch returns None](#when-the-switch-returns-none) shows what the switch then does.
+* A workflow that was saved with a number outside the range loads with that number. The range holds from the next change on.
+* Up to V9.4, an `ImpactInt` on `select` takes any number from 0.
+
+[![An ImpactInt linked to the select of two switches takes their range](../video/impactint-range.gif)](../video/impactint-range.mp4)
+
+* In the video, a new `ImpactInt` holds 0. Linked to the `select` of the `Switch (Any)` with three inputs, it becomes 1 and takes the range 1 to 3.
+* It is then linked to the `select` of the `Inversed Switch (Any)` too, so one number sets both switches.
+* 9 typed into it becomes 3. **Run** sends the picture through `Blur Image`, the third branch. With `select` linked, a fainter bar marks the output and the input that the run took.
+* Click the picture for the video file.
+
 ### String Selector
 
 `String Selector` (`ImpactStringSelector`) returns one part of the text in `strings`. `select` picks the part, and the first part is 0.
@@ -112,7 +131,7 @@ These nodes hold values, compare them and choose with the result: which value go
 
 * Both switches take the same text at `input1`. The first selects `input1` and gives the text, so `bool` is true. The bar stands after its `input1`.
 * The second selects `input2`, which has no link. It gives `None`, so `bool` is false. Its `select` comes from a link, so the fainter bar after `input2` shows what the last run took.
-* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link, here from `ImpactInt`, can name an input without a link.
+* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link can name an input without a link. Here the `ImpactInt` holds 2, a number that the workflow was saved with. After V9.4 an `ImpactInt` on `select` no longer takes a typed 2 here, see [ImpactInt on the select of a switch](#impactint-on-the-select-of-a-switch): to build this by hand, link the core `Int` node.
 
 ### SEGS isn't Empty
 
@@ -143,9 +162,10 @@ These nodes hold values, compare them and choose with the result: which value go
 
 * `Switch (Any)` passes on one of its inputs, and `Inversed Switch (Any)` sends its input to one of its outputs. [Switch (Any) / InversedSwitch (Any)](switch.md) explains them and `sel_mode`.
 * `Switch (Any)` has two more outputs. `selected_label` gives the label of the selected input slot, and `selected_index` gives the value of `select`.
-* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. `Inversed Switch (Any)` has none.
+* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. After V9.4, `Inversed Switch (Any)` has it before the label of the output that it sends to.
 * When `select` has a link, the number is known only when the switch runs. Before the first run, no input has the bar. After a run, a fainter bar and band show the input that this run took. The next run can take another input.
 * A collapsed switch shows no bar. Zoomed far out, where the canvas hides the labels, the bar is hidden too.
+* After V9.4, a node that is linked to a switch can select itself there with a button of the selection toolbox. See [Select a branch from one of its nodes](switch.md#select-a-branch-from-one-of-its-nodes).
 * With **Settings** > **Impact Pack** > **Switch (Any)** > **Name inputs after the connected node** on, a link to an input without a label labels that input `<number> - <title of the linked node>`, such as `2 - landscape: 768 x 512` in the picture below. `selected_label` gives that label. The setting is off by default.
 * The setting never changes a label that you typed, and loading a workflow changes no label. When you remove a link in the middle, the labels of the inputs below it take their new numbers.
 
@@ -180,7 +200,7 @@ These nodes hold values, compare them and choose with the result: which value go
 
 [![The page marks a Switch (Any) that returned None](../workflow/logic-switch-none.png)](../workflow/logic-switch-none.png)
 
-* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link.
+* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link. The workflow was saved with that 3. After V9.4 an `ImpactInt` on `select` no longer takes a typed 3 here: to build this by hand, link the core `Int` node.
 * The switch returns `None`, and `Invert Image Colors` fails on it. The page marks the switch with the reason.
 * The fainter bar after `input3` shows that the run took `input3`, the input without a link.
 * Turn the Nodes 2.0 setting on before you run the picture.
@@ -298,6 +318,10 @@ The examples are on [Image Sender, Image Receiver, Latent Sender, Latent Receive
 * Before the run, `select` was 1 and `cond` was false. The server set them to 2 and true when it received the prompt, and the page shows the new values. The bar of the switch moved with `select` and stands after `input2`.
 * The same prompt already used them: the switch gave `a green apple`, and the branch gave `on a wooden table`.
 * The workflow saved in the picture holds `select` 1 and `cond` false, as before the run.
+
+[![Run sets select to 2 and cond to true before any node runs](../video/logic-remote.gif)](../video/logic-remote.mp4)
+
+* The video shows the same workflow at **Run**: `select` goes from 1 to 2 and `cond` from false to true, and the two previews show what that run gave. Click the picture for the video file.
 
 ### Queue Trigger and Queue Trigger (Countdown)
 

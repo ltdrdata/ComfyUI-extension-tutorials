@@ -21,7 +21,7 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 * The upper `KSampler` samples the same prompt and seed with the plain model. Both sample 768 x 512 in 28 steps with `dpmpp_2m_sde` and `karras` at cfg 5.5.
 * The prompt asks for two people on a city street at golden hour. Without the adapter the seed gives two young women. With it, the woman on the left is an old woman with the short silver hair, the round red glasses and the grey raincoat with the yellow lining of the reference. The woman on the right, outside the mask, does not take that look.
 * The reference also brings some of its framing: the woman on the left comes close to the camera, as the face fills the reference.
-* To use a picture of your own, replace `Load Image (Inspire)` with ComfyUI's `Load Image`. Picking another file in `image` of `Load Image (Inspire)` raises `Cannot read properties of undefined (reading '0')` on the page.
+* To use a picture of your own after V1.25, pick it in `image` of `Load Image (Inspire)`. Up to V1.25 the pick raises `Cannot read properties of undefined (reading '0')` on the page: replace `Load Image (Inspire)` with ComfyUI's `Load Image` there.
 
 ## Regional Adapter
 
@@ -393,7 +393,7 @@ Three presets of `IPAdapter Model Helper (Inspire)` load IP-Adapters that the In
 `ToIPAdapterPipe (Inspire)` (`ToIPAdapterPipe //Inspire`) makes an `IPADAPTER_PIPE` from the loaders of IPAdapter Plus. `FromIPAdapterPipe (Inspire)` (`FromIPAdapterPipe //Inspire`) takes an `IPADAPTER_PIPE` apart again.
 
 * `ToIPAdapterPipe (Inspire)` takes `ipadapter`, `model`, `clip_vision` and the optional `insightface`.
-* `clip_vision` shows as optional, but the node needs it. Without it the run stops with `ToIPAdapterPipe.doit() missing 1 required positional argument: 'clip_vision'`.
+* `clip_vision` is optional: a pipe made without it gives `None` at `clip_vision` of `FromIPAdapterPipe (Inspire)`. Up to V1.25 the node needs it although it shows as optional, and without it the run stops with `ToIPAdapterPipe.doit() missing 1 required positional argument: 'clip_vision'`.
 * `FromIPAdapterPipe (Inspire)` returns `ipadapter`, `model`, `clip_vision` and `insight_face`. `insight_face` is empty for a pipe without InsightFace.
 * The `model` in the pipe is not the model that `Apply Regional Adapters (Inspire)` changes: that node changes the model linked to its own `model`.
 

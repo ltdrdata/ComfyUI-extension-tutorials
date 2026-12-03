@@ -166,7 +166,7 @@ This syntax works in `ImpactWildcardEncode`, in the `wildcard` of the Detailers,
   * `name` is the file name of the LoRA, with or without `.safetensors`, with or without its subfolder: `<lora:ElementalMagicAIv2-000008>` finds `SD1.5/obj/ElementalMagicAIv2-000008.safetensors`.
   * A LoRA that is not found is skipped, and the log says `LORA NOT FOUND: <name>`.
   * When the same name comes twice, only the first tag is used.
-  * `LOADER=nunchaku`, as in `<lora:name:1.0:LOADER=nunchaku>`, loads a FLUX LoRA with `NunchakuFluxLoraLoader` of ComfyUI-nunchaku, for the model only. Without that pack, the run stops with the error `'NunchakuFluxLoraLoader'`.
+  * `LOADER=nunchaku`, as in `<lora:name:1.0:LOADER=nunchaku>`, loads a FLUX LoRA with `NunchakuFluxLoraLoader` of ComfyUI-nunchaku, for the model only. Without that pack, the default loader loads the LoRA. Up to V9.4 the run stops there with the error `'NunchakuFluxLoraLoader'`.
 * `BREAK` splits the text into parts that are encoded one by one and joined with `Conditioning (Concat)`. The log shows the parts, such as `CLIP: [firemagicai a car] + [a road]`.
 
 

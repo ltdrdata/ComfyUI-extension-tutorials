@@ -240,12 +240,12 @@ The `Simple Detector` first performs primary detection using `BBOX_DETECTOR` and
 * The basic configuration is similar to the Simple Detector, but additional features such as `masking_mode` and `segs_pivot` are provided.
 * `masking_mode` configures how masks are composed:
   * `Pivot SEGS`: Utilizes only one mask from the segs specified by `segs_pivot`. When used in conjunction with the Combined mask, it employs a unified mask that encompasses all frames.
-  * `Combine neighboring frames`: each frame's mask is joined with the mask of the frame before it. The code joins the frame before it twice and never the frame after it, and the first two frames keep their own masks.
+  * `Combine neighboring frames`: each frame's mask is joined with the masks of the frame before it and of the frame after it. Up to V9.4 the node joins the frame before twice and never the frame after, and the first two frames keep their own masks, so the masks are narrower there.
   * `Don't combine`: Uses the original mask for each frame without combining them.
   * With `Combine neighboring frames` and `Don't combine`, the mask of each SEG is a batch with a mask for every frame, cut to the SEG of `segs_pivot`.
 * `segs_pivot` sets the mask image that serves as the basis for identifying SEGS.
   * `Combined mask`: Combines the masks of all frames into one frame before identifying separate masks for each SEGS. If moving objects overlap, they may be recognized as a single object.
-  * `1st frame mask` does not work in V9.4. With `Pivot SEGS`, the node returns a list in place of `SEGS`, and the next node stops with `'Tensor' object has no attribute 'cropped_mask'`. With the other two modes, the node itself stops with that error. Use `Combined mask`.
+  * `1st frame mask`: takes the SEGS from the mask of the first frame. The SEGS leave the node without the picture of the first frame, so a video Detailer crops every frame itself. It works after V9.4. Up to V9.4, with `Pivot SEGS` the node returns a list in place of `SEGS`, and the next node stops with `'Tensor' object has no attribute 'cropped_mask'`. With the other two modes, the node itself stops with that error. Use `Combined mask` there.
 
 In the workflow below, the two masking modes blur the face of a woman who walks toward the camera, in every frame of a video.
 

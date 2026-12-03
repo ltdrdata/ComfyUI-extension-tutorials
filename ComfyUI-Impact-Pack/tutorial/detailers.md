@@ -37,6 +37,9 @@ batches, VAE tiling and crop outputs at the sampled size through the same hook i
 The section of each Detailer names the inputs it lacks.
 
 * `feather`: blurs the edge of the mask with which the refined crop is pasted back. At `0` the edge is hard.
+  * Up to V9.4 the value goes to 100, and a value above 30 gives the edge of 30.
+  * After V9.4 it goes to 1024, and above 30 the blend gets wider with the value, as far as the mask bears it. A mask with a part under about 60 pixels across, or closer than 30 pixels to the border of its crop, keeps the edge of 30, so that a small mask does not fade away. A value up to 30 gives the same picture as before.
+  * `noise_mask_feather` goes to 1024 after V9.4 too.
 * `seed`: each SEG is sampled with `seed` plus its place in the `SEGS`, counted from 0. Each further `cycle` adds 1.
 * `positive`, `negative`: when a conditioning holds a mask, such as one from `Conditioning (Set Mask)`, each SEG gets the part of the mask inside its crop region.
   * When the conditioning went through ComfyUI's `Apply ControlNet`, each SEG gets the part of the ControlNet hint inside its crop region (after V9.4). Before, each crop got the whole hint, scaled to the crop and cut to its shape, so the edges or depth of other parts of the picture steered the area. Only the hint of ComfyUI's ControlNet and T2I-Adapter is cut; other kinds keep their whole hint. The conditioning itself keeps its whole hint for the nodes after the Detailer. See [A ControlNet in the conditioning](#a-controlnet-in-the-conditioning).

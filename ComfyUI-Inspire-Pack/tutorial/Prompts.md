@@ -102,7 +102,7 @@ More about `info`:
 * It needs two other packs.
   * The [Impact Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) fills in the wildcards and applies the LoRAs. The [ImpactWildcard](../../ComfyUI-Impact-Pack/tutorial/ImpactWildcard.md#syntax) tutorial explains `{a|b}` and `__name__`, and [its special syntax](../../ComfyUI-Impact-Pack/tutorial/ImpactWildcard.md#special-syntax-for-impactwildcardencodedetailer-wildcardinspire-wildcard) explains `<lora:name:weight>` and `BREAK`.
   * [ComfyUI_ADV_CLIP_emb](https://github.com/BlenderNeko/ComfyUI_ADV_CLIP_emb) encodes the text. `token_normalization` and `weight_interpretation` are its options.
-* Without ComfyUI_ADV_CLIP_emb every run stops in the node, whatever `weight_interpretation` says, `comfy` included, with `[ERROR] To use WildcardEncodeInspire, you need to install 'Advanced CLIP Text Encode'`.
+* Without ComfyUI_ADV_CLIP_emb every run stops in the node, whatever `weight_interpretation` says, `comfy` included, with `[ERROR] To use 'Wildcard Encode (Inspire)' or 'Make Basic Pipe (Inspire)', you need to install 'Advanced CLIP Text Encode'`. Up to V1.25 the message is `[ERROR] To use WildcardEncodeInspire, you need to install 'Advanced CLIP Text Encode'`.
 * To encode wildcards without that pack, use `ImpactWildcardEncode` of the Impact Pack. It has the same text boxes, `mode` and lists, and encodes with ComfyUI's own encoder.
 
 [![Two seeds fill the same wildcard text](../workflow/wildcard-encode.png)](../workflow/wildcard-encode.png)
@@ -122,7 +122,7 @@ The two text boxes and `mode` decide which text is encoded.
   * `reproduce`: like `fixed` for one run. After that run, `mode` shows `populate` again.
 * The same text and the same `seed` give the same populated text. Set `control after generate` to `fixed` to keep it.
 * The workflow that a run saves into its pictures holds the populated text with `mode` `reproduce`. Loading such a picture uses the same text for one run, then populates again.
-* After a run in `populate`, the box can be typed into, although `mode` still shows `populate`. A text typed there is replaced at the next run. Use `fixed` to keep your own text.
+* While `mode` is `populate`, the box cannot be typed into, before a run and after it. Up to V1.25 it can be typed into after a run, although `mode` still shows `populate`, and a text typed there is replaced at the next run. Use `fixed` to keep your own text.
 * `Select to add LoRA` lists the LoRAs of ComfyUI. Picking one adds `<lora:name>` to the end of `wildcard_text`, without a space or a comma, and without `.safetensors`. Add `:weight` before the `>` to change its weight.
 * `Select to add Wildcard` lists the wildcards of the Impact Pack. Picking one adds `, __name__` to the end of `wildcard_text`.
 * Both lists show their label again after a pick, and send only the label when the workflow runs.
@@ -149,7 +149,7 @@ The two text boxes and `mode` decide which text is encoded.
 * `Make Basic Pipe (Inspire)` loads epiCRealism and encodes `photo of a young woman in a blue european style dress reading a book in an old library <lora:SD1.5/cloth/EuropeanStyleDress:0.8>` and a negative text. The LoRA tag applies European Style Dress at 0.8 to the model and the CLIP of the pipe.
 * `KSampler (pipe)` of the Impact Pack samples with the model and the two conditionings of the pipe, and returns the `VAE` of the pipe for `VAE Decode`. The preview shows the woman in a blue gown, reading a book in a library.
 * `cache_key` returns `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, the name of the checkpoint, because `ckpt_key_opt` is empty.
-* `wildcard_mode` is `fixed`, and the texts are typed into both populated boxes. A picture saved by a run in `populate` mode holds wrong values for this node: load it, and `wildcard_mode` shows the positive populated text, `positive_populated_text` shows the negative one, and `negative_populated_text` is empty. Set the three widgets again before you run such a picture.
+* `wildcard_mode` is `fixed`, and the texts are typed into both populated boxes. A picture saved by a run in `populate` mode with V1.25 or before holds wrong values for this node: load it, and `wildcard_mode` shows the positive populated text, `positive_populated_text` shows the negative one, and `negative_populated_text` is empty. Set the three widgets again before you run such a picture. After V1.25 such a run saves `reproduce` in `wildcard_mode` and the two populated texts in their boxes.
 
 ## CLIPTextEncodeWithWeight
 
@@ -209,7 +209,7 @@ The two text boxes and `mode` decide which text is encoded.
 * `Conditioning Stretch (Inspire)` scales the areas from `resolutionX` x `resolutionY`, the size they were set for, to `newWidth` x `newHeight`. The width and the height can change by different factors.
 * Both round each value up to a multiple of 64 pixels.
 * An entry of the conditioning without an area, such as the base prompt, passes unchanged. A mask of `Conditioning (Set Mask)` is not changed.
-* An area of `Conditioning (Set Area with Percentage)` follows the size of the picture by itself and needs neither node. Both nodes stop on it with an error: `can only concatenate str (not "int") to str` and `unsupported operand type(s) for /: 'str' and 'int'`.
+* An area of `Conditioning (Set Area with Percentage)` follows the size of the picture by itself and needs neither node. After V1.25 both nodes pass such an area on as it is. Up to V1.25 both stop on it with an error: `can only concatenate str (not "int") to str` and `unsupported operand type(s) for /: 'str' and 'int'`.
 
 [![Two areas set for 512x512, sampled at 1024x1024 without and with Conditioning Upscale](../workflow/conditioning-upscale.png)](../workflow/conditioning-upscale.png)
 

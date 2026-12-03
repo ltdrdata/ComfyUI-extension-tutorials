@@ -8,7 +8,7 @@
 
 * It starts with one input, `input1`. Linking the last input adds the next one, and unlinking an input removes it. The first link sets the type of all inputs and of `selected_value`, which then shows that type as its name, such as `IMAGE`.
 * `select` is the number of the input, from 1: 2 passes on `input2`. A bar after the label of that input shows which input the switch passes on. With a link at `select`, a fainter bar shows the input that the last run took. [Switches](logic.md#switches) explains the bar.
-* The page keeps the widget no higher than the number of linked inputs. A number linked to `select` can be higher.
+* The page keeps the widget no higher than the number of linked inputs. A number linked to `select` can be higher. After V9.4 an `ImpactInt` linked to `select` cannot: it takes the range of the switch, see [ImpactInt on the select of a switch](logic.md#impactint-on-the-select-of-a-switch).
 * Only the selected input runs. The nodes that feed the other inputs do not run, unless another node needs them.
 * `selected_value` is the value of the selected input.
 * `selected_label` is the label of the selected slot. Rename a slot with a right click on it and **Rename Slot**. A slot without a new name gives its name, such as `input2`. With the setting **Name inputs after the connected node** on, a link labels the slot after the linked node, as [Switches](logic.md#switches) shows.
@@ -30,13 +30,45 @@
 
 * It starts with one output, `output1`. Linking the last output adds the next one. The first link sets the type of the input and the outputs.
 * `select` is the number of the output, from 1: 2 sends the input to `output2`.
+* After V9.4, a bar before the label of that output shows where the input goes, and a light band runs behind that row. With a link at `select`, no output has the bar before the first run, and a fainter bar then shows the output that the last run sent to.
 * The other outputs give nothing. The nodes behind them, and the nodes after those, do not run. This is not an error. To pass on the result of the branch that ran, end the branches in one `Switch (Any)` with the same `select`, as [select_on_execution](#select_on_execution) shows.
 
 [![Inversed Switch (Any) sends a picture to the second of three branches](inversed-switch-simple-v2.png)](inversed-switch-simple-v2.png)
 
 * `Load Image` gives one picture to `input`. `output1` goes to `Invert Image Colors`, `output2` to `Detect Edges (Canny)` and `output3` to `Blur Image`. A `Preview Image` follows each of them.
-* `select` is 2, so only `Detect Edges (Canny)` gets the picture, and its preview shows the edges.
+* `select` is 2, so only `Detect Edges (Canny)` gets the picture, and its preview shows the edges. The bar stands before `output2`.
 * `Invert Image Colors` and `Blur Image` do not run, and their previews stay empty.
+
+
+## Select a branch from one of its nodes
+
+After V9.4, a node that is linked to a switch can select itself there. Select the node, and the selection toolbox above it has one more button, a selector switch with the tooltip `Impact: Select in the linked switches`.
+
+* The button shows on a node whose output goes into an input of `Switch (Any)` or of a legacy switch, and on a node that an output of `Inversed Switch (Any)` feeds.
+* Linked to one switch, a click on the button sets the `select` of that switch to the node.
+* Linked to several switches, the button opens a menu at the pointer: `All`, then a row for each switch with what it would select, such as `Switch (Any): input2`. A row that is selected already is dimmed.
+* A node between an `Inversed Switch (Any)` and a `Switch (Any)` gets both in the menu. `All` then selects the whole branch: the one sends to it, and the other takes it.
+* A switch whose `select` has a link is left out, because the linked number decides there.
+* Only a direct link counts. A node that reaches the switch through a `Reroute` or through another switch has no button.
+* A pick is one undo step: Ctrl+Z takes it back.
+* A click on a node still only selects it. Nothing changes in a switch until you press the button.
+* The button is a command of ComfyUI, so you can give it a key in the keybinding settings, and the key works for the selected nodes also when the toolbox is turned off.
+* The tooltip shows in English, Korean and Chinese.
+
+[![The button of the selection toolbox selects a node in both switches](../video/switch-toolbox.gif)](../video/switch-toolbox.mp4)
+
+* In the video, `Inversed Switch (Any)` sends the picture to `output1` and `Switch (Any)` takes `input1`, so **Run** shows the picture of `Invert Image Colors`.
+* `Detect Edges (Canny)` is selected. The button opens the menu with `All`, `Inversed Switch (Any): output2` and `Switch (Any): input2`.
+* `All` sets both switches to 2, and the bars move to `output2` and `input2`. **Run** then shows the edges.
+* Click the picture for the video file.
+
+[![The button in the selection toolbox of the selected node, with its tooltip](switch-toolbox-button.png)](switch-toolbox-button.png)
+
+* The button is the last one before the three dots.
+
+[![After All, both switches select the Canny branch](switch-toolbox-picked.png)](switch-toolbox-picked.png)
+
+* The picture holds the workflow of the video after the pick. The example image is [sam-two-people.png](../images/sam-two-people.png).
 
 
 ## sel_mode
