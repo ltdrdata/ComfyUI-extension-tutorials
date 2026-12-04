@@ -1,0 +1,266 @@
+{
+ "base-only": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "59decd20848769a2",
+  "sampler ran": true
+ },
+ "base-only-again": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "59decd20848769a2",
+  "sampler ran": true
+ },
+ "whole-lora": {
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "9cdaaec8c3f58a59",
+  "sampler ran": true
+ },
+ "block-IN1": {
+  "block_vector": "1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "25ecac5de5d02673",
+  "sampler ran": true
+ },
+ "block-IN2": {
+  "block_vector": "1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2e13d3a45059fcc5",
+  "sampler ran": true
+ },
+ "block-IN4": {
+  "block_vector": "1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "fe9c78ff5c8718d0",
+  "sampler ran": true
+ },
+ "block-IN5": {
+  "block_vector": "1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "6111b2b101633704",
+  "sampler ran": true
+ },
+ "block-IN7": {
+  "block_vector": "1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "a376be209a3cb471",
+  "sampler ran": true
+ },
+ "block-IN8": {
+  "block_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2f20d538db6fb905",
+  "sampler ran": true
+ },
+ "block-MID1": {
+  "block_vector": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "a3f82f4228eef9ea",
+  "sampler ran": true
+ },
+ "block-OUT3": {
+  "block_vector": "1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+  "pixels sha256": "533a37b248ee19ae",
+  "sampler ran": true
+ },
+ "block-OUT4": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0",
+  "pixels sha256": "3cf375cbe9dfe2ea",
+  "sampler ran": true
+ },
+ "block-OUT5": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0",
+  "pixels sha256": "0b4033a303d3dbdd",
+  "sampler ran": true
+ },
+ "block-OUT6": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0",
+  "pixels sha256": "97ad266c79d89c31",
+  "sampler ran": true
+ },
+ "block-OUT7": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0",
+  "pixels sha256": "3a3c12ef0537cfce",
+  "sampler ran": true
+ },
+ "block-OUT8": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0",
+  "pixels sha256": "e6524dab6d6a5fef",
+  "sampler ran": true
+ },
+ "block-OUT9": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0",
+  "pixels sha256": "98ce993b0322120d",
+  "sampler ran": true
+ },
+ "block-OUT10": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0",
+  "pixels sha256": "6390f494d042ece6",
+  "sampler ran": true
+ },
+ "block-OUT11": {
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1",
+  "pixels sha256": "3916412c693b44ff",
+  "sampler ran": true
+ },
+ "IN8-sub01": {
+  "block_vector": "1,0,0,0,0,0,1 0 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,1 0 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "3b2c89f116aa45e3",
+  "sampler ran": true
+ },
+ "IN8-sub02": {
+  "block_vector": "1,0,0,0,0,0,0 1 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 1 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "e3caa2f90bac9d27",
+  "sampler ran": true
+ },
+ "IN8-sub03": {
+  "block_vector": "1,0,0,0,0,0,0 0 1 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 1 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "96108bd2f89fe4d2",
+  "sampler ran": true
+ },
+ "IN8-sub04": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 1 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 1 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "4d08597362c397d5",
+  "sampler ran": true
+ },
+ "IN8-sub05": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "4a40cb8c7282210d",
+  "sampler ran": true
+ },
+ "IN8-sub06": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "cf1d258782f8283c",
+  "sampler ran": true
+ },
+ "IN8-sub07": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "35014a9c7055dcbb",
+  "sampler ran": true
+ },
+ "IN8-sub08": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "b4e2748214f51917",
+  "sampler ran": true
+ },
+ "IN8-sub09": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 1 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 1 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "ed0b70018155a821",
+  "sampler ran": true
+ },
+ "IN8-sub10": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "eec3f8c4e61cbe3b",
+  "sampler ran": true
+ },
+ "IN8-sub11": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 1 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 1 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "173a57905968cc34",
+  "sampler ran": true
+ },
+ "IN8-sub12": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 0 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 0 1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "689ccdd5ec932675",
+  "sampler ran": true
+ },
+ "IN8-first-half": {
+  "block_vector": "1,0,0,0,0,0,1 1 1 1 1 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,1 1 1 1 1 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "3432e14076865ab8",
+  "sampler ran": true
+ },
+ "IN8-second-half": {
+  "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "ac3c469a7e09ed57",
+  "sampler ran": true
+ },
+ "pair1-a": {
+  "block_vector": "1,0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "1de355ecab2859ca",
+  "sampler ran": true
+ },
+ "pair1-b": {
+  "block_vector": "1,0,0,0,0,0,0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "1de355ecab2859ca",
+  "sampler ran": true
+ },
+ "pair1-populated": {
+  "block_vector": "1,0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "1de355ecab2859ca",
+  "sampler ran": true
+ },
+ "pair2-a": {
+  "block_vector": "1,0,0,0,0,0,0 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "32f712a4cef05322",
+  "sampler ran": true
+ },
+ "pair2-b": {
+  "block_vector": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "32f712a4cef05322",
+  "sampler ran": true
+ },
+ "pair2-populated": {
+  "block_vector": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "32f712a4cef05322",
+  "sampler ran": false
+ },
+ "pair3-a": {
+  "block_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.05 1.1 1.15 1.2 1.25 1.3 1.35 1.4 1.45 1.5 1.55 1.6 1.65,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "27f637371dc5e2a9",
+  "sampler ran": true
+ },
+ "pair3-b": {
+  "block_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "27f637371dc5e2a9",
+  "sampler ran": true
+ },
+ "pair3-populated": {
+  "block_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "27f637371dc5e2a9",
+  "sampler ran": false
+ },
+ "pair4-a": {
+  "block_vector": "1,0,0,0,0,0,1 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2f20d538db6fb905",
+  "sampler ran": true
+ },
+ "pair4-populated": {
+  "block_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2f20d538db6fb905",
+  "sampler ran": true
+ }
+}
