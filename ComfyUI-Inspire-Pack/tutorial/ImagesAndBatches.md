@@ -20,7 +20,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 * Both loaders use `sort_method` `Numerical (ASC)`, so the order is 1.png, 2.png, 10.png.
 * The masks are white where a picture is transparent. Only 2.png has transparent pixels.
   * In the list, 1.png and 10.png have an empty mask of 64 x 64, and 2.png a mask of its own size.
-  * In the batch, every mask has the size of the batch. `batch masks` shows the three masks side by side, and only the middle one, of 2.png, has white. That mask is stretched to 512 x 512, not cut like its picture, so its disc no longer lies over the disc of the picture.
+  * In the batch, every mask has the size of the batch. `batch masks` shows the three masks side by side, and only the middle one, of 2.png, has white. Since V1.26 that mask is cut at the center and scaled like its picture, so its disc lies over the disc of the picture. Up to V1.25 it was stretched to 512 x 512, not cut, and its disc did not lie over the disc of the picture.
 
 ## Load pictures from a folder
 
@@ -77,7 +77,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 
 * A mask is white where the picture is transparent and black where it is opaque.
 * A picture without an alpha channel gives an empty mask of 64 x 64.
-* In the batch loader, when one picture has an alpha channel, every mask is scaled to the size of the first picture. When no picture has one, the masks stay at 64 x 64.
+* In the batch loader, when one picture has an alpha channel, every mask is cut at the center and scaled to the size of the first picture, as its picture is. Up to V1.25 it was stretched to that size, not cut. When no picture has one, the masks stay at 64 x 64.
 * A path is `directory` and the name of the file. For the first example `image_paths_json` is this text:
   ```text
   ["/path/to/numbers/1.png", "/path/to/numbers/2.png", "/path/to/numbers/10.png"]

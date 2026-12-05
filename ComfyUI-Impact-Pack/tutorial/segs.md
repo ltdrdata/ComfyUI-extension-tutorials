@@ -476,7 +476,7 @@ Since V9.5, a ControlNet that ComfyUI's `Apply ControlNet` puts on the condition
 * It shows the crop of the `control_image` of the last `ControlNetApply (SEGS)`.
 * A SEG without a `control_image` shows a black square. A `segs_preprocessor` makes its image only while the Detailer runs, and the `cnet_images` output of the Detailer shows it.
 * The `IMAGE` output holds the control images only.
-* When `IPAdapterApply (SEGS)` was the last of these nodes, the SEGs carry no control image there and the node stops with an error. Connect it before `IPAdapterApply (SEGS)`.
+* When `IPAdapterApply (SEGS)` was the last of these nodes, the SEGs carry no control image and the node shows the black square for each of them (V9.5 or later).
 
 [![SEGSPreview (CNET Image) shows the control image of each face](../workflow/segs-preview-cnet.png)](../workflow/segs-preview-cnet.png)
 
