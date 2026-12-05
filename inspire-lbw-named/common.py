@@ -81,17 +81,47 @@ CIVITAI = [("SD1.5", r"^SD 1\.[45]"), ("SD2.1", r"^SD 2"), ("SDXL", r"^(SDXL|Pon
            ("Z-Image", r"^ZImage|^Z-Image|^Z Image"), ("Lumina 2", r"^Lumina"), ("LTX-2.3 (GGUF)", r"^LTXV ?2"), ("LTXV", r"^LTXV"), ("Mochi", r"^Mochi"), ("OmniGen2", r"^OmniGen"),
            ("Anima", r"^Anima"), ("Krea 2 (GGUF)", r"^Krea 2"), ("MiniMax H3 (GGUF)", r"^MiniMax H3"), ("Boogu (GGUF)", r"^Boogu"), ("Ideogram 4.0 (GGUF)", r"^Ideogram"),
            ("MOSS Image (GGUF)", r"^MOSS"), ("ERNIE Image (GGUF)", r"^Ernie"), ("MageFlow", r"^MageFlow"), ("Lens (GGUF)", r"^Lens")]
-# the real LoRAs fetched with the base models
+# the real LoRAs fetched for the base models: with the models, and later for the pictures. The first that loads is the one real_weights.py measures
 FETCHED_LORAS = {
-    "FLUX.2 Klein 4B (GGUF)": "loras/FLUX2-Klein-4B/pixelart_lora.safetensors", "MOSS Image (GGUF)": "loras/MOSS-Image/moss_image_edit_lora_rank_64_bf16.safetensors",
-    "Wan 2.2 TI2V-5B (GGUF)": "loras/Wan2.2-5B/HSTcolorWan225b_000000600.safetensors", "MageFlow": "loras/Mage-Flow/mage-flow-turbo-4-steps.safetensors",
-    "Anima": "loras/Anima/anima_turboV10_extracted_lora_rank_016-fp16.safetensors", "Qwen-Image 2.1 (GGUF)": "loras/Qwen-Image-2.1/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors",
-    "ERNIE Image (GGUF)": "loras/ERNIE-Image/studio_ghibli_style_lora.safetensors", "Chroma (GGUF)": "loras/Chroma/Chroma1-HD_r64.safetensors",
-    "Ideogram 4.0 (GGUF)": "loras/Ideogram-4/ideogram_4_unconditional_lora_r16.safetensors", "Boogu (GGUF)": "loras/Boogu/boogu_image_turbo_lora_rank_128_bf16.safetensors",
-    "HiDream-O1 (GGUF)": "loras/HiDream-O1/ClearAnime_HiDreamO1_c1-st6000.safetensors", "Krea 2 (GGUF)": "loras/Krea-2/krea2_softwatercolor.safetensors",
-    "MiniMax H3 (GGUF)": "loras/MiniMax-H3/h3-realism-people-t2v-i2v-r2v.safetensors", "LTX-2.3 (GGUF)": "loras/LTX-2.3/3DREAL-light.safetensors",
-    "Wan 2.1 T2V 14B (GGUF)": "loras/Wan2.1-14B/anime-style-lora-m1-wan2.1-t2v-14b.safetensors",
-}
+ 'SD2.1': ['loras/SD2.1/NovelAILora.safetensors'],
+ 'Stable Cascade C': ['loras/Stable-Cascade/pixelcascade128-v0.1-hf.safetensors'],
+ 'Lumina 2': ['loras/Lumina2/studio_ghibli_lumina_000017200_comfy.safetensors'],
+ 'LTXV': ['loras/LTXV/slime_13b_comfy.safetensors', 'loras/LTXV/CyberLTXV_e15.safetensors'],
+ 'Lens (GGUF)': ['loras/Lens/lens-lora-sebastian-jessica-v2.safetensors'],
+ 'HunyuanDiT': ['loras/HunyuanDiT/adapter_model.safetensors'],
+ 'Wan 2.1 T2V 1.3B (GGUF)': ['loras/Wan2.1-1.3B/wan_flat_color_1.3b_v2.safetensors'],
+ 'YuE2': ['loras/YuE2/yue2_1980s_eurodisco_comfy-fused.safetensors', 'loras/YuE2/yue2_1980s_eurodisco_unfused.safetensors'],
+'FLUX.2 Klein 4B (GGUF)': ['loras/FLUX2-Klein-4B/pixelart_lora.safetensors', 'loras/characters/klein4b/Neytiri-merge01.safetensors'],
+ 'MOSS Image (GGUF)': ['loras/MOSS-Image/moss_image_edit_lora_rank_64_bf16.safetensors', 'loras/characters/moss/MOSS-FF7T1f4.safetensors', 'loras/characters/moss/Mira.safetensors'],
+ 'Wan 2.2 TI2V-5B (GGUF)': ['loras/Wan2.2-5B/HSTcolorWan225b_000000600.safetensors', 'loras/characters/wan22/tifa-ff7-wan2.2_5b-v1.0-epoch100-vfxai.safetensors'],
+ 'MageFlow': ['loras/Mage-Flow/mage-flow-turbo-4-steps.safetensors', 'loras/characters/mageflow/theWeevilMageFlow4B_v1.safetensors'],
+ 'Anima': ['loras/Anima/anima_turboV10_extracted_lora_rank_016-fp16.safetensors',
+           'loras/characters/anima/nami_elbaf.safetensors',
+           'loras/characters/anima/alisa_mikhailovna_kujou-roshidere_s1-ana-anime-soralz.safetensors'],
+ 'Qwen-Image 2.1 (GGUF)': ['loras/Qwen-Image-2.1/p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors', 'loras/characters/qwen21/Qmar.safetensors'],
+ 'ERNIE Image (GGUF)': ['loras/ERNIE-Image/studio_ghibli_style_lora.safetensors', 'loras/characters/ernie/LightningFF.safetensors'],
+ 'Chroma (GGUF)': ['loras/Chroma/Chroma1-HD_r64.safetensors', 'loras/characters/chroma/ChromaTestMak10.safetensors'],
+ 'Ideogram 4.0 (GGUF)': ['loras/Ideogram-4/ideogram_4_unconditional_lora_r16.safetensors',
+                         'loras/characters/ideogram4/4rtcl0wn_id4.safetensors',
+                         'loras/Ideogram-4-style/Hammershoi_ideogram4.safetensors'],
+ 'Boogu (GGUF)': ['loras/Boogu/boogu_image_turbo_lora_rank_128_bf16.safetensors', 'loras/characters/boogu/Senko-san_NAI-V5-Curated_ORIGINAL-ANIME_ULTRA________boogu_3386846_epoch_10.safetensors'],
+ 'HiDream-O1 (GGUF)': ['loras/HiDream-O1/ClearAnime_HiDreamO1_c1-st6000.safetensors', 'loras/characters/hidreamo1/SamusAran_HiDreamO1_c1-st2000.safetensors'],
+ 'Krea 2 (GGUF)': ['loras/Krea-2/krea2_softwatercolor.safetensors', 'loras/characters/krea2/zy_Kerrigan_K2.safetensors', 'loras/characters/krea2/Tifa-L-800_000003200.safetensors'],
+ 'MiniMax H3 (GGUF)': ['loras/MiniMax-H3/h3-realism-people-t2v-i2v-r2v.safetensors', 'loras/characters/minimaxh3/Skeletor_1.5_H3.safetensors'],
+ 'LTX-2.3 (GGUF)': ['loras/LTX-2.3/3DREAL-light.safetensors', 'loras/characters/ltx23/LTX2.3_Fr0z3nElsa_V1_000007000.safetensors'],
+ 'Wan 2.1 T2V 14B (GGUF)': ['loras/Wan2.1-14B/anime-style-lora-m1-wan2.1-t2v-14b.safetensors', 'loras/characters/wan14b/wan_frieren_v1.safetensors'],
+ 'SD3.5 large (GGUF)': ['loras/SD3.5-Large/SD3.5-Large-Anime-LoRA.safetensors'],
+ 'AuraFlow': ['loras/AuraFlow/aura-pvc-2-_00010e_074520s.safetensors'],
+ 'FLUX.2 dev (GGUF)': ['loras/characters/flux2dev/jinx_lora_flux_2.safetensors', 'loras/FLUX2-dev/flux_2_dev_lora_comfy.safetensors', 'loras/FLUX2/Flux_2-Turbo-LoRA_comfyui.safetensors'],
+ 'FLUX.2 Klein 9B (GGUF)': ['loras/characters/klein9b/Gwen_Stacy-klein-9B.safetensors', 'loras/FLUX2-Klein-9B/dever_arcane_f2k_9b (arcane_visual_style).safetensors'],
+ 'FLUX.3 Klein': ['loras/FLUX3-Klein/Hammershoi_flux3_klein.safetensors', 'loras/FLUX3-Klein/pytorch_lora_weights.safetensors'],
+ 'HiDream': ['loras/characters/hidream/hidream_lora.safetensors', 'loras/characters/hidream/Elsa_Hidream_08.safetensors', 'loras/HiDream-I1/pytorch_lora_weights.safetensors'],
+ 'Hunyuan Video': ['loras/characters/hunyuanvideo/meguimin-30.safetensors', 'loras/HunyuanVideo/hyv_pixelart_e12.safetensors'],
+ 'Mochi': ['loras/Mochi-civitai/model_3200.lora.safetensors', 'loras/Mochi/pytorch_lora_weights.safetensors'],
+ 'Qwen-Image': ['loras/characters/qwen/elsa_v1.safetensors', 'loras/characters/qwen/qwen_frieren_v1.safetensors'],
+ 'Qwen-Image-Edit 2511 (GGUF)': ['loras/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors'],
+ 'Z-Image': ['loras/characters/zimage/MistyPokemon_ZIT.safetensors'],
+ 'ACE-Step 1.5': ['loras/characters/acestep/ACE-step_1.5_XL_Ph0NK_lora_v1.safetensors']}
 
 
 def start(pack):
@@ -215,8 +245,9 @@ def clip_l():
 def loras_for(name):
     """[(label, path of a real file or None, {name: shape} or None)] of the LoRAs meant for a base: local files, fetched files, Civitai headers."""
     found = []
-    if name in FETCHED_LORAS and (MODELS / FETCHED_LORAS[name]).exists():
-        found.append((f"fetched {Path(FETCHED_LORAS[name]).name}", MODELS / FETCHED_LORAS[name], None))
+    for file in FETCHED_LORAS.get(name, []):
+        if (MODELS / file).exists():
+            found.append((f"fetched {Path(file).name}", MODELS / file, None))
     for which in ("local", "civitai"):
         for path in sorted((SURVEY / "headers" / which).glob("*.json.gz")):
             data = json.load(gzip.open(path))

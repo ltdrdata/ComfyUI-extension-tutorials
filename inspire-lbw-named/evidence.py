@@ -14,7 +14,7 @@ OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 diff = json.loads((HERE / "results-differential.json").read_text())
 real = {}
-for file in ("results-real.json", "results-real-2.json"):
+for file in ("results-real.json",):
     real.update({name: result for name, result in json.loads((HERE / file).read_text()).items() if name not in real or "loras" in result})
 built = {name: result for name, result in diff.items() if "loras" in result}
 same = [name for name, result in built.items() if result["layout by hand"] == result["layout by the pack"]]
@@ -50,7 +50,9 @@ for name, result in built.items():
         if "populated" in line:
             examples.setdefault(spec, {}).setdefault(name, line["populated"])
 out.append(f"| **all** | {total['loras']} | {total['lines']} | **{total['wrong']}** | **{total['stopped']}** | |")
-out.append(f"\n{total['weights']:,} weight values were compared. The models without a row have no LoRA in this survey; their roles are in the table above.\n")
+with_file = [name for name, result in built.items() if any(row["real file"] for row in result["loras"])]
+out.append(f"\n{total['weights']:,} weight values were compared. A real LoRA file was tried on {len(with_file)} of the {len(built)} models, {sum(row['real file'] for result in built.values() for row in result['loras'])} files in all. "
+           f"The models without a row have no LoRA that ComfyUI loads in this survey: {', '.join(name for name, result in built.items() if not result['loras'])}. Their roles are in the table above.\n")
 out += ["### The lines\n", "`<vector>` is a vector made for each LoRA with 1, 0.5, 0 and 0.25 in turn. The last lines are ones that do not fit: they must warn and not stop.\n",
         "| line | times tried | times every weight had the expected value |", "| --- | --- | --- |"]
 out += [f"| `{spec}` | {tried} | {right} |" for spec, (tried, right) in by_spec.items()]
@@ -69,21 +71,24 @@ out += ["## The lines on real weights\n",
 specs, worst, measured = [], 0.0, 0
 for name, result in real.items():
     row = next((row for row in result.get("loras", []) if "lines" in row), None)
-    if row is None:
+    if row is None or not any(line["measured"] for line in row["lines"].values()):
         continue
     specs = list(row["lines"])
     cells = [f"{line['largest gap']:.4f} ({line['measured']})" + (" ⚠" if line["warned"] else "") for line in row["lines"].values()]
     worst, measured = max([worst] + [line["largest gap"] for line in row["lines"].values()]), measured + sum(line["measured"] for line in row["lines"].values())
     lora = f"`{row['lora'][len('fetched '):]}`" if row["lora"].startswith("fetched ") else "a LoRA of this machine"
     out.append(f"| {name} (`{result['file']}`) | {lora} | {row['blocks']} / {row['weights']} / {row['sampled']} | {', '.join(f'{how} {count}' for how, count in row['base weights read as'].items())} | " + " | ".join(cells) + " |")
-out += ["", f"Largest gap: **{worst:.4f}** over {measured:,} measured values, on {sum(1 for r in real.values() if any('lines' in row for row in r.get('loras', [])))} base models. "
-        "The patch of a LoRA is added to the weight, so a right strength gives a gap of 0. The same lines on the branch below this one, which does not read them, give gaps of 1.0, 0.8 and 0.5 on SD3.\n", "The lines:\n"]
+out += ["", f"Largest gap: **{worst:.5f}** over {measured:,} measured values, on {sum(1 for r in real.values() if any(line['measured'] for row in r.get('loras', []) if 'lines' in row for line in row['lines'].values()))} base models. "
+        "The patch of a LoRA is added to the weight, so a right strength gives a gap of 0. The same lines on the branch below this one, which does not read them, give gaps of 1.0, 0.8 and 0.5 on SD3.\n",
+        "Not measured: LTXV, where the LoRA that ComfyUI loads is one of the 13B model and the base model on this machine is the 2B one, so no weight of it fits; and the models that have no LoRA in the table above. "
+        "Of Stable Cascade C four weights were measured: the file of the model does not hold the other sampled weights under the names ComfyUI gives them.\n", "The lines:\n"]
 out += [f"{i + 1}. `{spec}`" for i, spec in enumerate(specs)]
 (OUT / "measured.md").write_text("\n".join(out) + "\n")
 
 # the pictures: every family that was made, in the order of plan.json
-NOT_MADE = {"lens": "Lens: the one LoRA found for it is of two characters without a name, and no pictures were made", "others": "SD2.1, Stable Cascade, Lumina 2, OmniGen2, PixArt-Sigma, LTXV 0.9, Mochi, Cosmos, HunyuanDiT, SVD: no LoRA file that ComfyUI takes was found for them",
-            "audio": "YuE2, a model of sound: no LoRA was found for it", "notdetected": "Kolors, CogVideoX: no model file on this machine that ComfyUI loads"}
+NOT_MADE = {"lens": "Lens: the one LoRA found for it is of two characters without a name, and no pictures were made", "others": "SD2.1, Stable Cascade, Lumina 2, LTXV 0.9, Mochi, HunyuanDiT, Wan 2.1 1.3B: a LoRA file was fetched for the measurements of measured.md, and no pictures were made. "
+                      "OmniGen2, PixArt-Sigma, Cosmos, SVD: no LoRA file that ComfyUI takes was found for them",
+            "audio": "YuE2, a model of sound: a LoRA file was fetched for the measurements of measured.md, and no sound was made", "notdetected": "Kolors, CogVideoX: no model file on this machine that ComfyUI loads"}
 # What a reader of a family's pictures must know of its LoRA or its run
 NOTES = {"ssd1b": "No character LoRA is made for SSD-1B, so an SDXL LoRA is used. SSD-1B takes part of its blocks: of 21 tries of SDXL character LoRAs with and without their words "
                   "(`ssd1b/candidates-1.jpg`, `ssd1b/candidates-2.jpg`, with the lists beside them), this one showed its character best.",
@@ -100,7 +105,7 @@ NOTES = {"ssd1b": "No character LoRA is made for SSD-1B, so an SDXL LoRA is used
                  "(`qwen/again-dynamic-vram.jpg`: three runs, three pictures). On the GGUF file the same check gives one picture for the core loader and the node (`qwen/again.json`), so the GGUF file is used.",
          "hidream": "As for Qwen-Image 2512: the fp8 file gave another picture each run with a LoRA (`hidream/again-dynamic-vram.jpg`), the GGUF file one picture (`hidream/again.json`), so the GGUF file is used.",
          "krea2": "Its GGUF file is not loaded by the ComfyUI-GGUF installed here, so the fp8 file is used, and on it a LoRA gives another picture each run, through Load LoRA of the core too "
-                  "(`krea2/again-dynamic-vram.jpg`: three runs, three pictures, 7.6 to 9.8 apart on average). The lines that differ from their vector differ by 3.1 to 6.5, the size of that run-to-run difference.",
+                  "(`krea2/again-dynamic-vram.jpg`: three runs, three pictures, 7.6 to 9.8 apart on average). The lines that differ from their vector differ by 2.4 to 8.9 on average, no more than that run-to-run difference.",
          "acestep": "A model of sound. The picture of a sound is its spectrogram with the hash of its samples in the last rows, so two pictures are the same exactly when the sounds are. The sounds are in `acestep/sound`."}
 
 
@@ -117,6 +122,7 @@ def side_by_side(files, width, labels=None):
 
 
 pair_of = {}
+again = [0, 0, []]  # pictures with the pixels of the first run, pictures, the families where some differ
 rows, same_lines, all_lines, not_made, sound, short, old = [], 0, 0, [], [], [], (HERE / "pending.txt").read_text().split() if (HERE / "pending.txt").exists() else []
 for family in json.loads((HERE / "plan.json").read_text()):
     source = HERE / "pictures" / family
@@ -146,6 +152,10 @@ for family in json.loads((HERE / "plan.json").read_text()):
             shutil.copy(file, OUT / family / "sound" / file.name)
         continue
     same = sum(record[n + "-line"]["pixels sha256"] == record[n + "-vector"]["pixels sha256"] for n in numbers)
+    first = json.loads((HERE / "records-before-reorder" / f"{family}.json").read_text())
+    drawn = [name for name, entry in record.items() if isinstance(entry, dict) and "pixels sha256" in entry]
+    kept = sum(isinstance(first.get(name), dict) and first[name].get("pixels sha256") == record[name]["pixels sha256"] for name in drawn)
+    again = [again[0] + kept, again[1] + len(drawn), again[2] + ([f"{family} ({kept} of {len(drawn)})"] if kept < len(drawn) else [])]
     same_lines, all_lines = same_lines + same, all_lines + len(numbers)
     rows.append(f"| [{family}]({family}/pictures.md) | {record['about']}{' ' + NOTES[family] if family in NOTES else ''} | {len(numbers)} | {same} | [pair]({family}/pair.jpg), [sheet]({family}/sheet.jpg) |")
     for folder in sorted(source.glob("probe-[0-9]")):
@@ -177,6 +187,10 @@ pictures = (["# Pictures of named-weight lines\n",
             f"A line and its own `populated_vector` give the same pixels in **{same_lines} of {all_lines}** lines, over {len(rows) - len(sound)} model families of pictures.\n"]
             + (["The families short of all their lines: " + ", ".join(short) + ". In each the same model run twice does not give the same picture, with Load LoRA of the core as with the node; the row of the family says how that was measured.\n"] if short else [])
             + [text + "\n" for text in sound] + [
+            "The models of video (wan14b, wan22, hunyuanvideo, ltx23, minimaxh3) are drawn as one frame, not as a video. MiniMax H3 samples five frames and its first is shown.\n",
+            f"Every family was drawn twice: with the tree that was measured first, and again with the commit of the pull request, which differs from it by the mark on the node and the notes on the length of a vector. "
+            f"**{again[0]} of {again[1]}** pictures have the pixels of the first run." + (f" They differ in {', '.join(again[2])}, where the same model run twice does not give the same picture." if again[2] else "")
+            + " The sounds of acestep, compared by their samples, give the same numbers both times.\n"] + [
             "| family | model, LoRA and sampling | lines | same pixels as its vector | pictures |", "| --- | --- | --- | --- | --- |"] + rows)
 pictures += ["\nNot made:\n"] + [f"- {reason}" for reason in not_made]
 # every family at a glance: the model without the LoRA and with all of it
@@ -199,11 +213,12 @@ pictures.insert(4, "![every family: the model without the LoRA and with all of i
     f"| [pictures.md](pictures.md) | {all_lines} lines on {len(rows) - len(sound)} model families of pictures and {len(sound)} of sound, each against its own `populated_vector`, with a picture of the model without the LoRA. A folder for each family holds its sheet, its table and `record.json`. `pictures.py` made them. |",
     "| `manifest.tsv`, `more*.tsv`, `fetch.sh` | The files fetched from Hugging Face for this, with size and sha256. |",
     "| `civitai-characters.tsv`, `fetch_civitai.sh` | The character LoRAs fetched from Civitai, with the id of the version, size and sha256. |",
+    "| `civitai-measure.tsv`, `fetch_civitai_to.sh` | The LoRAs fetched from Civitai for the models that had no real LoRA file in the measurements, with the id of the version, size and sha256. The two files of YuE2 are `yue2_1980s_eurodisco_*.safetensors` of `jamespetts/yue2-1980s-eurodisco-lora` on Hugging Face. |",
     "\nComfyUI 0.46.0. Structure and weights on the CPU, pictures on an RTX 4080."]) + "\n")
 for file in ("oracle.py", "common.py", "differential.py", "real_weights.py", "pictures.py", "catalog.py", "plan.json", "proof.sh", "queue.sh", "lora_fit.py", "order.py", "stacks.py", "block0.py", "evidence.py", "check.sh", "runner.sh", "civitai_characters.py", "sound_compare.py"):
     shutil.copy(HERE / file, OUT / file)
-for file in sorted((HERE.parent / "models").glob("more*.tsv")) + [HERE.parent / "models" / name for name in ("manifest.tsv", "fetch.sh", "make_manifest.py", "civitai-characters.tsv", "fetch_civitai.sh")]:
+for file in sorted((HERE.parent / "models").glob("more*.tsv")) + [HERE.parent / "models" / name for name in ("manifest.tsv", "fetch.sh", "make_manifest.py", "civitai-characters.tsv", "fetch_civitai.sh", "civitai-measure.tsv", "fetch_civitai_to.sh")]:
     shutil.copy(file, OUT / file.name)
 # the home folder of this machine is not part of the evidence
 (OUT / "proof.sh").write_text((OUT / "proof.sh").read_text().replace(str(Path.home()), "$HOME"))
-print(total, worst, measured, same_lines, all_lines, len(rows))
+print(total, worst, measured, same_lines, all_lines, len(rows), again)

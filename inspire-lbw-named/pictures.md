@@ -4,13 +4,17 @@
 
 The LoRA of a family is one of a character a viewer can tell, where one exists for the model. The prompt names a plain person and a place and says nothing of how the character looks or is dressed; it holds the word the LoRA was trained with only where the character does not show without it. Each family has a picture with the node bypassed, the model without the LoRA, to compare with.
 
-A line and its own `populated_vector` give the same pixels in **263 of 267** lines, over 29 model families of pictures.
+A line and its own `populated_vector` give the same pixels in **262 of 267** lines, over 29 model families of pictures.
 
 ![every family: the model without the LoRA and with all of it](pairs.jpg)
 
-The families short of all their lines: krea2 (5 of 9). In each the same model run twice does not give the same picture, with Load LoRA of the core as with the node; the row of the family says how that was measured.
+The families short of all their lines: krea2 (4 of 9). In each the same model run twice does not give the same picture, with Load LoRA of the core as with the node; the row of the family says how that was measured.
 
 acestep: 10 of 10 lines give the sound of their own `populated_vector`. A model of sound run twice does not give the same samples to the last bit, so sounds are compared by the level of their difference over the level of the sound: a line and its own vector differ by 0.0015 at most, the same model run twice by 0.0011, two lines with different vectors by 0.88 at least.
+
+The models of video (wan14b, wan22, hunyuanvideo, ltx23, minimaxh3) are drawn as one frame, not as a video. MiniMax H3 samples five frames and its first is shown.
+
+Every family was drawn twice: with the tree that was measured first, and again with the commit of the pull request, which differs from it by the mark on the node and the notes on the length of a vector. **586 of 592** pictures have the pixels of the first run. They differ in krea2 (14 of 20), where the same model run twice does not give the same picture. The sounds of acestep, compared by their samples, give the same numbers both times.
 
 | family | model, LoRA and sampling | lines | same pixels as its vector | pictures |
 | --- | --- | --- | --- | --- |
@@ -31,7 +35,7 @@ acestep: 10 of 10 lines give the sound of their own `populated_vector`. A model 
 | [qwen21](qwen21/pictures.md) | Qwen-Image 2.1 (int8), character LoRA Qmar (Marinette of Miraculous) after p_q_image_2.1_8_steps_v0.1_comfyui_bf16. Seed 123, 8 steps, euler simple, cfg 1, 1024x1024. | 9 | 9 | [pair](qwen21/pair.jpg), [sheet](qwen21/sheet.jpg) |
 | [zimage](zimage/pictures.md) | Z-Image turbo (GGUF Q5_K_M), character LoRA MistyPokemon_ZIT (Misty of Pokemon). Seed 123, 8 steps, res_multistep simple, cfg 1, shift 3, 1024x1024. | 9 | 9 | [pair](zimage/pair.jpg), [sheet](zimage/sheet.jpg) |
 | [anima](anima/pictures.md) | Anima base v1.0, character LoRA nami_elbaf (Nami of One Piece) after anima_turboV10_extracted_lora_rank_016-fp16. Seed 123, 8 steps, euler simple, cfg 1, 1024x1024. | 10 | 10 | [pair](anima/pair.jpg), [sheet](anima/sheet.jpg) |
-| [krea2](krea2/pictures.md) | Krea 2 Turbo (fp8), character LoRA zy_Kerrigan_K2 (Kerrigan of StarCraft). Seed 123, 8 steps, euler simple, cfg 1, 1024x1024. Its GGUF file is not loaded by the ComfyUI-GGUF installed here, so the fp8 file is used, and on it a LoRA gives another picture each run, through Load LoRA of the core too (`krea2/again-dynamic-vram.jpg`: three runs, three pictures, 7.6 to 9.8 apart on average). The lines that differ from their vector differ by 3.1 to 6.5, the size of that run-to-run difference. | 9 | 5 | [pair](krea2/pair.jpg), [sheet](krea2/sheet.jpg) |
+| [krea2](krea2/pictures.md) | Krea 2 Turbo (fp8), character LoRA zy_Kerrigan_K2 (Kerrigan of StarCraft). Seed 123, 8 steps, euler simple, cfg 1, 1024x1024. Its GGUF file is not loaded by the ComfyUI-GGUF installed here, so the fp8 file is used, and on it a LoRA gives another picture each run, through Load LoRA of the core too (`krea2/again-dynamic-vram.jpg`: three runs, three pictures, 7.6 to 9.8 apart on average). The lines that differ from their vector differ by 2.4 to 8.9 on average, no more than that run-to-run difference. | 9 | 4 | [pair](krea2/pair.jpg), [sheet](krea2/sheet.jpg) |
 | [moss](moss/pictures.md) | MOSS Image SFT (int8), character LoRA MOSS-FF7T1f4 (Tifa Lockhart of Final Fantasy VII). Seed 123, 25 steps, er_sde simple, cfg 2.5, 1024x1024. | 7 | 7 | [pair](moss/pair.jpg), [sheet](moss/sheet.jpg) |
 | [ernie](ernie/pictures.md) | ERNIE Image Turbo (GGUF Q4_K_M), character LoRA LightningFF (Lightning of Final Fantasy XIII). Seed 123, 8 steps, euler simple, cfg 1, 1024x1024. | 9 | 9 | [pair](ernie/pair.jpg), [sheet](ernie/sheet.jpg) |
 | [boogu](boogu/pictures.md) | Boogu Image Turbo (GGUF Q4_0), character LoRA Senko-san_NAI-V5-Curated_ORIGINAL-ANIME_ULTRA________boogu_3386846_epoch_10 (Senko of The Helpful Fox Senko-san). Seed 123, 4 steps, lcm sgm_uniform, cfg 1, 1024x1024. | 11 | 11 | [pair](boogu/pair.jpg), [sheet](boogu/sheet.jpg) |
@@ -48,6 +52,6 @@ acestep: 10 of 10 lines give the sound of their own `populated_vector`. A model 
 Not made:
 
 - Lens: the one LoRA found for it is of two characters without a name, and no pictures were made
-- SD2.1, Stable Cascade, Lumina 2, OmniGen2, PixArt-Sigma, LTXV 0.9, Mochi, Cosmos, HunyuanDiT, SVD: no LoRA file that ComfyUI takes was found for them
-- YuE2, a model of sound: no LoRA was found for it
+- SD2.1, Stable Cascade, Lumina 2, LTXV 0.9, Mochi, HunyuanDiT, Wan 2.1 1.3B: a LoRA file was fetched for the measurements of measured.md, and no pictures were made. OmniGen2, PixArt-Sigma, Cosmos, SVD: no LoRA file that ComfyUI takes was found for them
+- YuE2, a model of sound: a LoRA file was fetched for the measurements of measured.md, and no sound was made
 - Kolors, CogVideoX: no model file on this machine that ComfyUI loads
