@@ -1,0 +1,6049 @@
+{
+ "SD1.5": {
+  "lora": "SD1.5/cloth/EuropeanStyleDress.safetensors",
+  "weights": 264,
+  "layout": [
+   [
+    "input_blocks",
+    "in",
+    12
+   ],
+   [
+    "middle_block",
+    "mid",
+    3
+   ],
+   [
+    "output_blocks",
+    "out",
+    12
+   ]
+  ],
+  "base weights": 72,
+  "blocks": [
+   [
+    "IN1",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN2",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN4",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN5",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN7",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN8",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "MID1",
+    [
+     "proj_in.weight",
+     "transformer_blocks.0.attn1.to_q.weight",
+     "transformer_blocks.0.attn1.to_k.weight",
+     "transformer_blocks.0.attn1.to_v.weight",
+     "transformer_blocks.0.attn1.to_out.0.weight",
+     "transformer_blocks.0.ff.net.0.proj.weight",
+     "transformer_blocks.0.ff.net.2.weight",
+     "transformer_blocks.0.attn2.to_q.weight",
+     "transformer_blocks.0.attn2.to_k.weight",
+     "transformer_blocks.0.attn2.to_v.weight",
+     "transformer_blocks.0.attn2.to_out.0.weight",
+     "proj_out.weight"
+    ]
+   ],
+   [
+    "OUT3",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT4",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT5",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT6",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT7",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT8",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT9",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT10",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT11",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[Input blocks] (6, Subs=72)-------\n IN1: 12\n IN2: 12\n IN4: 12\n IN5: 12\n IN7: 12\n IN8: 12\n\n-------[Middle blocks] (1, Subs=12)-------\n MID1: 12\n\n-------[Output blocks] (9, Subs=108)-------\n OUT3: 12\n OUT4: 12\n OUT5: 12\n OUT6: 12\n OUT7: 12\n OUT8: 12\n OUT9: 12\n OUT10: 12\n OUT11: 12\n\n-------[Base blocks] (12, Subs=72)-------\n TXT_ENC0: 6\n TXT_ENC1: 6\n TXT_ENC2: 6\n TXT_ENC3: 6\n TXT_ENC4: 6\n TXT_ENC5: 6\n TXT_ENC6: 6\n TXT_ENC7: 6\n TXT_ENC8: 6\n TXT_ENC9: 6\n TXT_ENC10: 6\n TXT_ENC11: 6\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "1,A,A,A,a,a,a,B,B,B,b,b,b,0,0,0,0 {\"A\": 2.0, \"B\": 0.6}": {
+    "populated": "1,2.0,2.0,2.0,1,1,1,0.6,0.6,0.6,0.3,0.3,0.3,0,0,0,0",
+    "applied": 216,
+    "muted": 48,
+    "notes": [],
+    "log": []
+   },
+   "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0 {\"inverse\": true}": {
+    "populated": "0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1",
+    "applied": 120,
+    "muted": 144,
+    "notes": [],
+    "log": []
+   },
+   "SD-OUTALL": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "SD-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "SD-NONE": {
+    "populated": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 264,
+    "notes": [],
+    "log": []
+   },
+   "SD-INALL": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "MYTEST:1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=0.5, in=0.3, in1-3=1.0": {
+    "populated": "0.5,1,1,1,0.3,0.3,0.3,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "% mid=0.4, default=0.2, in1-3=0.7, out4=1.0": {
+    "populated": "0.2,0.7,0.7,0.7,0.2,0.2,0.2,0.4,0.2,0.2,0.2,1,0.2,0.2,0.2,0.2,0.2",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "B7.SUB7:0,0,0,0,0,0, 0 0 0 0 0 0 A 0 0 0 0 0 ,0,0,0,0,0,0,0,0,0,0 {\"A\": 1.0}": {
+    "populated": "0,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 1,
+    "muted": 263,
+    "notes": [],
+    "log": []
+   },
+   "%out=1, out2=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,0.5,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%out2=0.5, out=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, in=1": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, out=A": {
+    "populated": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 264,
+    "notes": [
+     [
+      "not read: out=A",
+      "out=A: 'A' is not a number of 0 or more, nor such numbers in [ ] or ~[ ].\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, out=-1": {
+    "populated": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 264,
+    "notes": [
+     [
+      "not read: out=-1",
+      "out=-1: '-1' is not a number of 0 or more, nor such numbers in [ ] or ~[ ].\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=1, out=2 {\"inverse\": true}": {
+    "populated": "0,0,0,0,0,0,0,0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0",
+    "applied": 108,
+    "muted": 156,
+    "notes": [],
+    "log": []
+   },
+   "%in7=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for in7=1",
+      "in7=1: this LoRA changes 6 in blocks, IN1, IN2, IN4, IN5, IN7, IN8, and in counts them from 1 to 6.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, double=1": {
+    "populated": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 264,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "FLUX-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "used 17 of 58 entries: the LoRA has 16 blocks",
+      "The vector has 58 entries, the base and 57 blocks, and this LoRA has 16 blocks. The node used the first 17 and left out 18 to 58."
+     ]
+    ],
+    "log": []
+   },
+   "1,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the last entry weights 7 more blocks: 10 entries for the base and 16 blocks",
+      "The vector has 10 entries, the base and 9 blocks, and this LoRA has 16 blocks. The last entry, 1, weights OUT4 and also the 7 blocks after it: OUT5 to OUT11."
+     ]
+    ],
+    "log": []
+   },
+   "1": {
+    "populated": "1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "no entry for the 16 blocks: they get 1",
+      "This LoRA has 16 blocks, and the vector has the base entry alone: no block has an entry, and each gets 1."
+     ]
+    ],
+    "log": []
+   },
+   "1,0 1 1 1 1 1 1 1 1 1 1 1 1 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0 1 1 1 1 1 1 1 1 1 1 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 263,
+    "muted": 1,
+    "notes": [
+     [
+      "more values than sub-blocks in entry 2",
+      "entry 2: 14 values for IN1, which has 12 sub-blocks; it used the first 12."
+     ]
+    ],
+    "log": []
+   },
+   "1,0 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0 1 1 1 1 1 1 1 1 1 1 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 263,
+    "muted": 1,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%all=0.5": {
+    "populated": "1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, all=1": {
+    "populated": "0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 192,
+    "muted": 72,
+    "notes": [],
+    "log": []
+   },
+   "ALL-FRONT-HALF": {
+    "populated": "1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+    "applied": 156,
+    "muted": 108,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "ALL-1of3": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "ALL-2of3": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "ALL-3of3": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "IN-ALL": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "MID-ALL": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "OUT-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 72,
+    "muted": 192,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 72,
+    "muted": 192,
+    "notes": [
+     [
+      "the LoRA has no block for single=1",
+      "single=1: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, all1of2=1": {
+    "populated": "1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0",
+    "applied": 156,
+    "muted": 108,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all2of2=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out1of2=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0",
+    "applied": 108,
+    "muted": 156,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out2of2=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all2-3of3=1": {
+    "populated": "1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1",
+    "applied": 192,
+    "muted": 72,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN7-8=1, MID=1, OUT3-5=1": {
+    "populated": "1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN3=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 72,
+    "muted": 192,
+    "notes": [
+     [
+      "the LoRA has no block for IN3=1",
+      "IN3=1: of the IN blocks this LoRA changes IN1, IN2, IN4, IN5, IN7, IN8, and none in IN3.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, in3=1": {
+    "populated": "1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN4=1": {
+    "populated": "1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out1=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, OUT3=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, MID1=1": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, mid1=1": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN=1": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%all=~[1,0.5,0]": {
+    "populated": "1,1,1,1,1,1,1,0.5,0,0,0,0,0,0,0,0,0",
+    "applied": 156,
+    "muted": 108,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out=~[1,0]": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0",
+    "applied": 108,
+    "muted": 156,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out=[1,0.8,0.6]": {
+    "populated": "1,0,0,0,0,0,0,0,1,0.8,0.6,0.6,0.6,0.6,0.6,0.6,0.6",
+    "applied": 180,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out=[1,0.8,0.6,0.4,0.2,0.1,0.9,0.7,0.5,0.3,0.05]": {
+    "populated": "1,0,0,0,0,0,0,0,1,0.8,0.6,0.4,0.2,0.1,0.9,0.7,0.5",
+    "applied": 180,
+    "muted": 84,
+    "notes": [
+     [
+      "used 9 of 11 entries of out",
+      "out picks 9 blocks of this LoRA and has 11 entries in [ ], one for each block in turn. The node used the first 9 and left out 10 to 11."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, IN8=[0 0 0 0 0 0 1 0 0 0 0 0]": {
+    "populated": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 73,
+    "muted": 191,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8=[0 1]": {
+    "populated": "1,0,0,0,0,0,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 83,
+    "muted": 181,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, in=[1 0, 0 1]": {
+    "populated": "1,1 0 0 0 0 0 0 0 0 0 0 0,0 1 1 1 1 1 1 1 1 1 1 1,0 1 1 1 1 1 1 1 1 1 1 1,0 1 1 1 1 1 1 1 1 1 1 1,0 1 1 1 1 1 1 1 1 1 1 1,0 1 1 1 1 1 1 1 1 1 1 1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 128,
+    "muted": 136,
+    "notes": [],
+    "log": []
+   },
+   "%all.cross=0": {
+    "populated": "1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1,1 1 1 1 1 1 1 0 0 0 0 1",
+    "applied": 200,
+    "muted": 64,
+    "notes": [],
+    "log": []
+   },
+   "%all.attn2.to_v=0": {
+    "populated": "1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1,1 1 1 1 1 1 1 1 1 0 1 1",
+    "applied": 248,
+    "muted": 16,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.attn2=1": {
+    "populated": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 1 1 1 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 76,
+    "muted": 188,
+    "notes": [],
+    "log": []
+   },
+   "%all.self=0.5, all.ff=0.2": {
+    "populated": "1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1,1 0.5 0.5 0.5 0.5 0.2 0.2 1 1 1 1 1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.to_v=1": {
+    "populated": "1,0,0,0,0,0,0 0 0 1 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 74,
+    "muted": 190,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.proj_in=1": {
+    "populated": "1,0,0,0,0,0,1 0 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 73,
+    "muted": 191,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.attn2=[1 0.5]": {
+    "populated": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 0.5 0.5 0.5 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 76,
+    "muted": 188,
+    "notes": [],
+    "log": []
+   },
+   "%all.text=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .text in all",
+      ".text needs a two-stream block, with a text side and an image side, and the blocks all picks here are in, mid and out blocks."
+     ]
+    ],
+    "log": []
+   },
+   "%SD-OUTALL, MID=0.5": {
+    "populated": "1,0,0,0,0,0,0,0.5,1,1,1,1,1,1,1,1,1",
+    "applied": 192,
+    "muted": 72,
+    "notes": [],
+    "log": []
+   },
+   "%SD-INALL, base=0": {
+    "populated": "0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 72,
+    "muted": 192,
+    "notes": [],
+    "log": []
+   },
+   "%ALL-BACK-HALF, all.cross=0.5": {
+    "populated": "1,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,0 0 0 0 0 0 0 0.5 0.5 0.5 0.5 0,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1",
+    "applied": 208,
+    "muted": 56,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN-ALL, MID=0.5": {
+    "populated": "1,1,1,1,1,1,1,0.5,0,0,0,0,0,0,0,0,0",
+    "applied": 156,
+    "muted": 108,
+    "notes": [],
+    "log": []
+   },
+   "%SD-ROUT, in=0": {
+    "populated": "1,0,0,0,0,0,0,1,0.67,2.61,0.62,2.76,1.47,1.84,2.3,1.56,0.89",
+    "applied": 192,
+    "muted": 72,
+    "notes": [],
+    "log": []
+   },
+   "%mid=-1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: mid=-1",
+      "mid=-1: '-1' is not a number of 0 or more, nor such numbers in [ ] or ~[ ].\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%bogus=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: bogus=1",
+      "bogus=1: 'bogus' is none of the names all, in, IN, mid, MID, out, OUT, double, DOUBLE, single, SINGLE, LAYER, layer, default or base, alone or with a number, a range such as 3-5 or a part such as 2of3, and an element after a dot.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%IN99=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for IN99=1",
+      "IN99=1: IN99 is past the IN blocks of the model, IN0 to IN11.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%in9=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for in9=1",
+      "in9=1: this LoRA changes 6 in blocks, IN1, IN2, IN4, IN5, IN7, IN8, and in counts them from 1 to 6.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%double=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%single.cross=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for single.cross=0.5",
+      "single.cross=0.5: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%ALL=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: ALL=1",
+      "ALL=1: 'ALL' is none of the names all, in, IN, mid, MID, out, OUT, double, DOUBLE, single, SINGLE, LAYER, layer, default or base, alone or with a number, a range such as 3-5 or a part such as 2of3, and an element after a dot.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%all=1abc": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: all=1abc",
+      "all=1abc: '1abc' is not a number of 0 or more, nor such numbers in [ ] or ~[ ].\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%out=A": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: out=A",
+      "out=A: 'A' is not a number of 0 or more, nor such numbers in [ ] or ~[ ].\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%out": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [
+     [
+      "not read: out",
+      "out: it has no = and is not the name of a preset.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "x": {
+    "stopped": "ValueError: [LoraLoaderBlockWeight] invalid block_vector 'x'"
+   },
+   "NO-SUCH-PRESET": {
+    "stopped": "ValueError: [LoraLoaderBlockWeight] invalid block_vector 'NO-SUCH-PRESET'"
+   },
+   "%default=0, base=1, layer=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 72,
+    "muted": 192,
+    "notes": [
+     [
+      "the LoRA has no block for layer=1",
+      "layer=1: layer stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 12 in, 3 mid and 12 out blocks. Here use in, mid or out, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%IN-ALL, MID=0.5": {
+    "populated": "1,1,1,1,1,1,1,0.5,0,0,0,0,0,0,0,0,0",
+    "applied": 156,
+    "muted": 108,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.ff.net.2=1": {
+    "populated": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 73,
+    "muted": 191,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.self=1": {
+    "populated": "1,0,0,0,0,0,0 1 1 1 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 76,
+    "muted": 188,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, IN8.cross=1": {
+    "populated": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 1 1 1 0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 76,
+    "muted": 188,
+    "notes": [],
+    "log": []
+   },
+   "%default=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 264,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all1of3=1": {
+    "populated": "1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 144,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, in1-3=1": {
+    "populated": "1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 108,
+    "muted": 156,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, OUT3-5=1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0",
+    "applied": 108,
+    "muted": 156,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all2of3=1": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, MID=1": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, mid=1": {
+    "populated": "1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0",
+    "applied": 84,
+    "muted": 180,
+    "notes": [],
+    "log": []
+   }
+  }
+ },
+ "FLUX.1": {
+  "lora": "FLUX1/person/GC Mai Shiranui.safetensors",
+  "weights": 304,
+  "layout": [
+   [
+    "double_blocks",
+    "double",
+    19
+   ],
+   [
+    "single_blocks",
+    "single",
+    38
+   ]
+  ],
+  "base weights": 0,
+  "blocks": [
+   [
+    "DOUBLE0",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE1",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE2",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE3",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE4",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE5",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE6",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE7",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE8",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE9",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE10",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE11",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE12",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE13",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE14",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE15",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE16",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE17",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "DOUBLE18",
+    [
+     "img_mod.lin.weight",
+     "img_attn.qkv.weight",
+     "img_attn.proj.weight",
+     "img_mlp.0.weight",
+     "img_mlp.2.weight",
+     "txt_mod.lin.weight",
+     "txt_attn.qkv.weight",
+     "txt_attn.proj.weight",
+     "txt_mlp.0.weight",
+     "txt_mlp.2.weight"
+    ]
+   ],
+   [
+    "SINGLE0",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE1",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE2",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE3",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE4",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE5",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE6",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE7",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE8",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE9",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE10",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE11",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE12",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE13",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE14",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE15",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE16",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE17",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE18",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE19",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE20",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE21",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE22",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE23",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE24",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE25",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE26",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE27",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE28",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE29",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE30",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE31",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE32",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE33",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE34",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE35",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE36",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ],
+   [
+    "SINGLE37",
+    [
+     "linear1.weight",
+     "linear2.weight",
+     "modulation.lin.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[Double blocks(MMDiT)] (19, Subs=190)-------\n DOUBLE0: 10\n DOUBLE1: 10\n DOUBLE2: 10\n DOUBLE3: 10\n DOUBLE4: 10\n DOUBLE5: 10\n DOUBLE6: 10\n DOUBLE7: 10\n DOUBLE8: 10\n DOUBLE9: 10\n DOUBLE10: 10\n DOUBLE11: 10\n DOUBLE12: 10\n DOUBLE13: 10\n DOUBLE14: 10\n DOUBLE15: 10\n DOUBLE16: 10\n DOUBLE17: 10\n DOUBLE18: 10\n\n-------[Single blocks(DiT)] (38, Subs=114)-------\n SINGLE0: 3\n SINGLE1: 3\n SINGLE2: 3\n SINGLE3: 3\n SINGLE4: 3\n SINGLE5: 3\n SINGLE6: 3\n SINGLE7: 3\n SINGLE8: 3\n SINGLE9: 3\n SINGLE10: 3\n SINGLE11: 3\n SINGLE12: 3\n SINGLE13: 3\n SINGLE14: 3\n SINGLE15: 3\n SINGLE16: 3\n SINGLE17: 3\n SINGLE18: 3\n SINGLE19: 3\n SINGLE20: 3\n SINGLE21: 3\n SINGLE22: 3\n SINGLE23: 3\n SINGLE24: 3\n SINGLE25: 3\n SINGLE26: 3\n SINGLE27: 3\n SINGLE28: 3\n SINGLE29: 3\n SINGLE30: 3\n SINGLE31: 3\n SINGLE32: 3\n SINGLE33: 3\n SINGLE34: 3\n SINGLE35: 3\n SINGLE36: 3\n SINGLE37: 3\n\n-------[Base blocks] (0, Subs=0)-------\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 234,
+    "muted": 70,
+    "notes": [
+     [
+      "the last entry weights 41 more blocks: 17 entries for the base and 57 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 57 blocks. The last entry, 1, weights DOUBLE15 and also the 41 blocks after it: DOUBLE16 to SINGLE37."
+     ]
+    ],
+    "log": []
+   },
+   "FLUX-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, single=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 114,
+    "muted": 190,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, double=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 190,
+    "muted": 114,
+    "notes": [],
+    "log": []
+   },
+   "ALL-FRONT-HALF": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 220,
+    "muted": 84,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 84,
+    "muted": 220,
+    "notes": [],
+    "log": []
+   },
+   "ALL-2of3": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 57,
+    "muted": 247,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 190,
+    "muted": 114,
+    "notes": [],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 114,
+    "muted": 190,
+    "notes": [],
+    "log": []
+   },
+   "IN-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 304,
+    "notes": [
+     [
+      "the LoRA has no block for in=1",
+      "in=1: in stands for the input blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 19 double and 38 single blocks. Here use double or single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, DOUBLE0-6=1, SINGLE12=1": {
+    "populated": "1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 73,
+    "muted": 231,
+    "notes": [],
+    "log": []
+   },
+   "%layer=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5",
+    "applied": 304,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%double.text=0": {
+    "populated": "1,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1 1 1 1 1 0 0 0 0 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 209,
+    "muted": 95,
+    "notes": [],
+    "log": []
+   },
+   "%double.image=0": {
+    "populated": "1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,0 0 0 0 0 1 1 1 1 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 209,
+    "muted": 95,
+    "notes": [],
+    "log": []
+   },
+   "%single.linear1=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1,0 1 1",
+    "applied": 266,
+    "muted": 38,
+    "notes": [],
+    "log": []
+   },
+   "%in=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for in=1",
+      "in=1: in stands for the input blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 19 double and 38 single blocks. Here use double or single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%all.cross=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .cross in all",
+      ".cross looks for attn2, cross_attn in the names of the weights. The weights of DOUBLE0, the first block it looked in, are img_mod.lin.weight, img_attn.qkv.weight, img_attn.proj.weight, img_mlp.0.weight, img_mlp.2.weight, txt_mod.lin.weight, txt_attn.qkv.weight, txt_attn.proj.weight, txt_mlp.0.weight, txt_mlp.2.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, double1of3=1": {
+    "populated": "1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 70,
+    "muted": 234,
+    "notes": [],
+    "log": []
+   },
+   "%all=~[1,0.5,0]": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 247,
+    "muted": 57,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, single1-5=1": {
+    "populated": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 15,
+    "muted": 289,
+    "notes": [],
+    "log": []
+   },
+   "%DOUBLE25=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for DOUBLE25=1",
+      "DOUBLE25=1: DOUBLE25 is past the DOUBLE blocks of the model, DOUBLE0 to DOUBLE18.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%single.text=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .text in single",
+      ".text needs a two-stream block, with a text side and an image side, and the blocks single picks here are single blocks."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, double.img_attn=1": {
+    "populated": "1,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0 1 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 38,
+    "muted": 266,
+    "notes": [],
+    "log": []
+   },
+   "%SD-OUTALL, MID=0.5": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 234,
+    "muted": 70,
+    "notes": [
+     [
+      "the LoRA has no block for MID=0.5",
+      "MID=0.5: MID stands for the middle blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 19 double and 38 single blocks. Here use DOUBLE or SINGLE, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "ALL-1of3": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 190,
+    "muted": 114,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, all1of3=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 190,
+    "muted": 114,
+    "notes": [],
+    "log": []
+   },
+   "%default=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 304,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   }
+  }
+ },
+ "Z-Image": {
+  "lora": "z_image_turbo_childrens_drawings.safetensors",
+  "weights": 240,
+  "layout": [
+   [
+    "layers",
+    "single",
+    30
+   ]
+  ],
+  "base weights": 0,
+  "blocks": [
+   [
+    "LAYER0",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER1",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER2",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER3",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER4",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER5",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER6",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER7",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER8",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER9",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER10",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER11",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER12",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER13",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER14",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER15",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER16",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER17",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER18",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER19",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER20",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER21",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER22",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER23",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER24",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER25",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER26",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER27",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER28",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ],
+   [
+    "LAYER29",
+    [
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.qkv.weight",
+     "attention.out.weight",
+     "feed_forward.w1.weight",
+     "feed_forward.w2.weight",
+     "feed_forward.w3.weight",
+     "adaLN_modulation.0.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[Layers(DiT)] (30, Subs=240)-------\n LAYER0: 8\n LAYER1: 8\n LAYER2: 8\n LAYER3: 8\n LAYER4: 8\n LAYER5: 8\n LAYER6: 8\n LAYER7: 8\n LAYER8: 8\n LAYER9: 8\n LAYER10: 8\n LAYER11: 8\n LAYER12: 8\n LAYER13: 8\n LAYER14: 8\n LAYER15: 8\n LAYER16: 8\n LAYER17: 8\n LAYER18: 8\n LAYER19: 8\n LAYER20: 8\n LAYER21: 8\n LAYER22: 8\n LAYER23: 8\n LAYER24: 8\n LAYER25: 8\n LAYER26: 8\n LAYER27: 8\n LAYER28: 8\n LAYER29: 8\n\n-------[Base blocks] (0, Subs=0)-------\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 184,
+    "muted": 56,
+    "notes": [
+     [
+      "the last entry weights 14 more blocks: 17 entries for the base and 30 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 30 blocks. The last entry, 1, weights LAYER15 and also the 14 blocks after it: LAYER16 to LAYER29."
+     ]
+    ],
+    "log": []
+   },
+   "ZIMAGE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 240,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "ZIMAGE-11to20": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 80,
+    "muted": 160,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, layer11-20=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 80,
+    "muted": 160,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, LAYER10-19=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 80,
+    "muted": 160,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, single11-20=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 80,
+    "muted": 160,
+    "notes": [],
+    "log": []
+   },
+   "ALL-2of3": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+    "applied": 80,
+    "muted": 160,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 120,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, layer=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 240,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, single=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 240,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 240,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 240,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 30 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%all.attention=0": {
+    "populated": "1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1,0 0 0 0 1 1 1 1",
+    "applied": 120,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   },
+   "%all.self=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 240,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .self in all",
+      ".self looks for attn1, self_attn, self_attention in the names of the weights. The weights of LAYER0, the first block it looked in, are attention.qkv.weight, attention.qkv.weight, attention.qkv.weight, attention.out.weight, feed_forward.w1.weight, feed_forward.w2.weight, feed_forward.w3.weight, adaLN_modulation.0.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%all.ff=0": {
+    "populated": "1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1,1 1 1 1 0 0 0 1",
+    "applied": 150,
+    "muted": 90,
+    "notes": [],
+    "log": []
+   },
+   "%all=~[0,1]": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 120,
+    "muted": 120,
+    "notes": [],
+    "log": []
+   }
+  }
+ },
+ "SD3 medium": {
+  "lora": "HyperSD/SD3/Hyper-SD3-16steps-CFG-lora.safetensors",
+  "weights": 341,
+  "layout": [
+   [
+    "joint_blocks",
+    "double",
+    24
+   ]
+  ],
+  "base weights": 8,
+  "blocks": [
+   [
+    "DOUBLE0",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE1",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE2",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE3",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE4",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE5",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE6",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE7",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE8",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE9",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE10",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE11",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE12",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE13",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE14",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE15",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE16",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE17",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE18",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE19",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE20",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE21",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE22",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.proj.weight",
+     "context_block.mlp.fc1.weight",
+     "context_block.mlp.fc2.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ],
+   [
+    "DOUBLE23",
+    [
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.attn.qkv.weight",
+     "context_block.adaLN_modulation.1.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.qkv.weight",
+     "x_block.attn.proj.weight",
+     "x_block.mlp.fc1.weight",
+     "x_block.mlp.fc2.weight",
+     "x_block.adaLN_modulation.1.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[joint_blocks] (24, Subs=333)-------\n DOUBLE0: 14\n DOUBLE1: 14\n DOUBLE2: 14\n DOUBLE3: 14\n DOUBLE4: 14\n DOUBLE5: 14\n DOUBLE6: 14\n DOUBLE7: 14\n DOUBLE8: 14\n DOUBLE9: 14\n DOUBLE10: 14\n DOUBLE11: 14\n DOUBLE12: 14\n DOUBLE13: 14\n DOUBLE14: 14\n DOUBLE15: 14\n DOUBLE16: 14\n DOUBLE17: 14\n DOUBLE18: 14\n DOUBLE19: 14\n DOUBLE20: 14\n DOUBLE21: 14\n DOUBLE22: 14\n DOUBLE23: 11\n\n-------[Base blocks] (8, Subs=8)-------\n context_embedder.weight\n final_layer.adaLN_modulation.1.weight\n final_layer.linear.weight\n t_embedder.mlp.0.weight\n t_embedder.mlp.2.weight\n x_embedder.proj.weight\n y_embedder.mlp.0.weight\n y_embedder.mlp.2.weight\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 243,
+    "muted": 98,
+    "notes": [
+     [
+      "the last entry weights 8 more blocks: 17 entries for the base and 24 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 24 blocks. The last entry, 1, weights DOUBLE15 and also the 8 blocks after it: DOUBLE16 to DOUBLE23."
+     ]
+    ],
+    "log": []
+   },
+   "ALL-FRONT-HALF": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 176,
+    "muted": 165,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 173,
+    "muted": 168,
+    "notes": [],
+    "log": []
+   },
+   "ALL-1of3": {
+    "populated": "1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 120,
+    "muted": 221,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 8,
+    "muted": 333,
+    "notes": [
+     [
+      "the LoRA has no block for single=1",
+      "single=1: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 24 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "IN-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 8,
+    "muted": 333,
+    "notes": [
+     [
+      "the LoRA has no block for in=1",
+      "in=1: in stands for the input blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 24 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, double=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, single=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 8,
+    "muted": 333,
+    "notes": [
+     [
+      "the LoRA has no block for single=1",
+      "single=1: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 24 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%double.text=0": {
+    "populated": "1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1",
+    "applied": 176,
+    "muted": 165,
+    "notes": [],
+    "log": []
+   },
+   "%double.image=0": {
+    "populated": "1,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 1 1 1 0 0 0 0 0 0 0,1 1 1 1 0 0 0 0 0 0 0",
+    "applied": 173,
+    "muted": 168,
+    "notes": [],
+    "log": []
+   },
+   "%all.cross=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .cross in all",
+      ".cross looks for attn2, cross_attn in the names of the weights. The weights of DOUBLE0, the first block it looked in, are context_block.attn.qkv.weight, context_block.attn.qkv.weight, context_block.attn.qkv.weight, context_block.attn.proj.weight, context_block.mlp.fc1.weight, context_block.mlp.fc2.weight, context_block.adaLN_modulation.1.weight, x_block.attn.qkv.weight, x_block.attn.qkv.weight, x_block.attn.qkv.weight, x_block.attn.proj.weight, x_block.mlp.fc1.weight, x_block.mlp.fc2.weight, x_block.adaLN_modulation.1.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%all.self=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .self in all",
+      ".self looks for attn1, self_attn, self_attention in the names of the weights. The weights of DOUBLE0, the first block it looked in, are context_block.attn.qkv.weight, context_block.attn.qkv.weight, context_block.attn.qkv.weight, context_block.attn.proj.weight, context_block.mlp.fc1.weight, context_block.mlp.fc2.weight, context_block.adaLN_modulation.1.weight, x_block.attn.qkv.weight, x_block.attn.qkv.weight, x_block.attn.qkv.weight, x_block.attn.proj.weight, x_block.mlp.fc1.weight, x_block.mlp.fc2.weight, x_block.adaLN_modulation.1.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%all.ff=0.5": {
+    "populated": "1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1,1 1 1 1 1 1 1 1 0.5 0.5 1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, SINGLE0-9=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 8,
+    "muted": 333,
+    "notes": [
+     [
+      "the LoRA has no block for SINGLE0-9=1",
+      "SINGLE0-9=1: SINGLE stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 24 double blocks. Here use DOUBLE, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, DOUBLE0-11=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 176,
+    "muted": 165,
+    "notes": [],
+    "log": []
+   },
+   "%all=~[1,0.5,0]": {
+    "populated": "1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0",
+    "applied": 232,
+    "muted": 109,
+    "notes": [],
+    "log": []
+   },
+   "%layer=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 341,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for layer=0.5",
+      "layer=0.5: layer stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 24 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   }
+  }
+ },
+ "Wan 2.1 T2V 14B (GGUF)": {
+  "lora": "characters/wan14b/wan_frieren_v1.safetensors",
+  "weights": 400,
+  "layout": [
+   [
+    "blocks",
+    "single",
+    40
+   ]
+  ],
+  "base weights": 0,
+  "blocks": [
+   [
+    "SINGLE0",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE1",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE2",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE3",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE4",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE5",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE6",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE7",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE8",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE9",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE10",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE11",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE12",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE13",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE14",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE15",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE16",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE17",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE18",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE19",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE20",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE21",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE22",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE23",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE24",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE25",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE26",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE27",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE28",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE29",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE30",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE31",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE32",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE33",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE34",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE35",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE36",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE37",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE38",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ],
+   [
+    "SINGLE39",
+    [
+     "self_attn.q.weight",
+     "self_attn.k.weight",
+     "self_attn.v.weight",
+     "self_attn.o.weight",
+     "cross_attn.q.weight",
+     "cross_attn.k.weight",
+     "cross_attn.v.weight",
+     "cross_attn.o.weight",
+     "ffn.0.weight",
+     "ffn.2.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[blocks] (40, Subs=400)-------\n SINGLE0: 10\n SINGLE1: 10\n SINGLE2: 10\n SINGLE3: 10\n SINGLE4: 10\n SINGLE5: 10\n SINGLE6: 10\n SINGLE7: 10\n SINGLE8: 10\n SINGLE9: 10\n SINGLE10: 10\n SINGLE11: 10\n SINGLE12: 10\n SINGLE13: 10\n SINGLE14: 10\n SINGLE15: 10\n SINGLE16: 10\n SINGLE17: 10\n SINGLE18: 10\n SINGLE19: 10\n SINGLE20: 10\n SINGLE21: 10\n SINGLE22: 10\n SINGLE23: 10\n SINGLE24: 10\n SINGLE25: 10\n SINGLE26: 10\n SINGLE27: 10\n SINGLE28: 10\n SINGLE29: 10\n SINGLE30: 10\n SINGLE31: 10\n SINGLE32: 10\n SINGLE33: 10\n SINGLE34: 10\n SINGLE35: 10\n SINGLE36: 10\n SINGLE37: 10\n SINGLE38: 10\n SINGLE39: 10\n\n-------[Base blocks] (0, Subs=0)-------\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 330,
+    "muted": 70,
+    "notes": [
+     [
+      "the last entry weights 24 more blocks: 17 entries for the base and 40 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 40 blocks. The last entry, 1, weights SINGLE15 and also the 24 blocks after it: SINGLE16 to SINGLE39."
+     ]
+    ],
+    "log": []
+   },
+   "ALL-FRONT-HALF": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 200,
+    "muted": 200,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 200,
+    "muted": 200,
+    "notes": [],
+    "log": []
+   },
+   "ALL-1of3": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 140,
+    "muted": 260,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 400,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 40 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "IN-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 400,
+    "notes": [
+     [
+      "the LoRA has no block for in=1",
+      "in=1: in stands for the input blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 40 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, double=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 400,
+    "notes": [
+     [
+      "the LoRA has no block for double=1",
+      "double=1: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 40 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, single=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%double.text=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for double.text=0",
+      "double.text=0: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 40 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%double.image=0": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for double.image=0",
+      "double.image=0: double stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 40 single blocks. Here use single, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%all.cross=0.5": {
+    "populated": "1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1,1 1 1 1 0.5 0.5 0.5 0.5 1 1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%all.self=0.5": {
+    "populated": "1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1,0.5 0.5 0.5 0.5 1 1 1 1 1 1",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%all.ff=0.5": {
+    "populated": "1,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5,1 1 1 1 1 1 1 1 0.5 0.5",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, SINGLE0-9=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 100,
+    "muted": 300,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, DOUBLE0-11=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 400,
+    "notes": [
+     [
+      "the LoRA has no block for DOUBLE0-11=1",
+      "DOUBLE0-11=1: DOUBLE stands for the two-stream blocks, with a text side and an image side, of a model such as FLUX or SD3, and this model has none: its body is 40 single blocks. Here use SINGLE, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%all=~[1,0.5,0]": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 270,
+    "muted": 130,
+    "notes": [],
+    "log": []
+   },
+   "%layer=0.5": {
+    "populated": "1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5",
+    "applied": 400,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   }
+  }
+ },
+ "Qwen-Image": {
+  "lora": "characters/qwen/qwen_frieren_v1.safetensors",
+  "weights": 840,
+  "layout": [
+   [
+    "transformer_blocks",
+    "double",
+    60
+   ]
+  ],
+  "base weights": 0,
+  "blocks": [
+   [
+    "DOUBLE0",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE1",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE2",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE3",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE4",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE5",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE6",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE7",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE8",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE9",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE10",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE11",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE12",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE13",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE14",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE15",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE16",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE17",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE18",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE19",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE20",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE21",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE22",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE23",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE24",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE25",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE26",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE27",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE28",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE29",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE30",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE31",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE32",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE33",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE34",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE35",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE36",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE37",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE38",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE39",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE40",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE41",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE42",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE43",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE44",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE45",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE46",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE47",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE48",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE49",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE50",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE51",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE52",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE53",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE54",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE55",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE56",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE57",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE58",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ],
+   [
+    "DOUBLE59",
+    [
+     "img_mod.1.weight",
+     "img_mlp.net.0.proj.weight",
+     "img_mlp.net.2.weight",
+     "txt_mod.1.weight",
+     "txt_mlp.net.0.proj.weight",
+     "txt_mlp.net.2.weight",
+     "attn.to_q.weight",
+     "attn.to_k.weight",
+     "attn.to_v.weight",
+     "attn.add_q_proj.weight",
+     "attn.add_k_proj.weight",
+     "attn.add_v_proj.weight",
+     "attn.to_out.0.weight",
+     "attn.to_add_out.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[transformer_blocks] (60, Subs=840)-------\n DOUBLE0: 14\n DOUBLE1: 14\n DOUBLE2: 14\n DOUBLE3: 14\n DOUBLE4: 14\n DOUBLE5: 14\n DOUBLE6: 14\n DOUBLE7: 14\n DOUBLE8: 14\n DOUBLE9: 14\n DOUBLE10: 14\n DOUBLE11: 14\n DOUBLE12: 14\n DOUBLE13: 14\n DOUBLE14: 14\n DOUBLE15: 14\n DOUBLE16: 14\n DOUBLE17: 14\n DOUBLE18: 14\n DOUBLE19: 14\n DOUBLE20: 14\n DOUBLE21: 14\n DOUBLE22: 14\n DOUBLE23: 14\n DOUBLE24: 14\n DOUBLE25: 14\n DOUBLE26: 14\n DOUBLE27: 14\n DOUBLE28: 14\n DOUBLE29: 14\n DOUBLE30: 14\n DOUBLE31: 14\n DOUBLE32: 14\n DOUBLE33: 14\n DOUBLE34: 14\n DOUBLE35: 14\n DOUBLE36: 14\n DOUBLE37: 14\n DOUBLE38: 14\n DOUBLE39: 14\n DOUBLE40: 14\n DOUBLE41: 14\n DOUBLE42: 14\n DOUBLE43: 14\n DOUBLE44: 14\n DOUBLE45: 14\n DOUBLE46: 14\n DOUBLE47: 14\n DOUBLE48: 14\n DOUBLE49: 14\n DOUBLE50: 14\n DOUBLE51: 14\n DOUBLE52: 14\n DOUBLE53: 14\n DOUBLE54: 14\n DOUBLE55: 14\n DOUBLE56: 14\n DOUBLE57: 14\n DOUBLE58: 14\n DOUBLE59: 14\n\n-------[Base blocks] (0, Subs=0)-------\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1",
+    "applied": 742,
+    "muted": 98,
+    "notes": [
+     [
+      "the last entry weights 44 more blocks: 17 entries for the base and 60 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 60 blocks. The last entry, 1, weights DOUBLE15 and also the 44 blocks after it: DOUBLE16 to DOUBLE59."
+     ]
+    ],
+    "log": []
+   },
+   "ALL-FRONT-HALF": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 420,
+    "muted": 420,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 420,
+    "muted": 420,
+    "notes": [],
+    "log": []
+   },
+   "ALL-1of3": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 280,
+    "muted": 560,
+    "notes": [],
+    "log": []
+   },
+   "DOUBLE-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "SINGLE-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 840,
+    "notes": [
+     [
+      "the LoRA has no block for single=1",
+      "single=1: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 60 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "IN-ALL": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 840,
+    "notes": [
+     [
+      "the LoRA has no block for in=1",
+      "in=1: in stands for the input blocks of a UNet (SD1.5, SDXL and the like), and this model has none: its body is 60 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, double=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, single=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 840,
+    "notes": [
+     [
+      "the LoRA has no block for single=1",
+      "single=1: single stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 60 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%double.text=0": {
+    "populated": "1,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0,1 1 1 0 0 0 1 1 1 0 0 0 1 0",
+    "applied": 420,
+    "muted": 420,
+    "notes": [],
+    "log": []
+   },
+   "%double.image=0": {
+    "populated": "1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1,0 0 0 1 1 1 0 0 0 1 1 1 0 1",
+    "applied": 420,
+    "muted": 420,
+    "notes": [],
+    "log": []
+   },
+   "%all.cross=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .cross in all",
+      ".cross looks for attn2, cross_attn in the names of the weights. The weights of DOUBLE0, the first block it looked in, are img_mod.1.weight, img_mlp.net.0.proj.weight, img_mlp.net.2.weight, txt_mod.1.weight, txt_mlp.net.0.proj.weight, txt_mlp.net.2.weight, attn.to_q.weight, attn.to_k.weight, attn.to_v.weight, attn.add_q_proj.weight, attn.add_k_proj.weight, attn.add_v_proj.weight, attn.to_out.0.weight, attn.to_add_out.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%all.self=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [
+     [
+      "no weight for .self in all",
+      ".self looks for attn1, self_attn, self_attention in the names of the weights. The weights of DOUBLE0, the first block it looked in, are img_mod.1.weight, img_mlp.net.0.proj.weight, img_mlp.net.2.weight, txt_mod.1.weight, txt_mlp.net.0.proj.weight, txt_mlp.net.2.weight, attn.to_q.weight, attn.to_k.weight, attn.to_v.weight, attn.add_q_proj.weight, attn.add_k_proj.weight, attn.add_v_proj.weight, attn.to_out.0.weight, attn.to_add_out.weight."
+     ]
+    ],
+    "log": []
+   },
+   "%all.ff=0.5": {
+    "populated": "1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1,1 0.5 0.5 1 0.5 0.5 1 1 1 1 1 1 1 1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, SINGLE0-9=1": {
+    "populated": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 0,
+    "muted": 840,
+    "notes": [
+     [
+      "the LoRA has no block for SINGLE0-9=1",
+      "SINGLE0-9=1: SINGLE stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 60 double blocks. Here use DOUBLE, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   },
+   "%default=0, base=1, DOUBLE0-11=1": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 168,
+    "muted": 672,
+    "notes": [],
+    "log": []
+   },
+   "%all=~[1,0.5,0]": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+    "applied": 560,
+    "muted": 280,
+    "notes": [],
+    "log": []
+   },
+   "%layer=0.5": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 840,
+    "muted": 0,
+    "notes": [
+     [
+      "the LoRA has no block for layer=0.5",
+      "layer=0.5: layer stands for the one-stream blocks of a transformer, such as the single blocks of FLUX or the layers of Z-Image, and this model has none: its body is 60 double blocks. Here use double, or all, which works on every model, also in parts such as all1of2.\nThe node applied the other items."
+     ]
+    ],
+    "log": []
+   }
+  }
+ },
+ "SDXL": {
+  "lora": "SDXL/style/Ice.safetensors",
+  "weights": 794,
+  "layout": [
+   [
+    "input_blocks",
+    "in",
+    9
+   ],
+   [
+    "middle_block",
+    "mid",
+    3
+   ],
+   [
+    "output_blocks",
+    "out",
+    9
+   ]
+  ],
+  "base weights": 72,
+  "blocks": [
+   [
+    "IN4",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN5",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN7",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.transformer_blocks.2.attn1.to_q.weight",
+     "1.transformer_blocks.2.attn1.to_k.weight",
+     "1.transformer_blocks.2.attn1.to_v.weight",
+     "1.transformer_blocks.2.attn1.to_out.0.weight",
+     "1.transformer_blocks.2.ff.net.0.proj.weight",
+     "1.transformer_blocks.2.ff.net.2.weight",
+     "1.transformer_blocks.2.attn2.to_q.weight",
+     "1.transformer_blocks.2.attn2.to_k.weight",
+     "1.transformer_blocks.2.attn2.to_v.weight",
+     "1.transformer_blocks.2.attn2.to_out.0.weight",
+     "1.transformer_blocks.3.attn1.to_q.weight",
+     "1.transformer_blocks.3.attn1.to_k.weight",
+     "1.transformer_blocks.3.attn1.to_v.weight",
+     "1.transformer_blocks.3.attn1.to_out.0.weight",
+     "1.transformer_blocks.3.ff.net.0.proj.weight",
+     "1.transformer_blocks.3.ff.net.2.weight",
+     "1.transformer_blocks.3.attn2.to_q.weight",
+     "1.transformer_blocks.3.attn2.to_k.weight",
+     "1.transformer_blocks.3.attn2.to_v.weight",
+     "1.transformer_blocks.3.attn2.to_out.0.weight",
+     "1.transformer_blocks.4.attn1.to_q.weight",
+     "1.transformer_blocks.4.attn1.to_k.weight",
+     "1.transformer_blocks.4.attn1.to_v.weight",
+     "1.transformer_blocks.4.attn1.to_out.0.weight",
+     "1.transformer_blocks.4.ff.net.0.proj.weight",
+     "1.transformer_blocks.4.ff.net.2.weight",
+     "1.transformer_blocks.4.attn2.to_q.weight",
+     "1.transformer_blocks.4.attn2.to_k.weight",
+     "1.transformer_blocks.4.attn2.to_v.weight",
+     "1.transformer_blocks.4.attn2.to_out.0.weight",
+     "1.transformer_blocks.5.attn1.to_q.weight",
+     "1.transformer_blocks.5.attn1.to_k.weight",
+     "1.transformer_blocks.5.attn1.to_v.weight",
+     "1.transformer_blocks.5.attn1.to_out.0.weight",
+     "1.transformer_blocks.5.ff.net.0.proj.weight",
+     "1.transformer_blocks.5.ff.net.2.weight",
+     "1.transformer_blocks.5.attn2.to_q.weight",
+     "1.transformer_blocks.5.attn2.to_k.weight",
+     "1.transformer_blocks.5.attn2.to_v.weight",
+     "1.transformer_blocks.5.attn2.to_out.0.weight",
+     "1.transformer_blocks.6.attn1.to_q.weight",
+     "1.transformer_blocks.6.attn1.to_k.weight",
+     "1.transformer_blocks.6.attn1.to_v.weight",
+     "1.transformer_blocks.6.attn1.to_out.0.weight",
+     "1.transformer_blocks.6.ff.net.0.proj.weight",
+     "1.transformer_blocks.6.ff.net.2.weight",
+     "1.transformer_blocks.6.attn2.to_q.weight",
+     "1.transformer_blocks.6.attn2.to_k.weight",
+     "1.transformer_blocks.6.attn2.to_v.weight",
+     "1.transformer_blocks.6.attn2.to_out.0.weight",
+     "1.transformer_blocks.7.attn1.to_q.weight",
+     "1.transformer_blocks.7.attn1.to_k.weight",
+     "1.transformer_blocks.7.attn1.to_v.weight",
+     "1.transformer_blocks.7.attn1.to_out.0.weight",
+     "1.transformer_blocks.7.ff.net.0.proj.weight",
+     "1.transformer_blocks.7.ff.net.2.weight",
+     "1.transformer_blocks.7.attn2.to_q.weight",
+     "1.transformer_blocks.7.attn2.to_k.weight",
+     "1.transformer_blocks.7.attn2.to_v.weight",
+     "1.transformer_blocks.7.attn2.to_out.0.weight",
+     "1.transformer_blocks.8.attn1.to_q.weight",
+     "1.transformer_blocks.8.attn1.to_k.weight",
+     "1.transformer_blocks.8.attn1.to_v.weight",
+     "1.transformer_blocks.8.attn1.to_out.0.weight",
+     "1.transformer_blocks.8.ff.net.0.proj.weight",
+     "1.transformer_blocks.8.ff.net.2.weight",
+     "1.transformer_blocks.8.attn2.to_q.weight",
+     "1.transformer_blocks.8.attn2.to_k.weight",
+     "1.transformer_blocks.8.attn2.to_v.weight",
+     "1.transformer_blocks.8.attn2.to_out.0.weight",
+     "1.transformer_blocks.9.attn1.to_q.weight",
+     "1.transformer_blocks.9.attn1.to_k.weight",
+     "1.transformer_blocks.9.attn1.to_v.weight",
+     "1.transformer_blocks.9.attn1.to_out.0.weight",
+     "1.transformer_blocks.9.ff.net.0.proj.weight",
+     "1.transformer_blocks.9.ff.net.2.weight",
+     "1.transformer_blocks.9.attn2.to_q.weight",
+     "1.transformer_blocks.9.attn2.to_k.weight",
+     "1.transformer_blocks.9.attn2.to_v.weight",
+     "1.transformer_blocks.9.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "IN8",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.transformer_blocks.2.attn1.to_q.weight",
+     "1.transformer_blocks.2.attn1.to_k.weight",
+     "1.transformer_blocks.2.attn1.to_v.weight",
+     "1.transformer_blocks.2.attn1.to_out.0.weight",
+     "1.transformer_blocks.2.ff.net.0.proj.weight",
+     "1.transformer_blocks.2.ff.net.2.weight",
+     "1.transformer_blocks.2.attn2.to_q.weight",
+     "1.transformer_blocks.2.attn2.to_k.weight",
+     "1.transformer_blocks.2.attn2.to_v.weight",
+     "1.transformer_blocks.2.attn2.to_out.0.weight",
+     "1.transformer_blocks.3.attn1.to_q.weight",
+     "1.transformer_blocks.3.attn1.to_k.weight",
+     "1.transformer_blocks.3.attn1.to_v.weight",
+     "1.transformer_blocks.3.attn1.to_out.0.weight",
+     "1.transformer_blocks.3.ff.net.0.proj.weight",
+     "1.transformer_blocks.3.ff.net.2.weight",
+     "1.transformer_blocks.3.attn2.to_q.weight",
+     "1.transformer_blocks.3.attn2.to_k.weight",
+     "1.transformer_blocks.3.attn2.to_v.weight",
+     "1.transformer_blocks.3.attn2.to_out.0.weight",
+     "1.transformer_blocks.4.attn1.to_q.weight",
+     "1.transformer_blocks.4.attn1.to_k.weight",
+     "1.transformer_blocks.4.attn1.to_v.weight",
+     "1.transformer_blocks.4.attn1.to_out.0.weight",
+     "1.transformer_blocks.4.ff.net.0.proj.weight",
+     "1.transformer_blocks.4.ff.net.2.weight",
+     "1.transformer_blocks.4.attn2.to_q.weight",
+     "1.transformer_blocks.4.attn2.to_k.weight",
+     "1.transformer_blocks.4.attn2.to_v.weight",
+     "1.transformer_blocks.4.attn2.to_out.0.weight",
+     "1.transformer_blocks.5.attn1.to_q.weight",
+     "1.transformer_blocks.5.attn1.to_k.weight",
+     "1.transformer_blocks.5.attn1.to_v.weight",
+     "1.transformer_blocks.5.attn1.to_out.0.weight",
+     "1.transformer_blocks.5.ff.net.0.proj.weight",
+     "1.transformer_blocks.5.ff.net.2.weight",
+     "1.transformer_blocks.5.attn2.to_q.weight",
+     "1.transformer_blocks.5.attn2.to_k.weight",
+     "1.transformer_blocks.5.attn2.to_v.weight",
+     "1.transformer_blocks.5.attn2.to_out.0.weight",
+     "1.transformer_blocks.6.attn1.to_q.weight",
+     "1.transformer_blocks.6.attn1.to_k.weight",
+     "1.transformer_blocks.6.attn1.to_v.weight",
+     "1.transformer_blocks.6.attn1.to_out.0.weight",
+     "1.transformer_blocks.6.ff.net.0.proj.weight",
+     "1.transformer_blocks.6.ff.net.2.weight",
+     "1.transformer_blocks.6.attn2.to_q.weight",
+     "1.transformer_blocks.6.attn2.to_k.weight",
+     "1.transformer_blocks.6.attn2.to_v.weight",
+     "1.transformer_blocks.6.attn2.to_out.0.weight",
+     "1.transformer_blocks.7.attn1.to_q.weight",
+     "1.transformer_blocks.7.attn1.to_k.weight",
+     "1.transformer_blocks.7.attn1.to_v.weight",
+     "1.transformer_blocks.7.attn1.to_out.0.weight",
+     "1.transformer_blocks.7.ff.net.0.proj.weight",
+     "1.transformer_blocks.7.ff.net.2.weight",
+     "1.transformer_blocks.7.attn2.to_q.weight",
+     "1.transformer_blocks.7.attn2.to_k.weight",
+     "1.transformer_blocks.7.attn2.to_v.weight",
+     "1.transformer_blocks.7.attn2.to_out.0.weight",
+     "1.transformer_blocks.8.attn1.to_q.weight",
+     "1.transformer_blocks.8.attn1.to_k.weight",
+     "1.transformer_blocks.8.attn1.to_v.weight",
+     "1.transformer_blocks.8.attn1.to_out.0.weight",
+     "1.transformer_blocks.8.ff.net.0.proj.weight",
+     "1.transformer_blocks.8.ff.net.2.weight",
+     "1.transformer_blocks.8.attn2.to_q.weight",
+     "1.transformer_blocks.8.attn2.to_k.weight",
+     "1.transformer_blocks.8.attn2.to_v.weight",
+     "1.transformer_blocks.8.attn2.to_out.0.weight",
+     "1.transformer_blocks.9.attn1.to_q.weight",
+     "1.transformer_blocks.9.attn1.to_k.weight",
+     "1.transformer_blocks.9.attn1.to_v.weight",
+     "1.transformer_blocks.9.attn1.to_out.0.weight",
+     "1.transformer_blocks.9.ff.net.0.proj.weight",
+     "1.transformer_blocks.9.ff.net.2.weight",
+     "1.transformer_blocks.9.attn2.to_q.weight",
+     "1.transformer_blocks.9.attn2.to_k.weight",
+     "1.transformer_blocks.9.attn2.to_v.weight",
+     "1.transformer_blocks.9.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "MID1",
+    [
+     "proj_in.weight",
+     "transformer_blocks.0.attn1.to_q.weight",
+     "transformer_blocks.0.attn1.to_k.weight",
+     "transformer_blocks.0.attn1.to_v.weight",
+     "transformer_blocks.0.attn1.to_out.0.weight",
+     "transformer_blocks.0.ff.net.0.proj.weight",
+     "transformer_blocks.0.ff.net.2.weight",
+     "transformer_blocks.0.attn2.to_q.weight",
+     "transformer_blocks.0.attn2.to_k.weight",
+     "transformer_blocks.0.attn2.to_v.weight",
+     "transformer_blocks.0.attn2.to_out.0.weight",
+     "transformer_blocks.1.attn1.to_q.weight",
+     "transformer_blocks.1.attn1.to_k.weight",
+     "transformer_blocks.1.attn1.to_v.weight",
+     "transformer_blocks.1.attn1.to_out.0.weight",
+     "transformer_blocks.1.ff.net.0.proj.weight",
+     "transformer_blocks.1.ff.net.2.weight",
+     "transformer_blocks.1.attn2.to_q.weight",
+     "transformer_blocks.1.attn2.to_k.weight",
+     "transformer_blocks.1.attn2.to_v.weight",
+     "transformer_blocks.1.attn2.to_out.0.weight",
+     "transformer_blocks.2.attn1.to_q.weight",
+     "transformer_blocks.2.attn1.to_k.weight",
+     "transformer_blocks.2.attn1.to_v.weight",
+     "transformer_blocks.2.attn1.to_out.0.weight",
+     "transformer_blocks.2.ff.net.0.proj.weight",
+     "transformer_blocks.2.ff.net.2.weight",
+     "transformer_blocks.2.attn2.to_q.weight",
+     "transformer_blocks.2.attn2.to_k.weight",
+     "transformer_blocks.2.attn2.to_v.weight",
+     "transformer_blocks.2.attn2.to_out.0.weight",
+     "transformer_blocks.3.attn1.to_q.weight",
+     "transformer_blocks.3.attn1.to_k.weight",
+     "transformer_blocks.3.attn1.to_v.weight",
+     "transformer_blocks.3.attn1.to_out.0.weight",
+     "transformer_blocks.3.ff.net.0.proj.weight",
+     "transformer_blocks.3.ff.net.2.weight",
+     "transformer_blocks.3.attn2.to_q.weight",
+     "transformer_blocks.3.attn2.to_k.weight",
+     "transformer_blocks.3.attn2.to_v.weight",
+     "transformer_blocks.3.attn2.to_out.0.weight",
+     "transformer_blocks.4.attn1.to_q.weight",
+     "transformer_blocks.4.attn1.to_k.weight",
+     "transformer_blocks.4.attn1.to_v.weight",
+     "transformer_blocks.4.attn1.to_out.0.weight",
+     "transformer_blocks.4.ff.net.0.proj.weight",
+     "transformer_blocks.4.ff.net.2.weight",
+     "transformer_blocks.4.attn2.to_q.weight",
+     "transformer_blocks.4.attn2.to_k.weight",
+     "transformer_blocks.4.attn2.to_v.weight",
+     "transformer_blocks.4.attn2.to_out.0.weight",
+     "transformer_blocks.5.attn1.to_q.weight",
+     "transformer_blocks.5.attn1.to_k.weight",
+     "transformer_blocks.5.attn1.to_v.weight",
+     "transformer_blocks.5.attn1.to_out.0.weight",
+     "transformer_blocks.5.ff.net.0.proj.weight",
+     "transformer_blocks.5.ff.net.2.weight",
+     "transformer_blocks.5.attn2.to_q.weight",
+     "transformer_blocks.5.attn2.to_k.weight",
+     "transformer_blocks.5.attn2.to_v.weight",
+     "transformer_blocks.5.attn2.to_out.0.weight",
+     "transformer_blocks.6.attn1.to_q.weight",
+     "transformer_blocks.6.attn1.to_k.weight",
+     "transformer_blocks.6.attn1.to_v.weight",
+     "transformer_blocks.6.attn1.to_out.0.weight",
+     "transformer_blocks.6.ff.net.0.proj.weight",
+     "transformer_blocks.6.ff.net.2.weight",
+     "transformer_blocks.6.attn2.to_q.weight",
+     "transformer_blocks.6.attn2.to_k.weight",
+     "transformer_blocks.6.attn2.to_v.weight",
+     "transformer_blocks.6.attn2.to_out.0.weight",
+     "transformer_blocks.7.attn1.to_q.weight",
+     "transformer_blocks.7.attn1.to_k.weight",
+     "transformer_blocks.7.attn1.to_v.weight",
+     "transformer_blocks.7.attn1.to_out.0.weight",
+     "transformer_blocks.7.ff.net.0.proj.weight",
+     "transformer_blocks.7.ff.net.2.weight",
+     "transformer_blocks.7.attn2.to_q.weight",
+     "transformer_blocks.7.attn2.to_k.weight",
+     "transformer_blocks.7.attn2.to_v.weight",
+     "transformer_blocks.7.attn2.to_out.0.weight",
+     "transformer_blocks.8.attn1.to_q.weight",
+     "transformer_blocks.8.attn1.to_k.weight",
+     "transformer_blocks.8.attn1.to_v.weight",
+     "transformer_blocks.8.attn1.to_out.0.weight",
+     "transformer_blocks.8.ff.net.0.proj.weight",
+     "transformer_blocks.8.ff.net.2.weight",
+     "transformer_blocks.8.attn2.to_q.weight",
+     "transformer_blocks.8.attn2.to_k.weight",
+     "transformer_blocks.8.attn2.to_v.weight",
+     "transformer_blocks.8.attn2.to_out.0.weight",
+     "transformer_blocks.9.attn1.to_q.weight",
+     "transformer_blocks.9.attn1.to_k.weight",
+     "transformer_blocks.9.attn1.to_v.weight",
+     "transformer_blocks.9.attn1.to_out.0.weight",
+     "transformer_blocks.9.ff.net.0.proj.weight",
+     "transformer_blocks.9.ff.net.2.weight",
+     "transformer_blocks.9.attn2.to_q.weight",
+     "transformer_blocks.9.attn2.to_k.weight",
+     "transformer_blocks.9.attn2.to_v.weight",
+     "transformer_blocks.9.attn2.to_out.0.weight",
+     "proj_out.weight"
+    ]
+   ],
+   [
+    "OUT0",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.transformer_blocks.2.attn1.to_q.weight",
+     "1.transformer_blocks.2.attn1.to_k.weight",
+     "1.transformer_blocks.2.attn1.to_v.weight",
+     "1.transformer_blocks.2.attn1.to_out.0.weight",
+     "1.transformer_blocks.2.ff.net.0.proj.weight",
+     "1.transformer_blocks.2.ff.net.2.weight",
+     "1.transformer_blocks.2.attn2.to_q.weight",
+     "1.transformer_blocks.2.attn2.to_k.weight",
+     "1.transformer_blocks.2.attn2.to_v.weight",
+     "1.transformer_blocks.2.attn2.to_out.0.weight",
+     "1.transformer_blocks.3.attn1.to_q.weight",
+     "1.transformer_blocks.3.attn1.to_k.weight",
+     "1.transformer_blocks.3.attn1.to_v.weight",
+     "1.transformer_blocks.3.attn1.to_out.0.weight",
+     "1.transformer_blocks.3.ff.net.0.proj.weight",
+     "1.transformer_blocks.3.ff.net.2.weight",
+     "1.transformer_blocks.3.attn2.to_q.weight",
+     "1.transformer_blocks.3.attn2.to_k.weight",
+     "1.transformer_blocks.3.attn2.to_v.weight",
+     "1.transformer_blocks.3.attn2.to_out.0.weight",
+     "1.transformer_blocks.4.attn1.to_q.weight",
+     "1.transformer_blocks.4.attn1.to_k.weight",
+     "1.transformer_blocks.4.attn1.to_v.weight",
+     "1.transformer_blocks.4.attn1.to_out.0.weight",
+     "1.transformer_blocks.4.ff.net.0.proj.weight",
+     "1.transformer_blocks.4.ff.net.2.weight",
+     "1.transformer_blocks.4.attn2.to_q.weight",
+     "1.transformer_blocks.4.attn2.to_k.weight",
+     "1.transformer_blocks.4.attn2.to_v.weight",
+     "1.transformer_blocks.4.attn2.to_out.0.weight",
+     "1.transformer_blocks.5.attn1.to_q.weight",
+     "1.transformer_blocks.5.attn1.to_k.weight",
+     "1.transformer_blocks.5.attn1.to_v.weight",
+     "1.transformer_blocks.5.attn1.to_out.0.weight",
+     "1.transformer_blocks.5.ff.net.0.proj.weight",
+     "1.transformer_blocks.5.ff.net.2.weight",
+     "1.transformer_blocks.5.attn2.to_q.weight",
+     "1.transformer_blocks.5.attn2.to_k.weight",
+     "1.transformer_blocks.5.attn2.to_v.weight",
+     "1.transformer_blocks.5.attn2.to_out.0.weight",
+     "1.transformer_blocks.6.attn1.to_q.weight",
+     "1.transformer_blocks.6.attn1.to_k.weight",
+     "1.transformer_blocks.6.attn1.to_v.weight",
+     "1.transformer_blocks.6.attn1.to_out.0.weight",
+     "1.transformer_blocks.6.ff.net.0.proj.weight",
+     "1.transformer_blocks.6.ff.net.2.weight",
+     "1.transformer_blocks.6.attn2.to_q.weight",
+     "1.transformer_blocks.6.attn2.to_k.weight",
+     "1.transformer_blocks.6.attn2.to_v.weight",
+     "1.transformer_blocks.6.attn2.to_out.0.weight",
+     "1.transformer_blocks.7.attn1.to_q.weight",
+     "1.transformer_blocks.7.attn1.to_k.weight",
+     "1.transformer_blocks.7.attn1.to_v.weight",
+     "1.transformer_blocks.7.attn1.to_out.0.weight",
+     "1.transformer_blocks.7.ff.net.0.proj.weight",
+     "1.transformer_blocks.7.ff.net.2.weight",
+     "1.transformer_blocks.7.attn2.to_q.weight",
+     "1.transformer_blocks.7.attn2.to_k.weight",
+     "1.transformer_blocks.7.attn2.to_v.weight",
+     "1.transformer_blocks.7.attn2.to_out.0.weight",
+     "1.transformer_blocks.8.attn1.to_q.weight",
+     "1.transformer_blocks.8.attn1.to_k.weight",
+     "1.transformer_blocks.8.attn1.to_v.weight",
+     "1.transformer_blocks.8.attn1.to_out.0.weight",
+     "1.transformer_blocks.8.ff.net.0.proj.weight",
+     "1.transformer_blocks.8.ff.net.2.weight",
+     "1.transformer_blocks.8.attn2.to_q.weight",
+     "1.transformer_blocks.8.attn2.to_k.weight",
+     "1.transformer_blocks.8.attn2.to_v.weight",
+     "1.transformer_blocks.8.attn2.to_out.0.weight",
+     "1.transformer_blocks.9.attn1.to_q.weight",
+     "1.transformer_blocks.9.attn1.to_k.weight",
+     "1.transformer_blocks.9.attn1.to_v.weight",
+     "1.transformer_blocks.9.attn1.to_out.0.weight",
+     "1.transformer_blocks.9.ff.net.0.proj.weight",
+     "1.transformer_blocks.9.ff.net.2.weight",
+     "1.transformer_blocks.9.attn2.to_q.weight",
+     "1.transformer_blocks.9.attn2.to_k.weight",
+     "1.transformer_blocks.9.attn2.to_v.weight",
+     "1.transformer_blocks.9.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT1",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.transformer_blocks.2.attn1.to_q.weight",
+     "1.transformer_blocks.2.attn1.to_k.weight",
+     "1.transformer_blocks.2.attn1.to_v.weight",
+     "1.transformer_blocks.2.attn1.to_out.0.weight",
+     "1.transformer_blocks.2.ff.net.0.proj.weight",
+     "1.transformer_blocks.2.ff.net.2.weight",
+     "1.transformer_blocks.2.attn2.to_q.weight",
+     "1.transformer_blocks.2.attn2.to_k.weight",
+     "1.transformer_blocks.2.attn2.to_v.weight",
+     "1.transformer_blocks.2.attn2.to_out.0.weight",
+     "1.transformer_blocks.3.attn1.to_q.weight",
+     "1.transformer_blocks.3.attn1.to_k.weight",
+     "1.transformer_blocks.3.attn1.to_v.weight",
+     "1.transformer_blocks.3.attn1.to_out.0.weight",
+     "1.transformer_blocks.3.ff.net.0.proj.weight",
+     "1.transformer_blocks.3.ff.net.2.weight",
+     "1.transformer_blocks.3.attn2.to_q.weight",
+     "1.transformer_blocks.3.attn2.to_k.weight",
+     "1.transformer_blocks.3.attn2.to_v.weight",
+     "1.transformer_blocks.3.attn2.to_out.0.weight",
+     "1.transformer_blocks.4.attn1.to_q.weight",
+     "1.transformer_blocks.4.attn1.to_k.weight",
+     "1.transformer_blocks.4.attn1.to_v.weight",
+     "1.transformer_blocks.4.attn1.to_out.0.weight",
+     "1.transformer_blocks.4.ff.net.0.proj.weight",
+     "1.transformer_blocks.4.ff.net.2.weight",
+     "1.transformer_blocks.4.attn2.to_q.weight",
+     "1.transformer_blocks.4.attn2.to_k.weight",
+     "1.transformer_blocks.4.attn2.to_v.weight",
+     "1.transformer_blocks.4.attn2.to_out.0.weight",
+     "1.transformer_blocks.5.attn1.to_q.weight",
+     "1.transformer_blocks.5.attn1.to_k.weight",
+     "1.transformer_blocks.5.attn1.to_v.weight",
+     "1.transformer_blocks.5.attn1.to_out.0.weight",
+     "1.transformer_blocks.5.ff.net.0.proj.weight",
+     "1.transformer_blocks.5.ff.net.2.weight",
+     "1.transformer_blocks.5.attn2.to_q.weight",
+     "1.transformer_blocks.5.attn2.to_k.weight",
+     "1.transformer_blocks.5.attn2.to_v.weight",
+     "1.transformer_blocks.5.attn2.to_out.0.weight",
+     "1.transformer_blocks.6.attn1.to_q.weight",
+     "1.transformer_blocks.6.attn1.to_k.weight",
+     "1.transformer_blocks.6.attn1.to_v.weight",
+     "1.transformer_blocks.6.attn1.to_out.0.weight",
+     "1.transformer_blocks.6.ff.net.0.proj.weight",
+     "1.transformer_blocks.6.ff.net.2.weight",
+     "1.transformer_blocks.6.attn2.to_q.weight",
+     "1.transformer_blocks.6.attn2.to_k.weight",
+     "1.transformer_blocks.6.attn2.to_v.weight",
+     "1.transformer_blocks.6.attn2.to_out.0.weight",
+     "1.transformer_blocks.7.attn1.to_q.weight",
+     "1.transformer_blocks.7.attn1.to_k.weight",
+     "1.transformer_blocks.7.attn1.to_v.weight",
+     "1.transformer_blocks.7.attn1.to_out.0.weight",
+     "1.transformer_blocks.7.ff.net.0.proj.weight",
+     "1.transformer_blocks.7.ff.net.2.weight",
+     "1.transformer_blocks.7.attn2.to_q.weight",
+     "1.transformer_blocks.7.attn2.to_k.weight",
+     "1.transformer_blocks.7.attn2.to_v.weight",
+     "1.transformer_blocks.7.attn2.to_out.0.weight",
+     "1.transformer_blocks.8.attn1.to_q.weight",
+     "1.transformer_blocks.8.attn1.to_k.weight",
+     "1.transformer_blocks.8.attn1.to_v.weight",
+     "1.transformer_blocks.8.attn1.to_out.0.weight",
+     "1.transformer_blocks.8.ff.net.0.proj.weight",
+     "1.transformer_blocks.8.ff.net.2.weight",
+     "1.transformer_blocks.8.attn2.to_q.weight",
+     "1.transformer_blocks.8.attn2.to_k.weight",
+     "1.transformer_blocks.8.attn2.to_v.weight",
+     "1.transformer_blocks.8.attn2.to_out.0.weight",
+     "1.transformer_blocks.9.attn1.to_q.weight",
+     "1.transformer_blocks.9.attn1.to_k.weight",
+     "1.transformer_blocks.9.attn1.to_v.weight",
+     "1.transformer_blocks.9.attn1.to_out.0.weight",
+     "1.transformer_blocks.9.ff.net.0.proj.weight",
+     "1.transformer_blocks.9.ff.net.2.weight",
+     "1.transformer_blocks.9.attn2.to_q.weight",
+     "1.transformer_blocks.9.attn2.to_k.weight",
+     "1.transformer_blocks.9.attn2.to_v.weight",
+     "1.transformer_blocks.9.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT2",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.transformer_blocks.2.attn1.to_q.weight",
+     "1.transformer_blocks.2.attn1.to_k.weight",
+     "1.transformer_blocks.2.attn1.to_v.weight",
+     "1.transformer_blocks.2.attn1.to_out.0.weight",
+     "1.transformer_blocks.2.ff.net.0.proj.weight",
+     "1.transformer_blocks.2.ff.net.2.weight",
+     "1.transformer_blocks.2.attn2.to_q.weight",
+     "1.transformer_blocks.2.attn2.to_k.weight",
+     "1.transformer_blocks.2.attn2.to_v.weight",
+     "1.transformer_blocks.2.attn2.to_out.0.weight",
+     "1.transformer_blocks.3.attn1.to_q.weight",
+     "1.transformer_blocks.3.attn1.to_k.weight",
+     "1.transformer_blocks.3.attn1.to_v.weight",
+     "1.transformer_blocks.3.attn1.to_out.0.weight",
+     "1.transformer_blocks.3.ff.net.0.proj.weight",
+     "1.transformer_blocks.3.ff.net.2.weight",
+     "1.transformer_blocks.3.attn2.to_q.weight",
+     "1.transformer_blocks.3.attn2.to_k.weight",
+     "1.transformer_blocks.3.attn2.to_v.weight",
+     "1.transformer_blocks.3.attn2.to_out.0.weight",
+     "1.transformer_blocks.4.attn1.to_q.weight",
+     "1.transformer_blocks.4.attn1.to_k.weight",
+     "1.transformer_blocks.4.attn1.to_v.weight",
+     "1.transformer_blocks.4.attn1.to_out.0.weight",
+     "1.transformer_blocks.4.ff.net.0.proj.weight",
+     "1.transformer_blocks.4.ff.net.2.weight",
+     "1.transformer_blocks.4.attn2.to_q.weight",
+     "1.transformer_blocks.4.attn2.to_k.weight",
+     "1.transformer_blocks.4.attn2.to_v.weight",
+     "1.transformer_blocks.4.attn2.to_out.0.weight",
+     "1.transformer_blocks.5.attn1.to_q.weight",
+     "1.transformer_blocks.5.attn1.to_k.weight",
+     "1.transformer_blocks.5.attn1.to_v.weight",
+     "1.transformer_blocks.5.attn1.to_out.0.weight",
+     "1.transformer_blocks.5.ff.net.0.proj.weight",
+     "1.transformer_blocks.5.ff.net.2.weight",
+     "1.transformer_blocks.5.attn2.to_q.weight",
+     "1.transformer_blocks.5.attn2.to_k.weight",
+     "1.transformer_blocks.5.attn2.to_v.weight",
+     "1.transformer_blocks.5.attn2.to_out.0.weight",
+     "1.transformer_blocks.6.attn1.to_q.weight",
+     "1.transformer_blocks.6.attn1.to_k.weight",
+     "1.transformer_blocks.6.attn1.to_v.weight",
+     "1.transformer_blocks.6.attn1.to_out.0.weight",
+     "1.transformer_blocks.6.ff.net.0.proj.weight",
+     "1.transformer_blocks.6.ff.net.2.weight",
+     "1.transformer_blocks.6.attn2.to_q.weight",
+     "1.transformer_blocks.6.attn2.to_k.weight",
+     "1.transformer_blocks.6.attn2.to_v.weight",
+     "1.transformer_blocks.6.attn2.to_out.0.weight",
+     "1.transformer_blocks.7.attn1.to_q.weight",
+     "1.transformer_blocks.7.attn1.to_k.weight",
+     "1.transformer_blocks.7.attn1.to_v.weight",
+     "1.transformer_blocks.7.attn1.to_out.0.weight",
+     "1.transformer_blocks.7.ff.net.0.proj.weight",
+     "1.transformer_blocks.7.ff.net.2.weight",
+     "1.transformer_blocks.7.attn2.to_q.weight",
+     "1.transformer_blocks.7.attn2.to_k.weight",
+     "1.transformer_blocks.7.attn2.to_v.weight",
+     "1.transformer_blocks.7.attn2.to_out.0.weight",
+     "1.transformer_blocks.8.attn1.to_q.weight",
+     "1.transformer_blocks.8.attn1.to_k.weight",
+     "1.transformer_blocks.8.attn1.to_v.weight",
+     "1.transformer_blocks.8.attn1.to_out.0.weight",
+     "1.transformer_blocks.8.ff.net.0.proj.weight",
+     "1.transformer_blocks.8.ff.net.2.weight",
+     "1.transformer_blocks.8.attn2.to_q.weight",
+     "1.transformer_blocks.8.attn2.to_k.weight",
+     "1.transformer_blocks.8.attn2.to_v.weight",
+     "1.transformer_blocks.8.attn2.to_out.0.weight",
+     "1.transformer_blocks.9.attn1.to_q.weight",
+     "1.transformer_blocks.9.attn1.to_k.weight",
+     "1.transformer_blocks.9.attn1.to_v.weight",
+     "1.transformer_blocks.9.attn1.to_out.0.weight",
+     "1.transformer_blocks.9.ff.net.0.proj.weight",
+     "1.transformer_blocks.9.ff.net.2.weight",
+     "1.transformer_blocks.9.attn2.to_q.weight",
+     "1.transformer_blocks.9.attn2.to_k.weight",
+     "1.transformer_blocks.9.attn2.to_v.weight",
+     "1.transformer_blocks.9.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT3",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT4",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ],
+   [
+    "OUT5",
+    [
+     "1.proj_in.weight",
+     "1.transformer_blocks.0.attn1.to_q.weight",
+     "1.transformer_blocks.0.attn1.to_k.weight",
+     "1.transformer_blocks.0.attn1.to_v.weight",
+     "1.transformer_blocks.0.attn1.to_out.0.weight",
+     "1.transformer_blocks.0.ff.net.0.proj.weight",
+     "1.transformer_blocks.0.ff.net.2.weight",
+     "1.transformer_blocks.0.attn2.to_q.weight",
+     "1.transformer_blocks.0.attn2.to_k.weight",
+     "1.transformer_blocks.0.attn2.to_v.weight",
+     "1.transformer_blocks.0.attn2.to_out.0.weight",
+     "1.transformer_blocks.1.attn1.to_q.weight",
+     "1.transformer_blocks.1.attn1.to_k.weight",
+     "1.transformer_blocks.1.attn1.to_v.weight",
+     "1.transformer_blocks.1.attn1.to_out.0.weight",
+     "1.transformer_blocks.1.ff.net.0.proj.weight",
+     "1.transformer_blocks.1.ff.net.2.weight",
+     "1.transformer_blocks.1.attn2.to_q.weight",
+     "1.transformer_blocks.1.attn2.to_k.weight",
+     "1.transformer_blocks.1.attn2.to_v.weight",
+     "1.transformer_blocks.1.attn2.to_out.0.weight",
+     "1.proj_out.weight"
+    ]
+   ]
+  ],
+  "block info": "\n-------[Input blocks] (4, Subs=248)-------\n IN4: 22\n IN5: 22\n IN7: 102\n IN8: 102\n\n-------[Middle blocks] (1, Subs=102)-------\n MID1: 102\n\n-------[Output blocks] (6, Subs=372)-------\n OUT0: 102\n OUT1: 102\n OUT2: 102\n OUT3: 22\n OUT4: 22\n OUT5: 22\n\n-------[Base blocks] (12, Subs=72)-------\n TXT_ENC0: 6\n TXT_ENC1: 6\n TXT_ENC2: 6\n TXT_ENC3: 6\n TXT_ENC4: 6\n TXT_ENC5: 6\n TXT_ENC6: 6\n TXT_ENC7: 6\n TXT_ENC8: 6\n TXT_ENC9: 6\n TXT_ENC10: 6\n TXT_ENC11: 6\n",
+  "lines": {
+   "1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1": {
+    "populated": "1,0,0,0,0,0,0,0,1,1,1,1",
+    "applied": 240,
+    "muted": 554,
+    "notes": [
+     [
+      "used 12 of 17 entries: the LoRA has 11 blocks",
+      "The vector has 17 entries, the base and 16 blocks, and this LoRA has 11 blocks. The node used the first 12 and left out 13 to 17."
+     ]
+    ],
+    "log": []
+   },
+   "SDXL-OUTALL": {
+    "populated": "1,0,0,0,0,0,1,1,1,1,1,1",
+    "applied": 444,
+    "muted": 350,
+    "notes": [],
+    "log": []
+   },
+   "SDXL-ALL": {
+    "populated": "1,1,1,1,1,1,1,1,1,1,1,1",
+    "applied": 794,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   },
+   "ALL-BACK-HALF": {
+    "populated": "1,0,0,0,0,0,1,1,1,1,1,1",
+    "applied": 444,
+    "muted": 350,
+    "notes": [],
+    "log": []
+   },
+   "OUT-ALL": {
+    "populated": "1,0,0,0,0,0,1,1,1,1,1,1",
+    "applied": 444,
+    "muted": 350,
+    "notes": [],
+    "log": []
+   },
+   "%default=0, base=1, out=1": {
+    "populated": "1,0,0,0,0,0,1,1,1,1,1,1",
+    "applied": 444,
+    "muted": 350,
+    "notes": [],
+    "log": []
+   },
+   "%all.cross=0.5": {
+    "populated": "1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1,1 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1 1 1 1 1 1 0.5 0.5 0.5 0.5 1",
+    "applied": 794,
+    "muted": 0,
+    "notes": [],
+    "log": []
+   }
+  }
+ }
+}

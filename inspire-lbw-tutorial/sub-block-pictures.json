@@ -1,0 +1,111 @@
+{
+ "pictures": {
+  "base-only": {
+   "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "59decd20848769a2"
+  },
+  "IN8": {
+   "block_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "2f20d538db6fb905"
+  },
+  "IN8-self": {
+   "block_vector": "%default=0, base=1, IN8.self=1",
+   "populated_vector": "1,0,0,0,0,0,0 1 1 1 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "82626da5e58fc973"
+  },
+  "IN8-cross": {
+   "block_vector": "%default=0, base=1, IN8.cross=1",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 1 1 1 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "99a0f5d451d348f0"
+  },
+  "IN8-sub01": {
+   "block_vector": "1,0,0,0,0,0,1 0 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,1 0 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "e3caa2f90bac9d27"
+  },
+  "IN8-sub02": {
+   "block_vector": "1,0,0,0,0,0,0 1 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 1 0 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "173a57905968cc34"
+  },
+  "IN8-sub03": {
+   "block_vector": "1,0,0,0,0,0,0 0 1 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 1 0 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "4d08597362c397d5"
+  },
+  "IN8-sub04": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 1 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 1 0 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "b4e2748214f51917"
+  },
+  "IN8-sub05": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "35014a9c7055dcbb"
+  },
+  "IN8-sub06": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 1 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "eec3f8c4e61cbe3b"
+  },
+  "IN8-sub07": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "ed0b70018155a821"
+  },
+  "IN8-sub08": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "4a40cb8c7282210d"
+  },
+  "IN8-sub09": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 1 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 1 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "689ccdd5ec932675"
+  },
+  "IN8-sub10": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "cf1d258782f8283c"
+  },
+  "IN8-sub11": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 1 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 1 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "96108bd2f89fe4d2"
+  },
+  "IN8-sub12": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 0 1,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 0 0 1,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "3b2c89f116aa45e3"
+  },
+  "IN8-self-other-form": {
+   "block_vector": "1,0,0,0,0,0,0 1 1 1 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 1 1 1 1 0 0 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "82626da5e58fc973"
+  },
+  "IN8-cross-other-form": {
+   "block_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 1 1 1 0,0,0,0,0,0,0,0,0,0,0",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 1 1 1 1 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "99a0f5d451d348f0"
+  },
+  "IN8-sub07-other-form": {
+   "block_vector": "%default=0, base=1, IN8.ff.net.2=1",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 1 0 0 0 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "ed0b70018155a821"
+  },
+  "IN8-sub10-other-form": {
+   "block_vector": "%default=0, base=1, IN8.attn2.to_v=1",
+   "populated_vector": "1,0,0,0,0,0,0 0 0 0 0 0 0 0 0 1 0 0,0,0,0,0,0,0,0,0,0,0",
+   "pixels sha256": "cf1d258782f8283c"
+  }
+ },
+ "same pixels in the other form": {
+  "IN8-self": true,
+  "IN8-cross": true,
+  "IN8-sub07": true,
+  "IN8-sub10": true
+ },
+ "different pictures of the 12 sub-blocks": 12
+}

@@ -1,0 +1,42 @@
+{
+ "sdxl": {
+  "about": "SDXL base 1.0, character LoRA DQSage (the Sage of Dragon Quest III). Seed 123, 25 steps, dpmpp_2m karras, cfg 7, 1024x1024.",
+  "positive": "dqsage, a woman standing on a city street at dusk, looking at the viewer, upper body",
+  "(the node bypassed)": "00-none",
+  "%default=1": "01-line",
+  "%default=0, base=1, all1of2=1": "03-line",
+  "%default=0, base=1, all2of2=1": "04-line"
+ },
+ "sd35": {
+  "about": "SD3.5 large (GGUF Q8_0), LoRA SD3.5-Large-Anime-LoRA. Seed 123, 20 steps, euler sgm_uniform, cfg 4, 1024x1024.",
+  "positive": "a girl standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+  "(the node bypassed)": "00-none",
+  "%default=1": "01-line",
+  "%default=0, base=1, all1of2=1": "03-line",
+  "%default=0, base=1, all2of2=1": "04-line"
+ },
+ "qwen": {
+  "about": "Qwen-Image 2512 (GGUF Q3_K_M), character LoRA elsa_v1 (Elsa of Frozen) after Qwen-Image-Lightning-4steps-V1.0. Seed 123, 4 steps, euler simple, cfg 1, shift 3.1, 1024x1024.",
+  "positive": "a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+  "(the node bypassed)": "00-none",
+  "%default=1": "01-line",
+  "%default=0, base=1, all1of2=1": "03-line",
+  "%default=0, base=1, all2of2=1": "04-line"
+ },
+ "zimage": {
+  "about": "Z-Image turbo (GGUF Q5_K_M), character LoRA MistyPokemon_ZIT (Misty of Pokemon). Seed 123, 8 steps, res_multistep simple, cfg 1, shift 3, 1024x1024.",
+  "positive": "Misty, a girl standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+  "(the node bypassed)": "00-none",
+  "%default=1": "01-line",
+  "%default=0, base=1, all1of2=1": "03-line",
+  "%default=0, base=1, all2of2=1": "04-line"
+ },
+ "chroma": {
+  "about": "Chroma1-HD (GGUF Q4_K_M), character LoRA ChromaTestMak10 (Makima of Chainsaw Man). Seed 123, 26 steps, euler beta, cfg 3.5, shift 1, 1024x1024.",
+  "positive": "Makima, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+  "(the node bypassed)": "00-none",
+  "%default=1": "01-line",
+  "%default=0, base=1, all1of2=1": "03-line",
+  "%default=0, base=1, all2of2=1": "04-line"
+ }
+}
