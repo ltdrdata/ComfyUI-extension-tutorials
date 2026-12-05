@@ -1,0 +1,9 @@
+ERROR    root:execution.py:654 !!! Exception during processing !!! 'NoneType' object is not subscriptable
+ERROR    root:execution.py:655 Traceback (most recent call last):
+ERROR    root:execution.py:654 !!! Exception during processing !!! 'NoneType' object has no attribute 'shape'
+ERROR    root:execution.py:655 Traceback (most recent call last):
+FAILED test_list_nodes.py::test_foreach_list_of_one_item_without_initial_input_gives_that_item_and_runs_nothing_inside
+FAILED test_list_nodes.py::test_foreach_list_without_items_gives_its_initial_input
+FAILED test_prompt_handlers.py::test_list_counter_starts_again_when_a_prompt_runs_not_when_one_is_queued
+FAILED test_prompt_handlers.py::test_random_generator_for_list_draws_the_same_values_in_the_next_prompt_also_when_both_were_queued_at_once
+4 failed, 52 passed, 9 warnings in 4.54s

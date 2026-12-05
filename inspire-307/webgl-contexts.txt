@@ -1,0 +1,2 @@
+with loseContext {'copies': 40, 'ms per copy': 9.479999999701977, 'the other context was lost': False}
+without loseContext {'copies': 40, 'ms per copy': 9.467499999701976, 'the other context was lost': True}

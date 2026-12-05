@@ -1,0 +1,49 @@
+{
+ "1": {
+  "class_type": "LoadImage //Inspire",
+  "inputs": {
+   "image": "verify-seed.png",
+   "image_data": ""
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "stripes-under-transparency.png"
+  }
+ },
+ "3": {
+  "class_type": "LoadImage //Inspire",
+  "inputs": {
+   "image": "verify-seed.png",
+   "image_data": ""
+  }
+ },
+ "11": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "1",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "2",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "3",
+    0
+   ]
+  }
+ }
+}

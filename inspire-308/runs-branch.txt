@@ -1,0 +1,7 @@
+branch, port 18202
+loop over one picture without initial_input: success, 1 picture in the result
+
+Two prompts, the second sent while the first runs:
+the second was sent 1 ms after the first; the first ran for 499 ms
+first prompt, 5 items: List Counter 0, 1, 2, 3, 4 | Random Generator for List, last 4 digits: 1575, 2051, 3824, 3043, 1249
+second prompt, 6 items: List Counter 0, 1, 2, 3, 4, 5 | Random Generator for List, last 4 digits: 1575, 2051, 3824, 3043, 1249, 0446

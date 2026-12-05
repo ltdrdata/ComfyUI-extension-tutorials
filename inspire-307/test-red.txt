@@ -1,0 +1,13 @@
+not ok 1 - a new node takes the last picture that the page shows of its file
+ok 2 - a loaded workflow keeps its picture when the page shows the file named in image
+not ok 3 - a file that the user picks or uploads replaces the picture
+not ok 4 - a file picked on a frontend that only calls the callback of image replaces the picture
+ok 5 - a pick that loads no file, such as \#DATA, keeps the picture
+not ok 6 - a MaskEditor save replaces the picture with the file it saved
+ok 7 - a Clipspace paste keeps the picture it copies, not the file of its name
+ok 8 - a page that has no WebGL takes the copy of a 2D canvas
+ok 9 - a page that has a GPU that refuses the picture takes the copy of a 2D canvas
+ok 10 - a page that makes the canvas smaller than the picture takes the copy of a 2D canvas
+# tests 10
+# pass 6
+# fail 4

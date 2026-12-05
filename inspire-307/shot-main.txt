@@ -1,0 +1,4 @@
+main, port 18201
+Load Image (Inspire), PNG with transparent pixels: 40960 of 65536 pixels differ from the colors of the file (of them 0 opaque), md5 4ba335747d
+Load Image (ComfyUI), PNG with transparent pixels: 0 of 65536 pixels differ from the colors of the file (of them 0 opaque), md5 8ae0bf4c07
+Load Image (Inspire), mask painted in the MaskEditor: 1400 of 71680 pixels differ from the picture, md5 71c896b018

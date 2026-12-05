@@ -1,0 +1,5 @@
+main, port 18203
+tiled provider, no hook: 768x768, md5 670fb93047
+tiled provider, DenoiseScheduleHookProvider, to 0.2: 768x768, md5 670fb93047, difference to the picture without a hook: mean 0.00, largest 0
+tiled provider, CfgScheduleHookProvider, to 2: 768x768, md5 670fb93047, difference to the picture without a hook: mean 0.00, largest 0
+tiled provider, StepsScheduleHookProvider, to 2: 768x768, md5 670fb93047, difference to the picture without a hook: mean 0.00, largest 0

@@ -1,0 +1,5 @@
+branch, port 18203
+tiled provider, no hook: 768x768, md5 670fb93047
+tiled provider, DenoiseScheduleHookProvider, to 0.2: 768x768, md5 4363c589bd, difference to the picture without a hook: mean 35.84, largest 243
+tiled provider, CfgScheduleHookProvider, to 2: 768x768, md5 867b28b3b4, difference to the picture without a hook: mean 22.11, largest 242
+tiled provider, StepsScheduleHookProvider, to 2: 768x768, md5 d9d1fd6337, difference to the picture without a hook: mean 48.03, largest 255

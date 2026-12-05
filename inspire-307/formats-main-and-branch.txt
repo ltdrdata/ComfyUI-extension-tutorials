@@ -1,0 +1,26 @@
+m-1bit.png: MASK same, opaque pixels same, image_data 3487 -> 3487 bytes
+m-anim.gif: MASK same, opaque pixels same, image_data 3352 -> 3352 bytes
+m-anim.webp: MASK same, opaque pixels same, image_data 1803 -> 1803 bytes
+m-big-17000x8.png: MASK same, opaque pixels same, 0 of 116568 not opaque pixels changed, before: 116568 off the file (largest 255), after: 116568 off the file (largest 255), image_data 4427 -> 4427 bytes
+m-big-40x9000.png: MASK same, opaque pixels same, 0 of 306000 not opaque pixels changed, before: 306000 off the file (largest 200), after: 306000 off the file (largest 200), image_data 19198 -> 19198 bytes
+m-big-9000x40.png: MASK same, opaque pixels same, 0 of 308560 not opaque pixels changed, before: 308560 off the file (largest 255), after: 308560 off the file (largest 255), image_data 8251 -> 8251 bytes
+m-cmyk.jpg: MASK same, opaque pixels same, image_data 3548 -> 3548 bytes
+m-exif6.jpg: MASK same, opaque pixels same, image_data 8553 -> 8553 bytes
+m-gray16.png: MASK same, opaque pixels same, image_data 776 -> 776 bytes
+m-gray8.png: MASK same, opaque pixels same, image_data 2395 -> 2395 bytes
+m-icc-swapped.png: MASK same, opaque pixels same, image_data 1793 -> 1793 bytes
+m-la.png: MASK same, opaque pixels same, 3103 of 6080 not opaque pixels changed, before: 3103 off the file (largest 161), after: 0 off the file (largest 0), image_data 4988 -> 2515 bytes
+m-palette-transparent.png: MASK same, opaque pixels same, 420 of 420 not opaque pixels changed, before: 420 off the file (largest 222), after: 0 off the file (largest 0), image_data 1063 -> 1060 bytes
+m-palette.png: MASK same, opaque pixels same, image_data 1056 -> 1056 bytes
+m-photo.avif: MASK same, opaque pixels same, image_data 8372 -> 8372 bytes
+m-photo.bmp: MASK same, opaque pixels same, image_data 1803 -> 1803 bytes
+m-photo.jpg: MASK same, opaque pixels same, image_data 8524 -> 8524 bytes
+m-photo.png: MASK same, opaque pixels same, image_data 1803 -> 1803 bytes
+m-photo.webp: MASK same, opaque pixels same, image_data 8850 -> 8850 bytes
+m-rgb16.png: MASK same, opaque pixels DIFFERENT (80, largest 1), image_data 176 -> 176 bytes
+m-rgba.avif: MASK same, opaque pixels same, 1614 of 2048 not opaque pixels changed, before: 1614 off the file (largest 255), after: 0 off the file (largest 0), image_data 420 -> 445 bytes
+m-rgba.png: MASK same, opaque pixels same, 1536 of 2048 not opaque pixels changed, before: 1536 off the file (largest 255), after: 0 off the file (largest 0), image_data 334 -> 338 bytes
+m-rgba.tiff: MASK same, opaque pixels same, image_data 2698 -> 2698 bytes
+m-rgba.webp: MASK same, opaque pixels same, 1536 of 2048 not opaque pixels changed, before: 1536 off the file (largest 255), after: 0 off the file (largest 0), image_data 326 -> 338 bytes
+m-rgba16.png: MASK same, opaque pixels same, 392 of 512 not opaque pixels changed, before: 384 off the file (largest 1), after: 80 off the file (largest 1), image_data 200 -> 178 bytes
+m-shape.svg: MASK same, opaque pixels same, image_data 1064 -> 1064 bytes

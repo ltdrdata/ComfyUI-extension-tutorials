@@ -1,0 +1,380 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "SD1.5/epicrealism_naturalSinRC1VAE.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "a photo of a city park with green trees and a wooden bench, daylight",
+   "clip": [
+    "1",
+    1
+   ]
+  }
+ },
+ "3": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "blurry, lowres, watermark, text",
+   "clip": [
+    "1",
+    1
+   ]
+  }
+ },
+ "4": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 512,
+   "height": 512,
+   "batch_size": 1
+  }
+ },
+ "5": {
+  "class_type": "KSampler",
+  "inputs": {
+   "seed": 3,
+   "steps": 12,
+   "cfg": 7.0,
+   "sampler_name": "euler",
+   "scheduler": "normal",
+   "denoise": 1.0,
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "latent_image": [
+    "4",
+    0
+   ]
+  }
+ },
+ "11": {
+  "class_type": "PixelTiledKSampleUpscalerProvider",
+  "inputs": {
+   "scale_method": "lanczos",
+   "seed": 3,
+   "steps": 12,
+   "cfg": 7.0,
+   "sampler_name": "euler",
+   "scheduler": "normal",
+   "denoise": 0.6,
+   "model": [
+    "1",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "tile_width": 512,
+   "tile_height": 512,
+   "tiling_strategy": "simple"
+  }
+ },
+ "12": {
+  "class_type": "IterativeLatentUpscale",
+  "inputs": {
+   "samples": [
+    "5",
+    0
+   ],
+   "upscale_factor": 1.5,
+   "steps": 3,
+   "temp_prefix": "",
+   "upscaler": [
+    "11",
+    0
+   ],
+   "step_mode": "simple",
+   "vae_compression": 8
+  }
+ },
+ "13": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "14": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "13",
+    0
+   ]
+  }
+ },
+ "20": {
+  "class_type": "DenoiseScheduleHookProvider",
+  "inputs": {
+   "schedule_for_iteration": "simple",
+   "target_denoise": 0.2
+  }
+ },
+ "21": {
+  "class_type": "PixelTiledKSampleUpscalerProvider",
+  "inputs": {
+   "scale_method": "lanczos",
+   "seed": 3,
+   "steps": 12,
+   "cfg": 7.0,
+   "sampler_name": "euler",
+   "scheduler": "normal",
+   "denoise": 0.6,
+   "model": [
+    "1",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "tile_width": 512,
+   "tile_height": 512,
+   "tiling_strategy": "simple",
+   "pk_hook_opt": [
+    "20",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "IterativeLatentUpscale",
+  "inputs": {
+   "samples": [
+    "5",
+    0
+   ],
+   "upscale_factor": 1.5,
+   "steps": 3,
+   "temp_prefix": "",
+   "upscaler": [
+    "21",
+    0
+   ],
+   "step_mode": "simple",
+   "vae_compression": 8
+  }
+ },
+ "23": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "22",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "24": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "23",
+    0
+   ]
+  }
+ },
+ "30": {
+  "class_type": "CfgScheduleHookProvider",
+  "inputs": {
+   "schedule_for_iteration": "simple",
+   "target_cfg": 2.0
+  }
+ },
+ "31": {
+  "class_type": "PixelTiledKSampleUpscalerProvider",
+  "inputs": {
+   "scale_method": "lanczos",
+   "seed": 3,
+   "steps": 12,
+   "cfg": 7.0,
+   "sampler_name": "euler",
+   "scheduler": "normal",
+   "denoise": 0.6,
+   "model": [
+    "1",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "tile_width": 512,
+   "tile_height": 512,
+   "tiling_strategy": "simple",
+   "pk_hook_opt": [
+    "30",
+    0
+   ]
+  }
+ },
+ "32": {
+  "class_type": "IterativeLatentUpscale",
+  "inputs": {
+   "samples": [
+    "5",
+    0
+   ],
+   "upscale_factor": 1.5,
+   "steps": 3,
+   "temp_prefix": "",
+   "upscaler": [
+    "31",
+    0
+   ],
+   "step_mode": "simple",
+   "vae_compression": 8
+  }
+ },
+ "33": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "32",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "34": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "33",
+    0
+   ]
+  }
+ },
+ "40": {
+  "class_type": "StepsScheduleHookProvider",
+  "inputs": {
+   "schedule_for_iteration": "simple",
+   "target_steps": 2
+  }
+ },
+ "41": {
+  "class_type": "PixelTiledKSampleUpscalerProvider",
+  "inputs": {
+   "scale_method": "lanczos",
+   "seed": 3,
+   "steps": 12,
+   "cfg": 7.0,
+   "sampler_name": "euler",
+   "scheduler": "normal",
+   "denoise": 0.6,
+   "model": [
+    "1",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "negative": [
+    "3",
+    0
+   ],
+   "tile_width": 512,
+   "tile_height": 512,
+   "tiling_strategy": "simple",
+   "pk_hook_opt": [
+    "40",
+    0
+   ]
+  }
+ },
+ "42": {
+  "class_type": "IterativeLatentUpscale",
+  "inputs": {
+   "samples": [
+    "5",
+    0
+   ],
+   "upscale_factor": 1.5,
+   "steps": 3,
+   "temp_prefix": "",
+   "upscaler": [
+    "41",
+    0
+   ],
+   "step_mode": "simple",
+   "vae_compression": 8
+  }
+ },
+ "43": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "42",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "44": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "43",
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+main, port 18201
+loop over one picture without initial_input: error, node ImageBatch: AttributeError: 'NoneType' object has no attribute 'shape'
+
+Two prompts, the second sent while the first runs:
+the second was sent 1 ms after the first; the first ran for 498 ms
+first prompt, 5 items: List Counter 0, 1, 2, 3, 4 | Random Generator for List, last 4 digits: 1575, 2051, 3824, 3043, 1249
+second prompt, 6 items: List Counter 5, 6, 7, 8, 9, 10 | Random Generator for List, last 4 digits: 0446, 5259, 9418, 9692, 5563, 9137
