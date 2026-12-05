@@ -1,0 +1,48 @@
+Main e41e6cd7 of the Impact Pack, with the two new test files of the change. ComfyUI 0.46.0, frontend 1.59.15.
+
+$ python -m pytest tests/test_detailer_preview_window.py
+FAILED test_detailer_preview_window.py::test_the_option_of_a_workflow_node_goes_to_its_node_of_the_prompt
+FAILED test_detailer_preview_window.py::test_a_node_in_a_subgraph_is_found_by_the_ids_of_the_subgraph_nodes_it_is_in
+FAILED test_detailer_preview_window.py::test_a_prompt_without_a_workflow_is_left_as_it_is
+ERROR test_detailer_preview_window.py::test_the_preview_of_a_node_with_the_option_is_sent_for_the_window_and_not_for_the_node
+ERROR test_detailer_preview_window.py::test_other_nodes_and_pages_that_cannot_place_a_preview_get_the_preview_of_comfyui[meta0-20-True]
+ERROR test_detailer_preview_window.py::test_other_nodes_and_pages_that_cannot_place_a_preview_get_the_preview_of_comfyui[meta1-20-True]
+ERROR test_detailer_preview_window.py::test_other_nodes_and_pages_that_cannot_place_a_preview_get_the_preview_of_comfyui[meta2-20-False]
+ERROR test_detailer_preview_window.py::test_other_nodes_and_pages_that_cannot_place_a_preview_get_the_preview_of_comfyui[meta3-None-True]
+3 failed, 8 warnings, 5 errors in 4.21s
+
+$ python -m pytest tests/test_e2e_detailer_preview_window.py    (Chrome, on a GPU server of Main with the Impact Subpack)
+FAILED test_e2e_detailer_preview_window.py::test_a_detailer_shows_its_preview_in_a_window_and_keeps_its_size[canvas]
+FAILED test_e2e_detailer_preview_window.py::test_a_detailer_shows_its_preview_in_a_window_and_keeps_its_size[vue]
+FAILED test_e2e_detailer_preview_window.py::test_each_of_two_detailers_shows_its_own_preview_in_its_own_window[canvas]
+FAILED test_e2e_detailer_preview_window.py::test_each_of_two_detailers_shows_its_own_preview_in_its_own_window[vue]
+FAILED test_e2e_detailer_preview_window.py::test_a_detailer_in_a_subgraph_shows_its_preview_in_its_window[canvas]
+FAILED test_e2e_detailer_preview_window.py::test_a_detailer_in_a_subgraph_shows_its_preview_in_its_window[vue]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEach]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEachDebug]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEachAutoRetry]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEachPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEachDebugPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-FaceDetailer]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-FaceDetailerPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-MaskDetailerPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-SEGSDetailer]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-SEGSDetailerForAnimateDiff]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-DetailerForEachPipeForAnimateDiff]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEach]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEachDebug]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEachAutoRetry]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEachPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEachDebugPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-FaceDetailer]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-FaceDetailerPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-MaskDetailerPipe]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-SEGSDetailer]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-SEGSDetailerForAnimateDiff]
+FAILED test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[vue-DetailerForEachPipeForAnimateDiff]
+ERROR test_e2e_detailer_preview_window.py::test_every_detailer_previews_in_its_window[canvas-SEGSDetailerForAnimateDiff]
+28 failed, 1 warning, 1 error in 1015.44s (0:16:55)
+
+Why they fail: playwright TimeoutError, Locator.click, Timeout 30000ms exceeded
+E             - waiting for get_by_test_id("selection-toolbox").get_by_role("button", name="Impact: Preview in a window", exact=True)
+The log keeps the last 80 lines of the run, so the text of the one error beside the 28 failures is not in it.

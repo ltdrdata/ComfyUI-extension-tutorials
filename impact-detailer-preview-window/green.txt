@@ -1,0 +1,20 @@
+Commit 626a7d75 of the branch feat/detailer-preview-window of the Impact Pack. ComfyUI 0.46.0, frontend 1.59.15.
+
+$ python -m pytest tests/test_detailer_preview_window.py
+8 passed, 8 warnings in 3.93s
+
+$ python -m pytest tests/test_e2e_detailer_preview_window.py    (Chrome, on a GPU server of the branch with the Impact Subpack)
+28 passed, 1 warning in 292.62s (0:04:52)
+The 28 ran on the tree before the table of the Detailer inputs in the test file got its name. On the commit, 6 of them ran again:
+6 passed, 22 deselected, 1 warning in 65.85s (0:01:05)
+
+$ python -m pytest <every tests/test_*.py that needs no server>
+Main:   23 failed, 2060 passed, 7 skipped, 247 warnings, 44 errors in 107.47s (0:01:47)
+branch: 23 failed, 2068 passed, 7 skipped, 247 warnings, 44 errors in 102.17s (0:01:42)
+The failures and the errors are the same tests by name on both sides.
+
+$ node --experimental-vm-modules --test tests/*.test.mjs
+tests 171, pass 171, fail 0
+
+$ python -m pytest tests/test_e2e_widget_catalog.py    (Chrome, on a CPU server of the branch)
+14 passed, 1 warning in 325.82s (0:05:25)

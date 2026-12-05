@@ -2,6 +2,7 @@
 
 The dot that follows the pointer and the caption at the bottom are added by this script for the recording. They are not part of the feature.
 """
+import json
 import os
 import sys
 import time
@@ -56,10 +57,7 @@ def title_of(app, node_id):
 def run(page, app):
     app.evaluate("""(app, seed) => {
         for (const node of app.graph._nodes) { const widget = node.widgets?.find(widget => widget.name === 'seed'); if (widget) widget.value = seed }
-        for (const box of document.querySelectorAll('.impact-preview-window')) {
-            box.loads = 0
-            box.counted ??= box.querySelector('img').addEventListener('load', () => { box.loads++ }) ?? true
-        }
+        for (const picture of document.querySelectorAll('.impact-preview-window img')) picture.dataset.before = picture.src
         app.canvas.setDirty(true, true)
     }""", time.time_ns() % 2 ** 40)
     button = page.get_by_test_id("queue-button").bounding_box()
@@ -82,6 +80,20 @@ def finish(page, prompt_id):
     raise TimeoutError(prompt_id)
 
 
+def chapter(page, name, chapters, started):
+    chapters.append([name, round(time.monotonic() - started, 2)])
+
+
+def workflow_tab(page, name):
+    box = page.get_by_text(name, exact=True).first.bounding_box()
+    click(page, box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.wait_for_timeout(1200)
+
+
+def previews_in_window(page, index=0):
+    page.wait_for_function("index => { const picture = document.querySelectorAll('.impact-preview-window img')[index]; return picture.naturalWidth && picture.src !== picture.dataset.before }", arg=index, timeout=120000)
+
+
 def press_button(page, app, node_id):
     click(page, *title_of(app, node_id))
     button = page.get_by_test_id("selection-toolbox").get_by_role("button", name=cases.BUTTON, exact=True)
@@ -97,6 +109,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(headless=True, channel="chrome")
     context = browser.new_context(viewport=SIZE, locale="en-US", record_video_dir=str(OUT), record_video_size=SIZE)
     page = context.new_page()
+    started, chapters = time.monotonic(), []
     page.set_default_timeout(30000)
     page.goto(URL, wait_until="domcontentloaded")
     expect(page.get_by_test_id("queue-button")).to_be_visible(timeout=60000)
@@ -133,10 +146,12 @@ with sync_playwright() as playwright:
     page.mouse.move(*REST)
     page.wait_for_timeout(1500)
 
+    chapter(page, "1-without-the-option", chapters, started)
     caption(page, f"Preview window of a Detailer, with two Detailers ({'Vue nodes' if RENDERER == 'vue' else 'canvas nodes'})", 2600)
     caption(page, "1. Without the option: each Detailer shows its sampling preview on the node, and the wildcard box gives up its room", 1500)
     finish(page, run(page, app))
 
+    chapter(page, "2-turn-it-on", chapters, started)
     caption(page, "2. Select a Detailer. The selection toolbox has a new button: Impact: Preview in a window", 1200)
     press_button(page, app, FIRST)
     caption(page, "3. The preview gets a window of its own. The preview left on the node is gone, and the wildcard box has its room back", 3200)
@@ -144,6 +159,7 @@ with sync_playwright() as playwright:
     press_button(page, app, SECOND)
     page.wait_for_timeout(1200)
 
+    chapter(page, "3-which-window-is-whose", chapters, started)
     caption(page, "5. A window and its node are selected together: select a node, and its window is outlined", 800)
     click(page, *REST)
     click(page, *title_of(app, FIRST))
@@ -154,9 +170,11 @@ with sync_playwright() as playwright:
     page.wait_for_timeout(2000)
     click(page, *REST)
 
+    chapter(page, "4-run-resize-move", chapters, started)
     caption(page, "6. Run: each Detailer previews in its own window. The nodes keep their size", 1200)
     job = run(page, app)
-    page.wait_for_function("() => document.querySelector('.impact-preview-window').loads > 14", timeout=120000)
+    previews_in_window(page)
+    page.wait_for_timeout(3000)
     caption(page, "7. Drag the corner to resize a window. The picture follows", 600)
     left, top, width, height = boxes(page)[0]
     drag(page, (left + width - 4, top + height - 4), (left + width + 150, top + height + 200))
@@ -164,19 +182,55 @@ with sync_playwright() as playwright:
     left, top, width, height = boxes(page)[0]
     drag(page, (left + 80, top + 12), (left + 80 - 60, top + 12 - 110))
     glide(page, *REST)
-    caption(page, "The place and the size of a window are saved with the workflow", 800)
+    caption(page, "   The second Detailer follows in its own window", 800)
     finish(page, job)
 
-    caption(page, "8. Close a window, or press the button again, and that Detailer previews on its node again", 1200)
-    left, top, width, height = boxes(page)[0]
+    chapter(page, "5-the-windows-stay-with-their-workflow", chapters, started)
+    placed = boxes(page)
+    caption(page, "8. The windows belong to their workflow. Open another workflow, and they are gone", 1500)
+    workflow_tab(page, "Unsaved Workflow")
+    assert boxes(page) == [], boxes(page)
+    page.wait_for_timeout(1800)
+    caption(page, "   Back in the workflow, they are where they were left, with their size", 600)
+    workflow_tab(page, "two-detailers")
+    assert boxes(page) == placed, (boxes(page), placed)
+    page.wait_for_timeout(3000)
+
+    chapter(page, "6-turn-it-off", chapters, started)
+    caption(page, "9. Close a window, and that Detailer previews on its node again", 1200)
     close = page.locator(".impact-preview-window").first.get_by_role("button").bounding_box()
     click(page, close["x"] + close["width"] / 2, close["y"] + close["height"] / 2)
     page.wait_for_timeout(1000)
-    finish(page, run(page, app))
-    caption(page, "The first Detailer previewed on its node, the second in its window", 2600)
+    job = run(page, app)
+    previews_in_window(page)
+    caption(page, "   The first Detailer previewed on its node, the second previews in its window", 600)
+    finish(page, job)
+    caption(page, "10. Or press the button again: the window closes, and the option is off", 1000)
+    press_button(page, app, SECOND)
+    assert boxes(page) == [], boxes(page)
+    page.wait_for_timeout(2200)
+
+    chapter(page, "7-in-a-subgraph", chapters, started)
+    caption(page, "11. A Detailer that goes into a subgraph keeps its window", 1000)
+    press_button(page, app, FIRST)
+    convert = page.get_by_test_id("selection-toolbox").get_by_role("button", name="Convert Selection to Subgraph", exact=True).bounding_box()
+    glide(page, convert["x"] + convert["width"] / 2, convert["y"] + convert["height"] / 2)
+    page.wait_for_timeout(1400)
+    page.mouse.click(convert["x"] + convert["width"] / 2, convert["y"] + convert["height"] / 2)
+    page.wait_for_function("app => app.graph._nodes.some(node => node.subgraph)", arg=app)
+    page.wait_for_timeout(1500)
+    assert len(boxes(page)) == 1, boxes(page)
+    glide(page, *REST)
+    caption(page, "    Run: the Detailer inside the subgraph previews in its window", 800)
+    job = run(page, app)
+    previews_in_window(page)
+    finish(page, job)
+    caption(page, "The Detailer inside the subgraph previewed in its window", 2600)
+    chapter(page, "end", chapters, started)
     video = page.video
     context.close()
     browser.close()
     target = OUT / f"detailer-preview-window-{RENDERER}.webm"
     Path(video.path()).rename(target)
-    print(target)
+    (OUT / f"chapters-{RENDERER}.json").write_text(json.dumps(chapters))
+    print(target, chapters)

@@ -4,28 +4,26 @@ For the Impact Pack change that adds `Impact: Preview in a window` to the select
 
 | file | what it shows |
 | --- | --- |
-| [detailer-preview-window-canvas.mp4](detailer-preview-window-canvas.mp4) | The recording with canvas nodes, 117 s, with captions. Two Detailers in one workflow. |
-| [detailer-preview-window-vue.mp4](detailer-preview-window-vue.mp4) | The same journey with Vue nodes. |
-| [two-detailers-run.gif](two-detailers-run.gif) | 24 s of the canvas recording at 1.5 times the speed: a window is clicked and its node is selected, then Run, and each Detailer previews in its own window while one window is resized and moved. |
-| [1-preview-on-the-node.jpg](1-preview-on-the-node.jpg) | Without the option: the preview is on the node, and the wildcard box has given up its room. |
-| [2-selected-together.jpg](2-selected-together.jpg) | A window for each Detailer, with the title and the ID of its node. The second node is selected, and its window is outlined. |
-| [3-two-windows.jpg](3-two-windows.jpg) | During a run: both windows hold a preview, the nodes keep their size. The first window was resized and moved. |
-| [4-one-window-closed.jpg](4-one-window-closed.jpg) | The first window was closed: that Detailer previews on its node again, the second still in its window. |
-| [5-two-windows-vue-nodes.jpg](5-two-windows-vue-nodes.jpg) | The run with Vue nodes. |
-| [measured.md](measured.md) | What the tests gave before and after the change. |
-| [scripts/record.py](scripts/record.py) | The journey of the recordings. It uses the graph of `tests/test_e2e_detailer_preview_window.py` of the Impact Pack. |
+| [detailer-preview-window-canvas.mp4](detailer-preview-window-canvas.mp4) | The whole use in one recording with captions, 168 s, with canvas nodes. Two Detailers in one workflow. |
+| [detailer-preview-window-vue.mp4](detailer-preview-window-vue.mp4) | The same journey with Vue nodes, 169 s. |
+| [walkthrough/](walkthrough) | The canvas recording cut into its seven chapters, one GIF each, at the speed of the recording. |
+| [steps/canvas/](steps/canvas), [steps/vue/](steps/vue) | One sharp screenshot for each step of the use, with canvas nodes and with Vue nodes. |
+| [red.txt](red.txt), [green.txt](green.txt) | What the tests gave on `Main` and on the change. |
+| [measured.md](measured.md) | The same as tables, the run of each of the 11 Detailer nodes, and the size of a node with and without the option. |
+| [scripts/](scripts) | `record.py` made the recordings, `walkthrough.py` the step screenshots. Both use the graph of `tests/test_e2e_detailer_preview_window.py` of the Impact Pack. |
 
 ## The recordings
 
-Each ran in Chrome on a ComfyUI server with the Run button, with real sampling (SD1.5, 512 x 512, preview method `latent2rgb`). The dot that follows the pointer and the caption at the bottom are added by `scripts/record.py` for the recording. They are not part of the feature.
+Each ran in Chrome on a ComfyUI server with the Run button, with real sampling (SD1.5, 512 x 512, preview method `latent2rgb`). The dot that follows the pointer and the caption at the bottom are added by the scripts. They are not part of the feature. `record.py` stops when a scene does not give what its caption says: no window after another workflow is opened, the same windows at the same place after coming back, no window after the button is pressed again, one window after the Detailer goes into a subgraph.
 
-1. Without the option, each Detailer shows its sampling preview on the node.
-2. A Detailer is selected. The selection toolbox has the button `Impact: Preview in a window`.
-3. The preview gets a window. The preview that the first run left on the node is gone.
-4. The same for the second Detailer. Each window carries the title and the ID of its node.
-5. A node is selected and its window is outlined. A window is clicked and its node is selected.
-6. Run: each Detailer previews in its own window, and the nodes keep their size.
-7. A window is resized by its corner and moved by its title bar. Its place and size are saved with the workflow.
-8. A window is closed, and that Detailer previews on its node again.
+| chapter | what happens |
+| --- | --- |
+| [1-without-the-option](walkthrough/1-without-the-option.gif) | Run without the option: each Detailer shows its sampling preview on the node, and the wildcard box gives up its room. |
+| [2-turn-it-on](walkthrough/2-turn-it-on.gif) | A Detailer is selected and the button `Impact: Preview in a window` of the selection toolbox is pressed. A window opens beside the node, and the preview that the run left on the node is gone. The same for the second Detailer. |
+| [3-which-window-is-whose](walkthrough/3-which-window-is-whose.gif) | Each window carries the title and the ID of its node. A node is selected and its window is outlined. A window is clicked and its node is selected. |
+| [4-run-resize-move](walkthrough/4-run-resize-move.gif) | Run: the first Detailer previews in its window and the node keeps its size. The window is resized by its corner and moved by its title bar while the previews come. Then the second Detailer previews in its own window. |
+| [5-the-windows-stay-with-their-workflow](walkthrough/5-the-windows-stay-with-their-workflow.gif) | Another workflow tab is opened and the windows are gone. Back in the workflow, they are where they were left, with their size. |
+| [6-turn-it-off](walkthrough/6-turn-it-off.gif) | A window is closed with its `✕`, and in the next run that Detailer previews on its node while the other still previews in its window. Then the button is pressed again on the other Detailer, and its window closes. |
+| [7-in-a-subgraph](walkthrough/7-in-a-subgraph.gif) | The option is turned on, and the Detailer is converted to a subgraph. Its window stays, and in the next run the Detailer inside the subgraph previews in it. |
 
 ComfyUI 0.46.0, frontend 1.59.15, an RTX 4080 (16 GB).
