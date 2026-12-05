@@ -59,7 +59,7 @@ CASES = {
     "SD3 medium": ("base", "SD3 medium", None, ANY),
     "Wan 2.1 T2V 14B (GGUF)": ("base", "Wan 2.1 T2V 14B (GGUF)", L / "characters/wan14b/wan_frieren_v1.safetensors", ANY),
     "Qwen-Image": ("base", "Qwen-Image", L / "characters/qwen/qwen_frieren_v1.safetensors", ANY),
-    "SDXL": ("base", "SDXL", L / "SDXL/style/Ice.safetensors", ["1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1", "SDXL-OUTALL", "SDXL-ALL", "ALL-BACK-HALF", "OUT-ALL", "%default=0, base=1, out=1", "%all.cross=0.5"]),
+    "SDXL": ("base", "SDXL", L / "SDXL/style/Ice.safetensors", ["1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1", "SDXL-OUTALL", "SDXL-ALL", "ALL-BACK-HALF", "OUT-ALL", "%default=0, base=1, out=1", "%all.cross=0.5", "%all.self=0.5", "%all.ff=0.5"]),
 }
 
 results = json.loads(OUT.read_text()) if OUT.exists() else {}
