@@ -52,6 +52,7 @@ Every node of the Inspire Pack, under the menu it is in. The name of a node lead
 | [LoRA Loader (Block Weight)](LoraBlockWeight.md#lora-loader-block-weight) | `LoraLoaderBlockWeight //Inspire` | Loads a LoRA and applies each of its blocks with its own weight | [LoRA Block Weight](LoraBlockWeight.md) |
 | [Make LoRA Block Weight](LoraBlockWeight.md#make-and-apply-lora-block-weight) | `MakeLBW //Inspire` | Reads a LoRA with a block vector into an LBW_MODEL without applying it | [LoRA Block Weight](LoraBlockWeight.md) |
 | [Save LoRA Block Weight](LoraBlockWeight.md#save-and-load-lora-block-weight) | `SaveLBW //Inspire` | Saves an LBW_MODEL as a .lbw.safetensors file in models/lbw_models | [LoRA Block Weight](LoraBlockWeight.md) |
+| [Stack LoRA Block Weight](LoraBlockWeight.md#several-loras-in-one-lbw_model) | `StackLBW //Inspire` | Puts an LBW_MODEL on another one with strengths of its own, as one LBW_MODEL | [LoRA Block Weight](LoraBlockWeight.md) |
 | [XY Input: LoRA Block Weight](LoraBlockWeight.md#xy-input-lora-block-weight) | `XY Input: Lora Block Weight //Inspire` | Makes the X and Y inputs that compare block vectors in the XY Plot of Efficiency Nodes | [LoRA Block Weight](LoraBlockWeight.md) |
 
 ## InspirePack/Prompt

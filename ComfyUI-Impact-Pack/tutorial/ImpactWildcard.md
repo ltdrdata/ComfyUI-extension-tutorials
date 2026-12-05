@@ -271,6 +271,7 @@ A tag at the very beginning of `wildcard` changes this:
 ### Lora Block Weight support
 * With the [Inspire Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) installed, a LoRA tag takes a block weight spec, `LBW=spec;`, after its weights. The Inspire Pack's `Lora Loader (Block Weight)` then loads the LoRA. Without the Inspire Pack, the spec is ignored, the LoRA is loaded with its weights alone, and the log says so.
 * `spec` is a block vector or the name of a preset of the Inspire Pack, such as `SD-MIDD` or `SD-INALL`. `A=` and `B=` set the values `A` and `B` that a vector can use.
+  * After V9.4, `A` and `B` are each 1.0 when the tag does not set them. Up to V9.4, a vector that uses `A`, `a`, `B` or `b` stops the run with a `TypeError` unless the tag sets that value.
   * The parts of the spec are separated by semicolons. End the spec with a semicolon.
   * A vector may start with a name and a colon, such as `B11:`, as the presets of the Inspire Pack do. The name is dropped.
   * [Lora Block Weight](../../ComfyUI-Inspire-Pack/tutorial/LoraBlockWeight.md) of the Inspire Pack tutorial explains the vectors.
