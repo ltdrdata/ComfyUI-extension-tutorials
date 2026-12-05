@@ -103,7 +103,7 @@ image: 100
 * The box fills when the node is placed or loaded, when the node runs, and when you click **Refresh**. The text that a workflow file holds is replaced.
 * **Refresh** shows the cache as it is now.
 * **Remove Key** removes the text key typed into `key`, and empties `key`. A key that is not in the cache, or a number key, makes the server answer with an error, and nothing is removed.
-* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. Up to V1.25 an empty line among them makes the server refuse the whole text with `not enough values to unpack (expected 2, got 1)`, and the sizes stay as they were. After V1.25 empty lines are skipped.
+* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. Up to V1.25 an empty line among them makes the server refuse the whole text with `not enough values to unpack (expected 2, got 1)`, and the sizes stay as they were. Since V1.26 empty lines are skipped.
 * **Clear** removes every key of the cache. The sizes stay.
 * The node returns nothing. Its run only fills the box.
 
@@ -126,7 +126,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 `Remove Backend Data (Inspire)` (`RemoveBackendData //Inspire`) removes `key` from the cache when it runs.
 
-* `*` removes every key, of every workflow. Up to V1.25 the sizes set with **Save Settings** go back to those of `cache_settings.json`. After V1.25 they stay.
+* `*` removes every key, of every workflow. Up to V1.25 the sizes set with **Save Settings** go back to those of `cache_settings.json`. Since V1.26 they stay.
 * A key that is not there writes `[Inspire Pack] RemoveBackendData: invalid data key <key>` into the log. The run goes on.
 * `signal_opt` takes any value and passes it on as `signal` after the removal. Link it to make the removal wait for a node, and link `signal` to make other nodes wait for the removal.
 * Removal takes the data out of the cache. A model stays in memory while another node or ComfyUI still holds it.
@@ -141,7 +141,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 ## Cache Bridge
 
-`Cache Bridge (Inspire)` (`CacheBridge //Inspire`) came after V1.25. It sits on a link, keeps the data that passes through it under `key`, and on later runs gives that data out without running the nodes before it. Use it to hold the result of a slow part of a workflow, such as a sampled picture, while you work on the nodes after it.
+`Cache Bridge (Inspire)` (`CacheBridge //Inspire`) came with V1.26. It sits on a link, keeps the data that passes through it under `key`, and on later runs gives that data out without running the nodes before it. Use it to hold the result of a slow part of a workflow, such as a sampled picture, while you work on the nodes after it.
 
 * `key` and `tag` are those of [Cache Backend Data](#cache-backend-data). The data is an entry of the backend cache, so `Show Cached Info (Inspire)`, `Retrieve Backend Data (Inspire)` and `Remove Backend Data (Inspire)` see it as any other.
 * `data` is the input. The output `data` gives what is cached under `key`.
@@ -185,7 +185,7 @@ Click the picture for the video file.
 * They take the list in one run. `data opt` passes the list on.
 * `Retrieve Backend Data (Inspire)` returns the list, and the next node runs once for each item.
 * `Cache Backend Data (Inspire)` is not for lists: it runs once for each item, and the key keeps the last item.
-* `*` is not a key of a list form either. After V1.25 the node caches nothing with it, passes `None` on, and the log shows `[Inspire Pack] CacheBackendDataList: '*' is reserved key. Cannot use that key`. Up to V1.25 it caches the list under `*`, and `Remove Backend Data (Inspire)` with `*` then removes every key, not that one.
+* `*` is not a key of a list form either. Since V1.26 the node caches nothing with it, passes `None` on, and the log shows `[Inspire Pack] CacheBackendDataList: '*' is reserved key. Cannot use that key`. Up to V1.25 it caches the list under `*`, and `Remove Backend Data (Inspire)` with `*` then removes every key, not that one.
 
 The two workflows below cache lists and number keys, and read them back. Run the first, then the second. They need no model.
 

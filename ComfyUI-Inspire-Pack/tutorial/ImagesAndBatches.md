@@ -112,7 +112,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 ### Putting a picture into the node
 
 * A new node takes the first picture of the `input` folder, in the order of the file names, and holds it.
-* After V1.25 the node takes another picture in two ways, and **Run** returns that picture:
+* Since V1.26 the node takes another picture in two ways, and **Run** returns that picture:
   * Pick a file in `image`.
   * Click **choose file to upload** and choose a file. `image` then shows its name.
 * Up to V1.25, with the ComfyUI frontend 1.59, the node does not take another picture after the first:
@@ -128,7 +128,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 ### On another computer
 
 * Where the `input` folder has no file of the name in `image`, the node returns the held picture. The page frames the node in red and shows **Media input missing**: `Load Image //Inspire is missing a required media file.` **Run** works all the same.
-* Where the `input` folder has a file of the name in `image`, the node keeps the picture it holds after V1.25. Up to V1.25 it takes the picture of that file when the workflow is opened, and drops the picture it held.
+* Where the `input` folder has a file of the name in `image`, the node keeps the picture it holds since V1.26. Up to V1.25 it takes the picture of that file when the workflow is opened, and drops the picture it held.
 * Pick `#DATA`, the last option of `image`, before you share the workflow. The node keeps the picture it holds, the page shows no warning on the other computer, and no file there replaces the picture. The examples on this page use `#DATA`.
 
 ### What it costs
@@ -209,6 +209,6 @@ The workflow below reads the folder of photos from [Which pictures to load](#whi
 * `max_count` is the largest number of masks. With `max_count` 2 the batch above would hold only the lake and the sky. `max_count` 0 keeps no color.
 * A color counts only where the pixels have exactly that color. A picture with soft edges or JPEG noise holds many colors of a few pixels each, and `min_pixels` leaves them out. Draw color maps with hard edges and save them as PNG.
 * The colors come from the first picture of `color_map`. For a batch of pictures, the node makes a mask of each color for every picture: a batch of two pictures with three colors gives six masks.
-* Up to V1.25 every run writes a warning to the log that only the first picture is used, also for a single picture. After V1.25 a single picture writes none. The warning changes nothing.
+* Up to V1.25 every run writes a warning to the log that only the first picture is used, also for a single picture. Since V1.26 a single picture writes none. The warning changes nothing.
 * When no color has `min_pixels` pixels, the node returns one empty mask. Up to V1.25 `Select Nth Mask (Inspire)` then returns a single row of it, so connect such a mask directly.
 * For regional prompts, `Regional Prompt By Color Mask (Inspire)` and `Regional Conditioning By Color Mask (Inspire)` take the color map and a color directly. See [Regional prompts](RegionalPrompts.md).

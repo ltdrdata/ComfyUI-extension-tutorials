@@ -149,7 +149,7 @@ The two text boxes and `mode` decide which text is encoded.
 * `Make Basic Pipe (Inspire)` loads epiCRealism and encodes `photo of a young woman in a blue european style dress reading a book in an old library <lora:SD1.5/cloth/EuropeanStyleDress:0.8>` and a negative text. The LoRA tag applies European Style Dress at 0.8 to the model and the CLIP of the pipe.
 * `KSampler (pipe)` of the Impact Pack samples with the model and the two conditionings of the pipe, and returns the `VAE` of the pipe for `VAE Decode`. The preview shows the woman in a blue gown, reading a book in a library.
 * `cache_key` returns `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, the name of the checkpoint, because `ckpt_key_opt` is empty.
-* `wildcard_mode` is `fixed`, and the texts are typed into both populated boxes. A picture saved by a run in `populate` mode with V1.25 or before holds wrong values for this node: load it, and `wildcard_mode` shows the positive populated text, `positive_populated_text` shows the negative one, and `negative_populated_text` is empty. Set the three widgets again before you run such a picture. After V1.25 such a run saves `reproduce` in `wildcard_mode` and the two populated texts in their boxes.
+* `wildcard_mode` is `fixed`, and the texts are typed into both populated boxes. A picture saved by a run in `populate` mode with V1.25 or before holds wrong values for this node: load it, and `wildcard_mode` shows the positive populated text, `positive_populated_text` shows the negative one, and `negative_populated_text` is empty. Set the three widgets again before you run such a picture. Since V1.26 such a run saves `reproduce` in `wildcard_mode` and the two populated texts in their boxes.
 
 ## CLIPTextEncodeWithWeight
 
@@ -209,7 +209,7 @@ The two text boxes and `mode` decide which text is encoded.
 * `Conditioning Stretch (Inspire)` scales the areas from `resolutionX` x `resolutionY`, the size they were set for, to `newWidth` x `newHeight`. The width and the height can change by different factors.
 * Both round each value up to a multiple of 64 pixels.
 * An entry of the conditioning without an area, such as the base prompt, passes unchanged. A mask of `Conditioning (Set Mask)` is not changed.
-* An area of `Conditioning (Set Area with Percentage)` follows the size of the picture by itself and needs neither node. After V1.25 both nodes pass such an area on as it is. Up to V1.25 both stop on it with an error: `can only concatenate str (not "int") to str` and `unsupported operand type(s) for /: 'str' and 'int'`.
+* An area of `Conditioning (Set Area with Percentage)` follows the size of the picture by itself and needs neither node. Since V1.26 both nodes pass such an area on as it is. Up to V1.25 both stop on it with an error: `can only concatenate str (not "int") to str` and `unsupported operand type(s) for /: 'str' and 'int'`.
 
 [![Two areas set for 512x512, sampled at 1024x1024 without and with Conditioning Upscale](../workflow/conditioning-upscale.png)](../workflow/conditioning-upscale.png)
 

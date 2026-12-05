@@ -71,7 +71,7 @@ These nodes take a `MASK` and return a `MASK` of the same size.
 * A negative `dilation` shrinks the mask instead. 0 returns it unchanged.
 * The square makes a grown mask boxy: a round shape such as a head gets square corners. A shrunk mask gets thin where it was narrow.
 * Where the mask touches the edge of the picture, shrinking leaves it at the edge.
-* After V9.4 it takes a batch too, and grows each mask of the batch. Up to V9.4 it takes one mask, and a batch of several masks stops it with `cannot select an axis to squeeze out which has size not equal to one`. There, turn the batch into a list with `Mask Batch to Mask List` first, as [Lists and batches](lists.md#converting-between-list-and-batch) shows.
+* Since V9.5 it takes a batch too, and grows each mask of the batch. Up to V9.4 it takes one mask, and a batch of several masks stops it with `cannot select an axis to squeeze out which has size not equal to one`. There, turn the batch into a list with `Mask Batch to Mask List` first, as [Lists and batches](lists.md#converting-between-list-and-batch) shows.
 
 [![Dilate Mask on a batch of two masks](../workflow/dilate-mask-batch.png)](../workflow/dilate-mask-batch.png)
 

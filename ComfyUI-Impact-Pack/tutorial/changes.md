@@ -1,6 +1,6 @@
-# Changes from V8.31 to V9.4
+# Changes from V8.31 to V9.5
 
-What changed in the Impact Pack in V8.31 and the versions after it, up to V9.4, and on `Main` after V9.4. **Since** is the first version that has the change. A change with **after V9.4** is on `Main` and in no release yet. **Tutorial** is the page that describes the node or the behaviour.
+What changed in the Impact Pack in V8.31 and the versions after it, up to V9.5. **Since** is the first version that has the change. **Tutorial** is the page that describes the node or the behaviour.
 
 ## New
 
@@ -26,14 +26,14 @@ What changed in the Impact Pack in V8.31 and the versions after it, up to V9.4, 
 | `CropRegionMultipleDetailerHookProvider`: crop regions whose sides are multiples of a size | V9.4 | [Detailer Hooks](detailer_hooks.md#make-crop-regions-a-multiple-of-a-size) |
 | `Apply Crop Region Hook (SEGS)`: gives each SEG the crop region that a detailer hook makes, for SEGS made without a detector, such as those of `Make Tile SEGS` | V9.4 | [Detailer Hooks](detailer_hooks.md#apply-a-crop-region-hook-to-existing-segs) |
 | The preview methods `Latent2RGB-Mochi`, `Latent2RGB-Wan2.1`, `Latent2RGB-Wan2.2` and `None` of `LatentSender` | V9.4 | [Image Sender, Latent Sender](sender_receiver.md) |
-| The SAM Detector takes SAM2 and SAM3 models, and has settings for its model | after V9.4 | [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector) |
-| `attn_mask` of `ControlNetApply (SEGS)`: keeps the ControlNet inside a mask | after V9.4 | [Working with SEGS](segs.md#controlnetapply-segs) |
-| A bar after the input that `Switch (Any)` passes on, and before the output that `Inversed Switch (Any)` sends to | after V9.4 | [Logic](logic.md#switches) |
-| The setting **Name inputs after the connected node** of `Switch (Any)` | after V9.4 | [Logic](logic.md#switches) |
-| A button in the selection toolbox that selects a node in the switches it is linked to | after V9.4 | [Switch](switch.md#select-a-branch-from-one-of-its-nodes) |
-| An `ImpactInt` linked to the `select` of a switch takes the range of that switch | after V9.4 | [Logic](logic.md#impactint-on-the-select-of-a-switch) |
-| `SamplingSizeDetailerHookProvider`: each crop is sampled at one of the listed resolutions, with presets for SD1.5, SDXL, FLUX Kontext, Qwen-Image, Z-Image, HiDream-I1 and CoreML | after V9.4 | [Detailer Hooks](detailer_hooks.md#sample-each-crop-at-a-listed-resolution) |
-| `Dilate Mask` takes a batch of masks | after V9.4 | [Mask nodes](masks.md#dilate-mask) |
+| The SAM Detector takes SAM2 and SAM3 models, and has settings for its model | V9.5 | [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector) |
+| `attn_mask` of `ControlNetApply (SEGS)`: keeps the ControlNet inside a mask | V9.5 | [Working with SEGS](segs.md#controlnetapply-segs) |
+| A bar after the input that `Switch (Any)` passes on, and before the output that `Inversed Switch (Any)` sends to | V9.5 | [Logic](logic.md#switches) |
+| The setting **Name inputs after the connected node** of `Switch (Any)` | V9.5 | [Logic](logic.md#switches) |
+| A button in the selection toolbox that selects a node in the switches it is linked to | V9.5 | [Switch](switch.md#select-a-branch-from-one-of-its-nodes) |
+| An `ImpactInt` linked to the `select` of a switch takes the range of that switch | V9.5 | [Logic](logic.md#impactint-on-the-select-of-a-switch) |
+| `SamplingSizeDetailerHookProvider`: each crop is sampled at one of the listed resolutions, with presets for SD1.5, SDXL, FLUX Kontext, Qwen-Image, Z-Image, HiDream-I1 and CoreML | V9.5 | [Detailer Hooks](detailer_hooks.md#sample-each-crop-at-a-listed-resolution) |
+| `Dilate Mask` takes a batch of masks | V9.5 | [Mask nodes](masks.md#dilate-mask) |
 
 ## Changed
 
@@ -49,13 +49,13 @@ What changed in the Impact Pack in V8.31 and the versions after it, up to V9.4, 
 | `MediaPipe FaceMesh to SEGS` with a batch gives the SEGS of the first image and says so in the log, and with the Nodes 2.0 renderer on the node. It stopped with an error before. | V9.4 | [MediaPipe](mediapipe.md) |
 | `LatentSender` sends a latent that its `preview_method` does not fit. It draws the thumbnail with the one method that fits, or shows only the label, and says so in the log, and with the Nodes 2.0 renderer on the node. It stopped before and sent nothing. | V9.4 | [Image Sender, Latent Sender](sender_receiver.md) |
 | `install.py` prints a line before it downloads the SAM model. | V9.4 | |
-| `feather` and `noise_mask_feather` of the Detailer nodes go to 1024. A `feather` above 30 widens the blend. Before, it gave the edge of 30. | after V9.4 | [Detailers](detailers.md#inputs-the-detailers-share) |
-| `List Bridge` is deprecated. Link the two nodes directly. | after V9.4 | [Lists and batches](lists.md) |
-| `Combine neighboring frames` of `Simple Detector for Video (SEGS)` joins the frame before and the frame after. Before, it joined the frame before twice. | after V9.4 | [Detectors](detectors.md#simple-detector-for-animatediff) |
-| `overlap_factor` of the regional samplers grows a mask that is not square by the same amount in both directions. | after V9.4 | [Regional Sampler](regional_sampler.md#regionalsampler) |
-| `<lora:name:1.0:LOADER=nunchaku>` without ComfyUI-nunchaku loads the LoRA with the default loader. Before, the run stopped. | after V9.4 | [ImpactWildcard](ImpactWildcard.md) |
-| The noise injection of `NoiseInjectionHookProvider` and `NoiseInjectionDetailerHookProvider` is included. The `ComfyUI_Noise` extension is not needed. Before, the run stopped without it. | after V9.4 | [Iterative upscale](upscale.md#noiseinjectionhookprovider), [Detailer Hooks](detailer_hooks.md#inject-noise-between-cycles) |
-| `Make Tile SEGS` is in the `ImpactPack/Util` menu. Before, it was in `ImpactPack/__for_testing`. | after V9.4 | [Iterative upscale](upscale.md#make-tile-segs) |
+| `feather` and `noise_mask_feather` of the Detailer nodes go to 1024. A `feather` above 30 widens the blend. Before, it gave the edge of 30. | V9.5 | [Detailers](detailers.md#inputs-the-detailers-share) |
+| `List Bridge` is deprecated. Link the two nodes directly. | V9.5 | [Lists and batches](lists.md) |
+| `Combine neighboring frames` of `Simple Detector for Video (SEGS)` joins the frame before and the frame after. Before, it joined the frame before twice. | V9.5 | [Detectors](detectors.md#simple-detector-for-animatediff) |
+| `overlap_factor` of the regional samplers grows a mask that is not square by the same amount in both directions. | V9.5 | [Regional Sampler](regional_sampler.md#regionalsampler) |
+| `<lora:name:1.0:LOADER=nunchaku>` without ComfyUI-nunchaku loads the LoRA with the default loader. Before, the run stopped. | V9.5 | [ImpactWildcard](ImpactWildcard.md) |
+| The noise injection of `NoiseInjectionHookProvider` and `NoiseInjectionDetailerHookProvider` is included. The `ComfyUI_Noise` extension is not needed. Before, the run stopped without it. | V9.5 | [Iterative upscale](upscale.md#noiseinjectionhookprovider), [Detailer Hooks](detailer_hooks.md#inject-noise-between-cycles) |
+| `Make Tile SEGS` is in the `ImpactPack/Util` menu. Before, it was in `ImpactPack/__for_testing`. | V9.5 | [Iterative upscale](upscale.md#make-tile-segs) |
 
 ## Fixed
 
@@ -113,10 +113,10 @@ What changed in the Impact Pack in V8.31 and the versions after it, up to V9.4, 
 | The thumbnail of `LatentSender` with a TAE method used the colours of SD1.5 and failed for a latent of 16 channels, and its Latent2RGB thumbnails were clipped. | V9.4 | [Image Sender, Latent Sender](sender_receiver.md) |
 | The tiled sampler gave soft, pale pictures with a flow model such as FLUX, and failed on a latent with frames. Its `padded` strategy failed with a noise mask. | V9.4 | [Sampler providers](pipes.md#sampler-providers) |
 | A `Remote Int (on prompt)` or `Remote Boolean (on prompt)` aimed at a widget of another type stopped the remote nodes after it. | V9.4 | [Logic](logic.md#remote-boolean-on-prompt-and-remote-int-on-prompt) |
-| The Detailers and `Upscaler (SEGS)` gave each SEG the ControlNet hint of the whole picture, not of its crop. | after V9.4 | [Detailers](detailers.md#inputs-the-detailers-share) |
-| `1st frame mask` of `Simple Detector for Video (SEGS)` stopped the run. | after V9.4 | [Detectors](detectors.md#simple-detector-for-animatediff) |
-| `SEGSDetailer For Video (SEGS/pipe)` failed with `ImpactDummyInput` as its model, and `SEGSPreview (CNET Image)` failed on the SEGS of `IPAdapterApply (SEGS)`. | after V9.4 | |
-| SEGS used on a picture of another aspect ratio were scaled with the factors of width and height mixed up, so the crop landed beside the detection. | after V9.4 | |
-| `PreviewDetailerHookProvider` stayed empty while the Detailer ran and showed only the last picture after the run ended. | after V9.4 | [Detailer Hooks](detailer_hooks.md#watch-detailing-progress) |
-| With `upscale_model_opt` connected, the TwoSamplersForMask upscaler gave the enlarged latent to the hook at `pk_hook_mask_opt`, and a hook at `pk_hook_base_opt` that acts on that latent, such as `UnsamplerHookProvider`, did nothing. | after V9.4 | [Advanced Iterative Upscale](TwoSamplersUpscale.md#the-two-samplers) |
-| A LoRA tag whose `LBW=` vector uses `A` or `B` stopped the run with a `TypeError` when the tag did not set that value. Each is 1.0 when the tag does not set it. | after V9.4 | [ImpactWildcard](ImpactWildcard.md#lora-block-weight-support) |
+| The Detailers and `Upscaler (SEGS)` gave each SEG the ControlNet hint of the whole picture, not of its crop. | V9.5 | [Detailers](detailers.md#inputs-the-detailers-share) |
+| `1st frame mask` of `Simple Detector for Video (SEGS)` stopped the run. | V9.5 | [Detectors](detectors.md#simple-detector-for-animatediff) |
+| `SEGSDetailer For Video (SEGS/pipe)` failed with `ImpactDummyInput` as its model, and `SEGSPreview (CNET Image)` failed on the SEGS of `IPAdapterApply (SEGS)`. | V9.5 | |
+| SEGS used on a picture of another aspect ratio were scaled with the factors of width and height mixed up, so the crop landed beside the detection. | V9.5 | |
+| `PreviewDetailerHookProvider` stayed empty while the Detailer ran and showed only the last picture after the run ended. | V9.5 | [Detailer Hooks](detailer_hooks.md#watch-detailing-progress) |
+| With `upscale_model_opt` connected, the TwoSamplersForMask upscaler gave the enlarged latent to the hook at `pk_hook_mask_opt`, and a hook at `pk_hook_base_opt` that acts on that latent, such as `UnsamplerHookProvider`, did nothing. | V9.5 | [Advanced Iterative Upscale](TwoSamplersUpscale.md#the-two-samplers) |
+| A LoRA tag whose `LBW=` vector uses `A` or `B` stopped the run with a `TypeError` when the tag did not set that value. Each is 1.0 when the tag does not set it. | V9.5 | [ImpactWildcard](ImpactWildcard.md#lora-block-weight-support) |

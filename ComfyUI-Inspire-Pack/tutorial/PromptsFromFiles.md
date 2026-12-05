@@ -75,7 +75,7 @@ Saved as `rules.txt`, it gives three prompts.
 * `banana`: a positive text of two lines and an empty negative text.
 * `rules.txt`: the positive text of the grapes and an empty negative text.
 
-Some of these rules need a version after V1.25: a prompt without `negative:` or `positive:`, keys in capital letters in `Load Prompts From File (Inspire)` and `Load Single Prompt From File (Inspire)`, and a file that starts with a byte order mark or an empty line. The errors on this page that say `no prompt was read` are new there too. In V1.25, a prompt without `negative:` is dropped together with the prompts after it, so give every prompt both keys.
+Some of these rules need V1.26 or later: a prompt without `negative:` or `positive:`, keys in capital letters in `Load Prompts From File (Inspire)` and `Load Single Prompt From File (Inspire)`, and a file that starts with a byte order mark or an empty line. The errors on this page that say `no prompt was read` are new there too. In V1.25, a prompt without `negative:` is dropped together with the prompts after it, so give every prompt both keys.
 
 ## Where the files go
 
@@ -193,7 +193,7 @@ name: bread
 
 * `Load Prompts From Dir (Inspire)` reads `flowers.txt`, `fruit.txt` and `more/bread.txt`, in the order of their paths, and returns their four prompts as one list.
 * `Unzip Prompt (Inspire)` gives the name and the positive text of each prompt: roses, apple, banana and bread.
-* `count` is 4. With `load_cap` 0, `remaining_count` is 0 after V1.25 and `False` up to V1.25.
+* `count` is 4. With `load_cap` 0, `remaining_count` is 0 since V1.26 and `False` up to V1.25.
 
 ## Unzip Prompt and Zip Prompt
 
@@ -233,7 +233,7 @@ What the node takes and returns:
 * `image`, `positive` and `negative` are lists with one item for each picture. The pictures come out unchanged.
 * Link `image` to `VAE Encode` and `positive` and `negative` to two `CLIP Text Encode (Prompt)` nodes. The nodes after them run once for each picture, each picture with its own prompt. See [Lists and batches](../../ComfyUI-Impact-Pack/tutorial/lists.md#a-list-or-a-batch).
 * `default_positive` and `default_negative` are used only when there are more pictures than prompts.
-* After V1.25 `prompt_label` gives the name of each prompt, one for each picture.
+* Since V1.26 `prompt_label` gives the name of each prompt, one for each picture.
 * Up to V1.25 `prompt_label` gives nothing: the node returns only `image`, `positive` and `negative`, and the name of a prompt is lost. Leave `prompt_label` unlinked there.
   * A link to `prompt_label` stops the run at the node with `list index out of range`.
   * When the node already ran without that link, a run with the link never ends, and no later run starts until you start ComfyUI again.

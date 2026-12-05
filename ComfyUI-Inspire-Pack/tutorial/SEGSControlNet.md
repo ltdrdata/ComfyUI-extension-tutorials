@@ -338,7 +338,7 @@ Options:
 * The `BBOX_DETECTOR` gives each part a box as its mask. The `SEGM_DETECTOR` gives it the shape of the part.
 * It needs the Impact Pack, `comfyui_controlnet_aux`, the Python package `mediapipe` and `face_landmarker.task`, as `MediaPipe FaceMesh Preprocessor Provider (SEGS)` does.
 * It misses small faces: on the girl of [segs-controlnet-person.png](../images/inputs/segs-controlnet-person.png) it found no face. For such faces, take a face detector such as `bbox/face_yolov8m.pt` of `UltralyticsDetectorProvider`, and the MediaPipe FaceMesh provider for the hint.
-* Up to V1.25, do not link a `detailer_hook` to `BBOX Detector (SEGS)` or `SEGM Detector (SEGS)` when they use this detector. The detector takes the hook as its smallest crop size, and the node stops with an error such as `'>' not supported between instances of 'float' and 'CropRegionEqualMarginHook'`. `Simple Detector (SEGS)` and `FaceDetailer` pass the hook by its name, so they are not affected. After V1.25 the node runs with the hook linked, but this detector does not apply it: with `CropRegionEqualMarginDetailerHookProvider` the crop region stays the same.
+* Up to V1.25, do not link a `detailer_hook` to `BBOX Detector (SEGS)` or `SEGM Detector (SEGS)` when they use this detector. The detector takes the hook as its smallest crop size, and the node stops with an error such as `'>' not supported between instances of 'float' and 'CropRegionEqualMarginHook'`. `Simple Detector (SEGS)` and `FaceDetailer` pass the hook by its name, so they are not affected. Since V1.26 the node runs with the hook linked, but this detector does not apply it: with `CropRegionEqualMarginDetailerHookProvider` the crop region stays the same.
 
 ## Moving an old workflow over
 

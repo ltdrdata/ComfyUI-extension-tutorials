@@ -37,7 +37,7 @@
 
 ## The model of the SAM Detector
 
-After V9.4 the SAM Detector takes SAM, SAM2 and SAM3 models. Before, it took SAM models only.
+Since V9.5 the SAM Detector takes SAM, SAM2 and SAM3 models. Before, it took SAM models only.
 
 [![Settings > Impact Pack > SAM Detector](../images/sam-detector-settings.png)](../images/sam-detector-settings.png)
 

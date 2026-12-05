@@ -21,7 +21,7 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 * The upper `KSampler` samples the same prompt and seed with the plain model. Both sample 768 x 512 in 28 steps with `dpmpp_2m_sde` and `karras` at cfg 5.5.
 * The prompt asks for two people on a city street at golden hour. Without the adapter the seed gives two young women. With it, the woman on the left is an old woman with the short silver hair, the round red glasses and the grey raincoat with the yellow lining of the reference. The woman on the right, outside the mask, does not take that look.
 * The reference also brings some of its framing: the woman on the left comes close to the camera, as the face fills the reference.
-* To use a picture of your own after V1.25, pick it in `image` of `Load Image (Inspire)`. Up to V1.25 the pick raises `Cannot read properties of undefined (reading '0')` on the page: replace `Load Image (Inspire)` with ComfyUI's `Load Image` there.
+* To use a picture of your own in V1.26 or later, pick it in `image` of `Load Image (Inspire)`. Up to V1.25 the pick raises `Cannot read properties of undefined (reading '0')` on the page: replace `Load Image (Inspire)` with ComfyUI's `Load Image` there.
 
 ## Regional Adapter
 

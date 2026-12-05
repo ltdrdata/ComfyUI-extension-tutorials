@@ -112,7 +112,7 @@ the final image.
 * The lower one, titled `denoise schedule only`, has only `DenoiseSchedulerDetailerHookProvider` with `target_denoise` 0.3. Its three cycles sample at denoise 0.6, 0.45 and 0.3. The polished armor comes out rusty: patches of rust on the thigh plates, a rust stain at the waist, and boots stained with mud and rust.
 * The upper one, titled `denoise schedule + Unsampler`, joins the same scheduler on `hook1` and a `Switch (Any)` on `hook2` with `DetailerHookCombine`. The Switch selects input 1, `UnsamplerDetailerHookProvider`, and the bar after `input1` shows it. That hook takes the latent back towards noise before each cycle. The armor comes out rustier: rust covers most of the thigh plates, and the lower edge of the waist plates is rusty too.
 * The three previews at the bottom right show the picture before, the result of the schedule alone and the result with Unsampler, side by side at the same size.
-* Input 2 of the Switch is `NoiseInjectionDetailerHookProvider`. Up to V9.4 it needs the ComfyUI_Noise node pack; without it, `select` 2 stops the run with the error `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` After V9.4 it runs without that pack.
+* Input 2 of the Switch is `NoiseInjectionDetailerHookProvider`. Up to V9.4 it needs the ComfyUI_Noise node pack; without it, `select` 2 stops the run with the error `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` Since V9.5 it runs without that pack.
 
 Combine the scheduler with noise injection or Unsampler using the next two
 sections. Add [Advanced Options](detailer_advanced_options.md) when you also
@@ -123,7 +123,7 @@ want to compare or select the completed cycle images.
 Use `NoiseInjectionDetailerHookProvider` to add noise to the current latent
 before sampling a cycle. This can give a later pass more room to change the
 region while a denoise scheduler gradually reduces refinement strength.
-Up to V9.4 the hook requires the ComfyUI_Noise node pack. After V9.4 the Impact Pack
+Up to V9.4 the hook requires the ComfyUI_Noise node pack. Since V9.5 the Impact Pack
 carries that code, and the hook needs no other node pack.
 
 1. Keep the denoise scheduler on `DetailerHookCombine.hook1`.
@@ -253,12 +253,12 @@ and you want to see the image as each processed region is pasted back.
 * `KSampler (pipe)` samples a 512 x 768 photo of a woman in a white linen shirt, black jeans and white sneakers walking in a white room, with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` and 30 steps of `dpmpp_2m_sde` and `karras`. `Upscale Image By` enlarges it to 1024 x 1536.
 * `Make Tile SEGS` cuts the enlarged picture into tiles of 512 pixels with `crop_factor` 1.5. `Detailer (SEGS/pipe)` takes the models and prompts from the `basic_pipe` of `KSampler (pipe)` and redraws the crop region of each tile at `denoise` 0.35 with the prompt of the picture.
 * The picture is taken after the run. `PreviewDetailerHookProvider` shows the whole image as it was after the last paste. During the run it changes after each tile.
-* Up to V9.4 the node stays empty while the Detailer runs and shows only the last picture when the run ends. After V9.4 it shows each paste while the Detailer runs, as in the video.
+* Up to V9.4 the node stays empty while the Detailer runs and shows only the last picture when the run ends. Since V9.5 it shows each paste while the Detailer runs, as in the video.
 * The picture on the hook node is a WebP file of `quality` 95, so it is close to the Detailer's output, not equal to it.
 
 [![The Preview hook node shows the picture after each of the 12 tiles while Detailer (SEGS/pipe) runs](../video/preview-detailer-hook.gif)](../video/preview-detailer-hook.mp4)
 
-* The video is the run of the workflow above on a version after V9.4. The node shows each of the 12 tiles about 0.3 seconds after it is sampled.
+* The video is the run of the workflow above on V9.5. The node shows each of the 12 tiles about 0.3 seconds after it is sampled.
 
 Combine Preview with a scheduler or a custom sampler to keep both behaviors.
 Preview updates after pasting; it does not select a cycle or provide an `IMAGE`
@@ -501,7 +501,7 @@ attempt; rejected attempts are excluded.
 
 ## Sample each crop at a listed resolution
 
-`SamplingSizeDetailerHookProvider` came after V9.4. It makes the Detailer sample
+`SamplingSizeDetailerHookProvider` came with V9.5. It makes the Detailer sample
 each crop at one of the resolutions that you list, such as the sizes a model was
 trained on. `guide_size` and `max_size` then no longer set the size of a crop.
 

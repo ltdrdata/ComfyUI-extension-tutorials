@@ -8,7 +8,7 @@
 
 * It starts with one input, `input1`. Linking the last input adds the next one, and unlinking an input removes it. The first link sets the type of all inputs and of `selected_value`, which then shows that type as its name, such as `IMAGE`.
 * `select` is the number of the input, from 1: 2 passes on `input2`. A bar after the label of that input shows which input the switch passes on. With a link at `select`, a fainter bar shows the input that the last run took. [Switches](logic.md#switches) explains the bar.
-* The page keeps the widget no higher than the number of linked inputs. A number linked to `select` can be higher. After V9.4 an `ImpactInt` linked to `select` cannot: it takes the range of the switch, see [ImpactInt on the select of a switch](logic.md#impactint-on-the-select-of-a-switch).
+* The page keeps the widget no higher than the number of linked inputs. A number linked to `select` can be higher. Since V9.5 an `ImpactInt` linked to `select` cannot: it takes the range of the switch, see [ImpactInt on the select of a switch](logic.md#impactint-on-the-select-of-a-switch).
 * Only the selected input runs. The nodes that feed the other inputs do not run, unless another node needs them.
 * `selected_value` is the value of the selected input.
 * `selected_label` is the label of the selected slot. Rename a slot with a right click on it and **Rename Slot**. A slot without a new name gives its name, such as `input2`. With the setting **Name inputs after the connected node** on, a link labels the slot after the linked node, as [Switches](logic.md#switches) shows.
@@ -30,7 +30,7 @@
 
 * It starts with one output, `output1`. Linking the last output adds the next one. The first link sets the type of the input and the outputs.
 * `select` is the number of the output, from 1: 2 sends the input to `output2`.
-* After V9.4, a bar before the label of that output shows where the input goes, and a light band runs behind that row. With a link at `select`, no output has the bar before the first run, and a fainter bar then shows the output that the last run sent to.
+* Since V9.5, a bar before the label of that output shows where the input goes, and a light band runs behind that row. With a link at `select`, no output has the bar before the first run, and a fainter bar then shows the output that the last run sent to.
 * The other outputs give nothing. The nodes behind them, and the nodes after those, do not run. This is not an error. To pass on the result of the branch that ran, end the branches in one `Switch (Any)` with the same `select`, as [select_on_execution](#select_on_execution) shows.
 
 [![Inversed Switch (Any) sends a picture to the second of three branches](inversed-switch-simple-v2.png)](inversed-switch-simple-v2.png)
@@ -42,7 +42,7 @@
 
 ## Select a branch from one of its nodes
 
-After V9.4, a node that is linked to a switch can select itself there. Select the node, and the selection toolbox above it has one more button, a selector switch with the tooltip `Impact: Select in the linked switches`.
+Since V9.5, a node that is linked to a switch can select itself there. Select the node, and the selection toolbox above it has one more button, a selector switch with the tooltip `Impact: Select in the linked switches`.
 
 * The button shows on a node whose output goes into an input of `Switch (Any)` or of a legacy switch, and on a node that an output of `Inversed Switch (Any)` feeds.
 * Linked to one switch, a click on the button sets the `select` of that switch to the node.

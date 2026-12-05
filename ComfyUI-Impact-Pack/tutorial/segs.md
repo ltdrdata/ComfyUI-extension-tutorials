@@ -454,7 +454,7 @@ These nodes attach a ControlNet or an IPAdapter to every SEG. The Detailer appli
 
 #### A ControlNet on the conditioning
 
-After V9.4, a ControlNet that ComfyUI's `Apply ControlNet` puts on the conditioning of a Detailer also fits each SEG.
+Since V9.5, a ControlNet that ComfyUI's `Apply ControlNet` puts on the conditioning of a Detailer also fits each SEG.
 
 * The Detailer cuts the hint of that ControlNet to the crop region of each SEG, at the resolution of the hint. Before, each SEG got the whole hint squeezed into its crop, and the edges or the depth of another part of the picture steered the refined area.
 * This holds for `FaceDetailer`, `FaceDetailer (pipe)`, `MaskDetailer (pipe)`, `Detailer (SEGS)`, `Detailer (SEGS/pipe)`, `Detailer (SEGS) with auto retry`, the `DetailerDebug` nodes and `SEGSDetailer`. The video Detailers are not changed.

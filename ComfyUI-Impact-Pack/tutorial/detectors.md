@@ -178,7 +178,7 @@ The workflow below uses the `BBOX Detector` to generate `SEGS`, and then the `SA
 * `SAMLoader (Impact)` does not list a file whose name holds `hq`.
 * A SAM3 model works in `SAMDetector (combined)`, `SAMDetector (segmented)`, the `Simple Detector` nodes and the `sam_model_opt` of the detailers. Since V9.1 a SAM2 model works in `SAMDetector (segmented)` too.
 * SAM3 returns one mask for a prompt, without a score. The `threshold` of a SAM detector does not apply to it.
-* The SAM editor (`Open in SAM Detector`) takes SAM models, and after V9.4 SAM2 and SAM3 models too. See [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector).
+* The SAM editor (`Open in SAM Detector`) takes SAM models, and since V9.5 SAM2 and SAM3 models too. See [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector).
 
 `device_mode` says where a SAM or SAM2 model is kept between detections.
 * `AUTO`: the model moves to the GPU for a detection and back to the CPU afterwards.
@@ -245,7 +245,7 @@ The `Simple Detector` first performs primary detection using `BBOX_DETECTOR` and
   * With `Combine neighboring frames` and `Don't combine`, the mask of each SEG is a batch with a mask for every frame, cut to the SEG of `segs_pivot`.
 * `segs_pivot` sets the mask image that serves as the basis for identifying SEGS.
   * `Combined mask`: Combines the masks of all frames into one frame before identifying separate masks for each SEGS. If moving objects overlap, they may be recognized as a single object.
-  * `1st frame mask`: takes the SEGS from the mask of the first frame. The SEGS leave the node without the picture of the first frame, so a video Detailer crops every frame itself. It works after V9.4. Up to V9.4, with `Pivot SEGS` the node returns a list in place of `SEGS`, and the next node stops with `'Tensor' object has no attribute 'cropped_mask'`. With the other two modes, the node itself stops with that error. Use `Combined mask` there.
+  * `1st frame mask`: takes the SEGS from the mask of the first frame. The SEGS leave the node without the picture of the first frame, so a video Detailer crops every frame itself. It works since V9.5. Up to V9.4, with `Pivot SEGS` the node returns a list in place of `SEGS`, and the next node stops with `'Tensor' object has no attribute 'cropped_mask'`. With the other two modes, the node itself stops with that error. Use `Combined mask` there.
 
 In the workflow below, the two masking modes blur the face of a woman who walks toward the camera, in every frame of a video.
 

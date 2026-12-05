@@ -38,11 +38,11 @@ The section of each Detailer names the inputs it lacks.
 
 * `feather`: blurs the edge of the mask with which the refined crop is pasted back. At `0` the edge is hard.
   * Up to V9.4 the value goes to 100, and a value above 30 gives the edge of 30.
-  * After V9.4 it goes to 1024, and above 30 the blend gets wider with the value, as far as the mask bears it. A mask with a part under about 60 pixels across, or closer than 30 pixels to the border of its crop, keeps the edge of 30, so that a small mask does not fade away. A value up to 30 gives the same picture as before.
-  * `noise_mask_feather` goes to 1024 after V9.4 too.
+  * Since V9.5 it goes to 1024, and above 30 the blend gets wider with the value, as far as the mask bears it. A mask with a part under about 60 pixels across, or closer than 30 pixels to the border of its crop, keeps the edge of 30, so that a small mask does not fade away. A value up to 30 gives the same picture as before.
+  * `noise_mask_feather` goes to 1024 since V9.5 too.
 * `seed`: each SEG is sampled with `seed` plus its place in the `SEGS`, counted from 0. Each further `cycle` adds 1.
 * `positive`, `negative`: when a conditioning holds a mask, such as one from `Conditioning (Set Mask)`, each SEG gets the part of the mask inside its crop region.
-  * When the conditioning went through ComfyUI's `Apply ControlNet`, each SEG gets the part of the ControlNet hint inside its crop region (after V9.4). Before, each crop got the whole hint, scaled to the crop and cut to its shape, so the edges or depth of other parts of the picture steered the area. Only the hint of ComfyUI's ControlNet and T2I-Adapter is cut; other kinds keep their whole hint. The conditioning itself keeps its whole hint for the nodes after the Detailer. See [A ControlNet in the conditioning](#a-controlnet-in-the-conditioning).
+  * When the conditioning went through ComfyUI's `Apply ControlNet`, each SEG gets the part of the ControlNet hint inside its crop region (since V9.5). Before, each crop got the whole hint, scaled to the crop and cut to its shape, so the edges or depth of other parts of the picture steered the area. Only the hint of ComfyUI's ControlNet and T2I-Adapter is cut; other kinds keep their whole hint. The conditioning itself keeps its whole hint for the nodes after the Detailer. See [A ControlNet in the conditioning](#a-controlnet-in-the-conditioning).
 * `wildcard`: a prompt for the SEGs. When it is not empty, it is encoded with the Detailer's `clip` and replaces `positive` for every SEG. It takes wildcards and LoRA tags.
   * A special syntax gives each SEG its own prompt, adds the prompt to `positive` in place of replacing it, or skips SEGs. See [Special syntax for Detailer wildcard](ImpactWildcard.md#special-syntax-for-detailer-wildcard) and [The wildcard of a Detailer](#the-wildcard-of-a-detailer).
   * The options of `{a|b}` and of a `__name__` wildcard are drawn again for each SEG and on each run. `seed` does not fix them, so the same seed can give another prompt.
@@ -319,7 +319,7 @@ How it works:
 * The picture is the one of the wildcard example: epiCRealism makes two young women in sportswear in a city park at 768x512.
 * `Detect Edges (Canny)` makes the hint from the picture. `Apply ControlNet` adds it with `control_v11p_sd15_canny` to the `positive` and `negative` that `FromBasicPipe_v2` takes from the pipe, and `Edit BasicPipe` puts the two into a copy of the pipe.
 * Both `DetailerDebug (SEGS/pipe)` nodes redraw the two faces with `denoise` 0.9. The upper one gets the pipe with the ControlNet, the lower one the plain pipe.
-* After V9.4, the Detailer gives each face the part of the hint inside its crop region. The hint can have another size than `image`: it is cut at the same place, at its own resolution.
+* Since V9.5, the Detailer gives each face the part of the hint inside its crop region. The hint can have another size than `image`: it is cut at the same place, at its own resolution.
 * Without the ControlNet, `denoise` 0.9 draws the faces anew: the left woman looks down, with a second head above her, and the right one tilts her head. With it, both keep the pose, the features and the hair of the faces before.
 
 ## Detailer hooks

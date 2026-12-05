@@ -140,7 +140,7 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 ### NoiseInjectionHookProvider
 
 * Adds noise to the latent of each step after it is encoded, before it is sampled. The provider then adds its own noise for `denoise` on top, so the step starts from a noisier latent than its `denoise` alone gives. A higher strength adds more noise.
-* After V9.4 the hook needs no other nodepack: the pack carries the noise code. Up to V9.4 it needs the [ComfyUI_Noise](https://github.com/BlenderNeko/ComfyUI_Noise) extension, and without it the run stops with `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` The picture is the same either way.
+* Since V9.5 the hook needs no other nodepack: the pack carries the noise code. Up to V9.4 it needs the [ComfyUI_Noise](https://github.com/BlenderNeko/ComfyUI_Noise) extension, and without it the run stops with `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` The picture is the same either way.
 * The first step uses `start_strength`. Each later step moves towards `end_strength` but does not reach it: from 2 to 1 in 2 steps gives 2, then 1.5. Both are 1.0 by default.
 * `seed` is the seed of the noise in the first step. Each later step adds 2 to it.
 * `source` makes the noise on the `CPU` or the `GPU`.

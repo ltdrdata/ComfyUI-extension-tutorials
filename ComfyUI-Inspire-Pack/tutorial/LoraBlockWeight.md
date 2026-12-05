@@ -34,7 +34,7 @@ There is a [video](https://www.youtube.com/watch?v=X9v0xQrInn8) of this tutorial
 * `bypass` returns `model` and `clip` unchanged. `strength_model` and `strength_clip` both at 0 do the same.
 * `populated_vector` is the vector as the node applied it to this LoRA: an entry for the base and for each block of the LoRA that the vector reaches, with the letters turned into numbers and `inverse` worked out. See [What populated_vector shows](#what-populated_vector-shows). With `bypass` it is empty.
 * The default of `block_vector` is `1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`, the vector of `SD-OUTALL`. It is written for an SD1.5 LoRA and does not apply the whole LoRA: select `SD-ALL` for that, or write `%default=1`, which applies the whole LoRA of any model.
-* When the weights do not fit the LoRA, the node still runs. After V1.25 it gets a bubble that says so, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora).
+* When the weights do not fit the LoRA, the node still runs. Since V1.26 it gets a bubble that says so, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora).
 
 [![Load LoRA, SD-ALL and the default block_vector](../workflow/lbw-loader.png)](../workflow/lbw-loader.png)
 
@@ -48,7 +48,7 @@ There is a [video](https://www.youtube.com/watch?v=X9v0xQrInn8) of this tutorial
 A LoRA is a set of changes, one for each weight of the model that it was trained to change. The LoRA Block Weight nodes sort these changes into groups and give each group a strength of its own.
 
 * The **base** is everything of the LoRA outside the blocks: the text encoder, and the weights of the model that are in no block. For the LoRA of the examples, that is the text encoder: 72 changes.
-* A **block** is one numbered part of the model: an input, middle or output block of the UNet of SD1.5 and SDXL, a double or single block of FLUX, a layer of Z-Image. After V1.25 the nodes find the blocks of every other model that ComfyUI loads as well, such as SD3, Qwen-Image or Wan: see [The blocks of each model](#the-blocks-of-each-model). The LoRA of the examples has 16 blocks: `IN1`, `IN2`, `IN4`, `IN5`, `IN7`, `IN8`, `MID1` and `OUT3` to `OUT11`.
+* A **block** is one numbered part of the model: an input, middle or output block of the UNet of SD1.5 and SDXL, a double or single block of FLUX, a layer of Z-Image. Since V1.26 the nodes find the blocks of every other model that ComfyUI loads as well, such as SD3, Qwen-Image or Wan: see [The blocks of each model](#the-blocks-of-each-model). The LoRA of the examples has 16 blocks: `IN1`, `IN2`, `IN4`, `IN5`, `IN7`, `IN8`, `MID1` and `OUT3` to `OUT11`.
 * A **sub-block** is one change inside a block. Each block of that LoRA has 12.
 * [LoRA Block Info](#lora-block-info) lists the base, the blocks and the number of sub-blocks of any LoRA.
 
@@ -90,11 +90,11 @@ For the LoRA of the examples:
 * The blocks come in the order of the model: the input blocks, the middle blocks and the output blocks of a UNet such as SD1.5 and SDXL, the double blocks and then the single blocks of FLUX, the layers of Z-Image. For any other model, they are its blocks from the first to the last. See [The blocks of each model](#the-blocks-of-each-model).
 * The entries follow the blocks that the LoRA has, not the blocks of the model. The LoRA of the examples has no `IN3`, so the fourth entry is `IN4`. [LoRA Block Info](#lora-block-info) lists the blocks of a LoRA.
 * A vector written for one LoRA fits another LoRA only when both have the same blocks. A FLUX LoRA trained on its single blocks alone has no double blocks, so the entries after the base are its single blocks, also in a vector written for 19 double and 38 single blocks. [Named weights](#named-weights) avoid this.
-* Up to V1.25, the nodes know only the blocks of a UNet and of FLUX. A LoRA for another model, such as SD3, has no blocks there: all its weights fall under the base, and only the first entry of the vector counts. After V1.25 such a LoRA has an entry for each of its blocks.
-* **A workflow that gave such a LoRA a vector gets another picture after V1.25 when the entries of the vector differ from the first one.** The default vector applies a whole SD3 LoRA up to V1.25. After V1.25 it leaves out the first seven blocks of that LoRA, and the node says that the vector does not fit.
-* In V1.25 the loader left out part of the weights of an SD3 LoRA. After V1.25 it applies all of them.
-* Up to V1.25 a vector needs at least 12 entries. With fewer, the node stops with `invalid block_vector`. After V1.25 a shorter vector runs.
-* When the vector is shorter than the blocks of the LoRA, the last entry holds for the remaining blocks. Entries past the last block are not used. After V1.25 the node says so, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora).
+* Up to V1.25, the nodes know only the blocks of a UNet and of FLUX. A LoRA for another model, such as SD3, has no blocks there: all its weights fall under the base, and only the first entry of the vector counts. Since V1.26 such a LoRA has an entry for each of its blocks.
+* **A workflow that gave such a LoRA a vector gets another picture since V1.26 when the entries of the vector differ from the first one.** The default vector applies a whole SD3 LoRA up to V1.25. Since V1.26 it leaves out the first seven blocks of that LoRA, and the node says that the vector does not fit.
+* In V1.25 the loader left out part of the weights of an SD3 LoRA. Since V1.26 it applies all of them.
+* Up to V1.25 a vector needs at least 12 entries. With fewer, the node stops with `invalid block_vector`. Since V1.26 a shorter vector runs.
+* When the vector is shorter than the blocks of the LoRA, the last entry holds for the remaining blocks. Entries past the last block are not used. Since V1.26 the node says so, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora).
 * Text before a colon is a name, and the node ignores it: `MYTEST:1,0,0,...` is the vector `1,0,0,...`.
 * The name of a preset alone, such as `SD-OUTALL`, gives the vector of that preset.
 
@@ -137,18 +137,18 @@ An entry is a number or a letter.
 * The picture shows the node after picking `SD-INALL`: `preset` shows the name and the vector, and `block_vector` holds the vector.
 * Type in the list to filter it.
 * The node uses only `block_vector`. After you edit `block_vector`, `preset` still shows the last pick.
-* The names start with the model they are for: `SD-` for SD1.5 (17 entries), `SDXL-` (12 entries), `FLUX-` (58 entries) and, after V1.25, `ZIMAGE-` (31 entries). The `LyC` presets are for LoRAs with more blocks: 27 entries for SD1.5 and 21 for SDXL.
+* The names start with the model they are for: `SD-` for SD1.5 (17 entries), `SDXL-` (12 entries), `FLUX-` (58 entries) and, since V1.26, `ZIMAGE-` (31 entries). The `LyC` presets are for LoRAs with more blocks: 27 entries for SD1.5 and 21 for SDXL.
 * `SD-ALL` applies all blocks and `SD-NONE` none. `SD-INALL` and `SD-OUTALL` apply the base and the input or the output blocks. `SD-ROUT`, `SD-AOUT` and `SD-AB` use the letters `R`, `A` and `B`.
-* After V1.25, ten presets fit a LoRA of any model. See [Presets for any model](#presets-for-any-model).
+* Since V1.26, ten presets fit a LoRA of any model. See [Presets for any model](#presets-for-any-model).
 * To add your own presets, copy `resources/lbw-preset.custom.txt.example` to `resources/lbw-preset.custom.txt` and edit it. Each line is a name, a colon and a vector: `MYPRESET:1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`. The example file holds presets such as `SD-FACE` and `SD-PALETTE`.
-* After V1.25 the value of a preset may also be a line of [named weights](#named-weights): `MYHALF:%default=0, base=1, all2of2=1`. Up to V1.25 such a preset stops the run.
+* Since V1.26 the value of a preset may also be a line of [named weights](#named-weights): `MYHALF:%default=0, base=1, all2of2=1`. Up to V1.25 such a preset stops the run.
 * Keep your presets in `lbw-preset.custom.txt`. `lbw-preset.txt` comes with the pack.
 * The list is made when the page loads. After you edit the file, press `R` on the canvas.
 * Lines that start with `@` are test presets. Only `XY Input: LoRA Block Weight` lists them. See [XY Input LoRA Block Weight](#xy-input-lora-block-weight).
 
 ### Named weights
 
-A vector that starts with `%` names the blocks it weights: all input blocks, the back half of the model, the fourth output block, the cross attention of every block. The same line fits a LoRA whatever blocks it has and, after V1.25, a LoRA of any model.
+A vector that starts with `%` names the blocks it weights: all input blocks, the back half of the model, the fourth output block, the cross attention of every block. The same line fits a LoRA whatever blocks it has and, since V1.26, a LoRA of any model.
 
 The node turns the line into a block vector with one value for each block that the LoRA has, and applies that vector. `populated_vector` shows it.
 
@@ -169,10 +169,10 @@ The line is a list of items separated by commas. An item is `<target>=<value>`, 
 | `all.cross=<value>`, `IN8.attn2.to_v=<value>` | of the blocks before the dot, only the sub-blocks whose name has the word after the dot | a block with such sub-blocks |
 | `SD-OUTALL` | a preset, as the values to start from | as the preset |
 
-* Up to V1.25 a line knows `default`, `base` and the names `in`, `mid`, `out`, `double` and `single`, alone or with a number as in `in2` and `in1-3`. The rest of the table is after V1.25.
+* Up to V1.25 a line knows `default`, `base` and the names `in`, `mid`, `out`, `double` and `single`, alone or with a number as in `in2` and `in1-3`. The rest of the table needs V1.26 or later.
 * The items may stand in any order. Spaces before and after an item do not matter.
 * `default` and `base` are read first, wherever they stand. The other items are applied from left to right, and a later item overrides an earlier one: `%out=1, out2=0.5` leaves the second output block at 0.5, and `%out2=0.5, out=1` leaves all output blocks at 1.
-* An item for blocks or sub-blocks that the LoRA does not have changes nothing, and the other items apply. After V1.25 the node says which item it was and why, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora). Up to V1.25 it says nothing.
+* An item for blocks or sub-blocks that the LoRA does not have changes nothing, and the other items apply. Since V1.26 the node says which item it was and why, see [When the weights do not fit the LoRA](#when-the-weights-do-not-fit-the-lora). Up to V1.25 it says nothing.
 
 #### Names for every model
 
@@ -236,9 +236,9 @@ A value is a number of 0 or more, and it weights each block of the item as a who
 | `[0 0 0 0 0 0 1 0 0 0 0 0]` | values separated by spaces are the [sub-blocks](#sub-blocks) of one block | `%default=0, base=1, IN8=[0 0 0 0 0 0 1 0 0 0 0 0]` applies the 7th sub-block of `IN8` alone |
 
 * `~[...]` goes by place in the model, as a part does. `%all=~[1,0.5,0]` gives 1 to the input blocks of an SD1.5 LoRA, 0.5 to `MID1` and 0 to the output blocks from `OUT3`. On a FLUX.1 LoRA it gives 1 to the 19 double blocks, 0.5 to `SINGLE0` to `SINGLE18` and 0 to `SINGLE19` to `SINGLE37`.
-* The letters `A`, `B`, `R` and `U` and a minus sign belong to the block vector. An item whose value is not a number of 0 or more is left out, and its blocks keep the default: `%default=0, out=A` and `%default=0, out=-1` both leave the output blocks at 0. After V1.25 the node says that it did not read the item. Up to V1.25 it says nothing, and it reads `out=1abc` as 1.
+* The letters `A`, `B`, `R` and `U` and a minus sign belong to the block vector. An item whose value is not a number of 0 or more is left out, and its blocks keep the default: `%default=0, out=A` and `%default=0, out=-1` both leave the output blocks at 0. Since V1.26 the node says that it did not read the item. Up to V1.25 it says nothing, and it reads `out=1abc` as 1.
 * For a negative weight, turn `inverse` on and write 1 minus the weight. With `inverse`, `%default=1, out=2` gives 0 for the base and the other blocks, and -1 for the output blocks.
-* Up to V1.25, the vector that the node builds needs 12 entries, as every block vector does. For a LoRA with fewer than 11 blocks, named weights then stop the run with `invalid block_vector`. After V1.25 they run.
+* Up to V1.25, the vector that the node builds needs 12 entries, as every block vector does. For a LoRA with fewer than 11 blocks, named weights then stop the run with `invalid block_vector`. Since V1.26 they run.
 
 #### Sub-blocks by name
 
@@ -281,7 +281,7 @@ The name of a preset as an item, without `=`, sets the base and every block as t
 
 #### Presets for any model
 
-After V1.25, `preset` lists ten presets whose values are lines of named weights. One name then gives each LoRA a vector of its own length.
+Since V1.26, `preset` lists ten presets whose values are lines of named weights. One name then gives each LoRA a vector of its own length.
 
 | preset | value | block vector for the LoRA of the examples |
 | --- | --- | --- |
@@ -305,7 +305,7 @@ After V1.25, `preset` lists ten presets whose values are lines of named weights.
 
 [![What each line of named weights becomes](../workflow/lbw-percent.png)](../workflow/lbw-percent.png)
 
-* Each row is one `LoRA Loader (Block Weight)` with a line of named weights, and `Preview as Text` on its right shows its `populated_vector`. The workflow samples nothing. It needs the Inspire Pack after V1.25.
+* Each row is one `LoRA Loader (Block Weight)` with a line of named weights, and `Preview as Text` on its right shows its `populated_vector`. The workflow samples nothing. It needs the Inspire Pack V1.26 or later.
 
 | named weights | block vector the node applies, for the LoRA of the examples |
 | --- | --- |
@@ -356,14 +356,14 @@ An entry with one value weights its whole block, and most vectors need no more. 
   | sub-block | `proj_in` | `attn1.to_q` | `attn1.to_k` | `attn1.to_v` | `attn1.to_out.0` | `ff.net.0.proj` | `ff.net.2` | `attn2.to_q` | `attn2.to_k` | `attn2.to_v` | `attn2.to_out.0` | `proj_out` |
 
 * The 7th sub-block, which the vector above applies, is `ff.net.2`. `attn1` is the self attention and `attn2` the cross attention, which reads the prompt.
-* Up to V1.25 the order of the sub-blocks of an SD1.5 or SDXL LoRA can differ from one start of ComfyUI to the next, so the same values do not always reach the same sub-blocks. After V1.25 the order is that of the model, as in the table. **A workflow that gives sub-block values in a vector can get another picture after V1.25.**
-* After V1.25, [named weights](#sub-blocks-by-name) pick sub-blocks by their name: `%default=0, base=1, IN8.ff.net.2=1` is the vector above with `A` 1 and the base at 1.
+* Up to V1.25 the order of the sub-blocks of an SD1.5 or SDXL LoRA can differ from one start of ComfyUI to the next, so the same values do not always reach the same sub-blocks. Since V1.26 the order is that of the model, as in the table. **A workflow that gives sub-block values in a vector can get another picture since V1.26.**
+* Since V1.26, [named weights](#sub-blocks-by-name) pick sub-blocks by their name: `%default=0, base=1, IN8.ff.net.2=1` is the vector above with `A` 1 and the base at 1.
 * When an entry has fewer values than the block has sub-blocks, the last value holds for the rest. `0 1` for a block of 12 sub-blocks gives 0 to the first and 1 to the other eleven.
 * When an entry has more values than the block has sub-blocks and another entry follows it, the values past the last sub-block are not used. Of 30 values for a block with one sub-block, only the first is applied.
 
 ![The 12 sub-blocks of IN8, each alone](../images/lbw-sub-blocks.jpg)
 
-* The pictures come from the workflow of [the smallest example](#the-smallest-example), with the same prompt and seed, on the code after V1.25. Only the 7th entry of `block_vector` changes, the one of `IN8`. The base is 1 and the other blocks are 0.
+* The pictures come from the workflow of [the smallest example](#the-smallest-example), with the same prompt and seed, on V1.26. Only the 7th entry of `block_vector` changes, the one of `IN8`. The base is 1 and the other blocks are 0.
 * With the entry `1`, all 12 sub-blocks of `IN8` are applied, and the dress gets sleeves and buttons. Each sub-block alone gives another picture, and none gives the picture of the whole block.
 * The third and the fourth picture apply the four sub-blocks of `attn1` and the four of `attn2`, written as named weights: `IN8.self=1` and `IN8.cross=1`.
 * The same weights written as an entry and as named weights give the same picture, pixel for pixel: `0 1 1 1 1 0 0 0 0 0 0 0` and `IN8.self=1`, `0 0 0 0 0 0 1 0 0 0 0 0` and `IN8.ff.net.2=1`.
@@ -377,13 +377,13 @@ An entry with one value weights its whole block, and most vectors need no more. 
 * Its entries follow the blocks of the LoRA. A vector of 17 entries on an SDXL LoRA of 11 blocks gives 12 entries: the base and the 11 blocks.
 * A block past the end of the vector has no entry. The default vector, 17 entries, on a FLUX LoRA of 57 blocks gives 17 entries, and the other 41 blocks take the last value without being listed.
 * A block whose sub-blocks all got the same value shows that one value. A vector without sub-block values comes back with one number for each block.
-* After V1.25, a block whose sub-blocks got different values shows the value of each of its sub-blocks, separated by spaces. It shows as many values as the block has sub-blocks, however many the entry held: `0 1` for a block of 12 sub-blocks shows `0 1 1 1 1 1 1 1 1 1 1 1`, and 30 values for a block with one sub-block show the first.
+* Since V1.26, a block whose sub-blocks got different values shows the value of each of its sub-blocks, separated by spaces. It shows as many values as the block has sub-blocks, however many the entry held: `0 1` for a block of 12 sub-blocks shows `0 1 1 1 1 1 1 1 1 1 1 1`, and 30 values for a block with one sub-block show the first.
 * For the vector `B7.SUB7` above with `A` 1, the 7th entry is `0 0 0 0 0 0 1 0 0 0 0 0`, as the picture of [The block vector](#the-block-vector) shows.
 * Up to V1.25, a block shows only the value of its first sub-block. For `B7.SUB7` it shows 0 in every entry, although the 7th sub-block of `IN8` is applied.
 
 ### When the weights do not fit the LoRA
 
-A block vector, a preset and a line of named weights are written for a LoRA with certain blocks. Given to a LoRA with other blocks, the node applies what fits and goes on. After V1.25 it says what it did: a bubble on the node in the page, and a line in the log of the server. Up to V1.25 it says nothing.
+A block vector, a preset and a line of named weights are written for a LoRA with certain blocks. Given to a LoRA with other blocks, the node applies what fits and goes on. Since V1.26 it says what it did: a bubble on the node in the page, and a line in the log of the server. Up to V1.25 it says nothing.
 
 ![Three loaders with a bubble, and one whose weights fit](../images/lbw-marks.jpg)
 
@@ -433,7 +433,7 @@ And for a FLUX.1 LoRA with 19 double and 38 single blocks:
 
 ### The blocks of each model
 
-After V1.25 the nodes read the blocks from the model that the LoRA is applied to, so a LoRA of every model that ComfyUI loads has blocks. Up to V1.25 only the blocks of a UNet and of FLUX are known, and every weight of another LoRA goes with the base.
+Since V1.26 the nodes read the blocks from the model that the LoRA is applied to, so a LoRA of every model that ComfyUI loads has blocks. Up to V1.25 only the blocks of a UNet and of FLUX are known, and every weight of another LoRA goes with the base.
 
 | kind of block | name in [named weights](#named-weights) | IDs | models it was read on |
 | --- | --- | --- | --- |
@@ -449,7 +449,7 @@ After V1.25 the nodes read the blocks from the model that the LoRA is applied to
 
 #### Teaching the nodes a model
 
-After V1.25, `resources/lbw-blocks.yaml` in the folder of the pack holds what the nodes know about the blocks of models. To change how a model is read, copy `resources/lbw-blocks.custom.yaml.example` to `resources/lbw-blocks.custom.yaml`, write your lines there, and start ComfyUI again.
+Since V1.26, `resources/lbw-blocks.yaml` in the folder of the pack holds what the nodes know about the blocks of models. To change how a model is read, copy `resources/lbw-blocks.custom.yaml.example` to `resources/lbw-blocks.custom.yaml`, write your lines there, and start ComfyUI again.
 
 | section | what a line says | example |
 | --- | --- | --- |
@@ -465,14 +465,14 @@ After V1.25, `resources/lbw-blocks.yaml` in the folder of the pack holds what th
 
 ### Z-Image layers
 
-After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`, is a block of its own. In V1.25 every weight of such a LoRA takes the first entry of the vector, and the other entries do nothing.
+Since V1.26, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`, is a block of its own. In V1.25 every weight of such a LoRA takes the first entry of the vector, and the other entries do nothing.
 
 * A Z-Image vector has 31 entries: the base, then one for each layer. The base weights what lies outside the layers: the refiners, the embedders and the final layer.
 * The presets `ZIMAGE-ALL`, `ZIMAGE-1to10`, `ZIMAGE-11to20` and `ZIMAGE-21to30` apply the base and all layers, or the base and ten of the layers.
 * In [named weights](#named-weights), `layer=<value>` sets all layers, `layer3=<value>` the third one and `layer1-10=<value>` the first ten: `%default=0, base=1, layer11-20=1` is the vector of `ZIMAGE-11to20`. So are `%default=0, base=1, LAYER10-19=1`, by the IDs, and the preset `ALL-2of3`.
 * `layer` and `single` are the same name: `single=1` sets all layers of a Z-Image LoRA, and `layer=0.5` the single blocks of a FLUX LoRA.
 * [LoRA Block Info](#lora-block-info) lists the layers in a section `[Layers(DiT)]`, as `LAYER0` to `LAYER29`.
-* The default `block_vector` of the node, `1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`, turns the first seven layers off and applies the others: the last entry holds for the remaining layers. Pick `ZIMAGE-ALL` to apply the whole LoRA. A workflow that used the node with the default vector as a plain loader of a Z-Image LoRA gives another picture after V1.25.
+* The default `block_vector` of the node, `1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1`, turns the first seven layers off and applies the others: the last entry holds for the remaining layers. Pick `ZIMAGE-ALL` to apply the whole LoRA. A workflow that used the node with the default vector as a plain loader of a Z-Image LoRA gives another picture since V1.26.
 * The same holds for other models whose diffusion model keeps its blocks as `layers.N`, such as Lumina Image 2.0. Of these, only Z-Image was sampled for this page.
 
 [![A Z-Image LoRA with all layers, and with ten layers at a time](../workflow/lbw-zimage.png)](../workflow/lbw-zimage.png)
@@ -496,7 +496,7 @@ After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`,
 * `[Base blocks]` lists what the base entry weights: here the 12 layers of the text encoder (`TXT_ENC0` to `TXT_ENC11`), with 6 sub-blocks each.
 * The vector of this LoRA has 17 entries: the base, then `IN1` to `IN8`, `MID1` and `OUT3` to `OUT11` in the order of the list.
 * The IDs of the list are the ones that an uppercase name of [named weights](#a-number-after-a-name) takes: `IN7=1`, `OUT3-5=1`.
-* After V1.25 the node lists the blocks of a LoRA of any model. A FLUX.1 LoRA shows `[Double blocks(MMDiT)]` with `DOUBLE0` to `DOUBLE18` and `[Single blocks(DiT)]` with `SINGLE0` to `SINGLE37`. A model whose blocks the nodes did not know before shows them under its own name for them: `[joint_blocks]` with `DOUBLE0` to `DOUBLE23` for an SD3 medium LoRA, `[transformer_blocks]` with `DOUBLE0` to `DOUBLE59` for a Qwen-Image LoRA, `[blocks]` with `SINGLE0` to `SINGLE39` for a Wan 2.1 14B LoRA.
+* Since V1.26 the node lists the blocks of a LoRA of any model. A FLUX.1 LoRA shows `[Double blocks(MMDiT)]` with `DOUBLE0` to `DOUBLE18` and `[Single blocks(DiT)]` with `SINGLE0` to `SINGLE37`. A model whose blocks the nodes did not know before shows them under its own name for them: `[joint_blocks]` with `DOUBLE0` to `DOUBLE23` for an SD3 medium LoRA, `[transformer_blocks]` with `DOUBLE0` to `DOUBLE59` for a Qwen-Image LoRA, `[blocks]` with `SINGLE0` to `SINGLE39` for a Wan 2.1 14B LoRA.
 * What the LoRA changes outside the blocks is under `[Base blocks]`, by its name in the model, such as `x_embedder.proj.weight` for an SD3 LoRA.
 * The node has no output. The box is not read: what you type there is replaced at the next Run.
 * A second Run without a change shows nothing new: the node is taken from the cache. Select another LoRA, or change the box, to list again.
@@ -512,13 +512,13 @@ After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`,
 * Three `Apply LoRA Block Weight` nodes apply it at `strength_model` and `strength_clip` 1, 0.5 and 0.25. The three samplers have the same prompt and seed.
 * Each sampler has its own preview, titled with its strength. At strength 1, in the upper preview, the woman wears a frosted top of ice with an icy collar and belt. At 0.5 she wears a jacket of clear ice. At 0.25, in the lower preview, only a glossy, icy sheen is left on a pale blue suit.
 * `Save LoRA Block Weight` writes the `LBW_MODEL` to a file. See the next section.
-* After V1.25, `bypass` of `Make LoRA Block Weight` gives an `LBW_MODEL` without weights: `populated_vector` is empty, and `Apply LoRA Block Weight` returns the model as it is without the LoRA. Up to V1.25 `bypass` does nothing: the node returns the block weights also with `bypass` on, and the last node of [the vectors picture](#the-block-vector) shows it. To run without the LoRA there, connect the model and the CLIP of the checkpoint past `Apply LoRA Block Weight`.
+* Since V1.26, `bypass` of `Make LoRA Block Weight` gives an `LBW_MODEL` without weights: `populated_vector` is empty, and `Apply LoRA Block Weight` returns the model as it is without the LoRA. Up to V1.25 `bypass` does nothing: the node returns the block weights also with `bypass` on, and the last node of [the vectors picture](#the-block-vector) shows it. To run without the LoRA there, connect the model and the CLIP of the checkpoint past `Apply LoRA Block Weight`.
 * Apply an `LBW_MODEL` to a model of the family it was made with.
-* After V1.25, `prev_lbw_model` of `Make LoRA Block Weight` takes an `LBW_MODEL` made before, and the output holds both LoRAs. See [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model).
+* Since V1.26, `prev_lbw_model` of `Make LoRA Block Weight` takes an `LBW_MODEL` made before, and the output holds both LoRAs. See [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model).
 
 ## Save and Load LoRA Block Weight
 
-`Save LoRA Block Weight` (`SaveLBW //Inspire`) writes an `LBW_MODEL` to a file, and `Load LoRA Block Weight` (`LoadLBW //Inspire`) reads it back. Both work after V1.25. In V1.25, saving failed for every LoRA, and a loaded file applied nothing.
+`Save LoRA Block Weight` (`SaveLBW //Inspire`) writes an `LBW_MODEL` to a file, and `Load LoRA Block Weight` (`LoadLBW //Inspire`) reads it back. Both work since V1.26. In V1.25, saving failed for every LoRA, and a loaded file applied nothing.
 
 [![Save LoRA Block Weight writes the block weights of Make LoRA Block Weight](../workflow/save-lbw.png)](../workflow/save-lbw.png)
 
@@ -530,7 +530,7 @@ After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`,
 * Unless ComfyUI runs with `--disable-metadata`, the file also holds the workflow that saved it.
 * A weight that ComfyUI applies through a function, such as the scale and shift of an SD3 or FLUX modulation in a diffusers LoRA, cannot be written. Save then stops with a message that names the weight.
 * `Load LoRA Block Weight` lists the files of `models/lbw_models`. After a save, press `R` on the canvas to see the new file.
-* After V1.25 a file can hold several LoRAs. See [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model).
+* Since V1.26 a file can hold several LoRAs. See [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model).
 
 [![The block weights loaded from the file](../workflow/save-load-lbw.png)](../workflow/save-load-lbw.png)
 
@@ -541,7 +541,7 @@ After V1.25, each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`,
 
 ## Several LoRAs in one LBW_MODEL
 
-After V1.25 an `LBW_MODEL` can hold several LoRAs, each with its own block weights. `Make LoRA Block Weight` and `Load LoRA Block Weight` have an optional input `prev_lbw_model`: the LoRA of the node goes on the `LBW_MODEL` that comes in there, and the output holds both. Up to V1.25 an `LBW_MODEL` holds one LoRA.
+Since V1.26 an `LBW_MODEL` can hold several LoRAs, each with its own block weights. `Make LoRA Block Weight` and `Load LoRA Block Weight` have an optional input `prev_lbw_model`: the LoRA of the node goes on the `LBW_MODEL` that comes in there, and the output holds both. Up to V1.25 an `LBW_MODEL` holds one LoRA.
 
 [![Two Make LoRA Block Weight nodes in a chain, one Apply and one Save](../workflow/lbw-make-into-make.png)](../workflow/lbw-make-into-make.png)
 
@@ -565,7 +565,7 @@ After V1.25 an `LBW_MODEL` can hold several LoRAs, each with its own block weigh
 
 ## Several LoRAs in one file
 
-After V1.25, one `.lbw.safetensors` file holds a stack of LoRAs with their block weights and gives back exactly what was saved: see [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model). There are two other ways to keep a stack. The whole stack can be saved as one ordinary LoRA file, which the core node `Extract and Save Lora` writes and `Load LoRA (Model and CLIP)` reads without the Inspire Pack, and which is close to the stack but not the same. And up to V1.25, where an `LBW_MODEL` and its file hold one LoRA, each LoRA is saved to a `.lbw.safetensors` file of its own.
+Since V1.26, one `.lbw.safetensors` file holds a stack of LoRAs with their block weights and gives back exactly what was saved: see [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model). There are two other ways to keep a stack. The whole stack can be saved as one ordinary LoRA file, which the core node `Extract and Save Lora` writes and `Load LoRA (Model and CLIP)` reads without the Inspire Pack, and which is close to the stack but not the same. And up to V1.25, where an `LBW_MODEL` and its file hold one LoRA, each LoRA is saved to a `.lbw.safetensors` file of its own.
 
 [![Two LoRAs with block weights saved as one LoRA](../workflow/merge-loras-extract-save.png)](../workflow/merge-loras-extract-save.png)
 
@@ -589,11 +589,11 @@ For the same pixels as the stack up to V1.25, save each LoRA on its own:
 * One `Make LoRA Block Weight` and one `Save LoRA Block Weight` for each LoRA write `chun_li_xl_00001_.lbw.safetensors` and `dva_xl_00001_.lbw.safetensors`.
 * One `Load LoRA Block Weight` and one `Apply LoRA Block Weight` for each file, chained model to model and CLIP to CLIP, in the order of the stack.
 * The preview has the same pixels as the preview of the stack.
-* Up to V1.25 there is no node that joins two `LBW_MODEL`s into one. After V1.25, `prev_lbw_model` and `Stack LoRA Block Weight` do, and one file holds the stack.
+* Up to V1.25 there is no node that joins two `LBW_MODEL`s into one. Since V1.26, `prev_lbw_model` and `Stack LoRA Block Weight` do, and one file holds the stack.
 
 ## Create Hook LoRA Block Weight
 
-`Create Hook LoRA Block Weight` (`CreateHookLBW //Inspire`) turns an `LBW_MODEL` into `HOOKS` for the hook nodes of ComfyUI, such as `Set CLIP Hooks`, `Cond Set Props` and `Set Hook Keyframes`. The hooks apply the LoRA only to the prompts that carry them. The node is new after V1.25.
+`Create Hook LoRA Block Weight` (`CreateHookLBW //Inspire`) turns an `LBW_MODEL` into `HOOKS` for the hook nodes of ComfyUI, such as `Set CLIP Hooks`, `Cond Set Props` and `Set Hook Keyframes`. The hooks apply the LoRA only to the prompts that carry them. The node is new in V1.26.
 
 [![One model, sampled with the plain prompts and with the prompts that carry the hooks](../workflow/hook-lbw.png)](../workflow/hook-lbw.png)
 

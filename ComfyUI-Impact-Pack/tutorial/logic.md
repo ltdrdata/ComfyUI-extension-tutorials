@@ -18,7 +18,7 @@ These nodes hold values, compare them and choose with the result: which value go
 
 ### ImpactInt on the select of a switch
 
-After V9.4, an `ImpactInt` that is linked to the `select` of a switch takes the range of that `select`. One `ImpactInt` can then set several switches together without naming an input that a switch does not have.
+Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the range of that `select`. One `ImpactInt` can then set several switches together without naming an input that a switch does not have.
 
 * It holds for `Switch (Any)`, the legacy switches and `Inversed Switch (Any)`. The range goes from 1 to the number of linked inputs, or of linked outputs for `Inversed Switch (Any)`.
 * A new `ImpactInt` holds 0. When you link it to `select` it becomes 1, and a number above the range comes down to its top.
@@ -131,7 +131,7 @@ After V9.4, an `ImpactInt` that is linked to the `select` of a switch takes the 
 
 * Both switches take the same text at `input1`. The first selects `input1` and gives the text, so `bool` is true. The bar stands after its `input1`.
 * The second selects `input2`, which has no link. It gives `None`, so `bool` is false. Its `select` comes from a link, so the fainter bar after `input2` shows what the last run took.
-* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link can name an input without a link. Here the `ImpactInt` holds 2, a number that the workflow was saved with. After V9.4 an `ImpactInt` on `select` no longer takes a typed 2 here, see [ImpactInt on the select of a switch](#impactint-on-the-select-of-a-switch): to build this by hand, link the core `Int` node.
+* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link can name an input without a link. Here the `ImpactInt` holds 2, a number that the workflow was saved with. Since V9.5 an `ImpactInt` on `select` no longer takes a typed 2 here, see [ImpactInt on the select of a switch](#impactint-on-the-select-of-a-switch): to build this by hand, link the core `Int` node.
 
 ### SEGS isn't Empty
 
@@ -147,7 +147,7 @@ After V9.4, an `ImpactInt` that is linked to the `select` of a switch takes the 
 
 ### MASK isn't Empty
 
-After V9.4, `MASK isn't Empty` (`ImpactIsNotEmptyMask`) is true when the mask has at least one pixel that is not 0, and false for a black mask. Give it a mask to skip the work on a picture where nothing is masked.
+Since V9.5, `MASK isn't Empty` (`ImpactIsNotEmptyMask`) is true when the mask has at least one pixel that is not 0, and false for a black mask. Give it a mask to skip the work on a picture where nothing is masked.
 
 * A mask batch is true when any mask of the batch has such a pixel.
 * A faint pixel counts too. To count faint values as black, put [ToBinaryMask](masks.md#tobinarymask) before it.
@@ -185,10 +185,10 @@ The workflow below inpaints the area that is painted in the mask editor of `Load
 
 * `Switch (Any)` passes on one of its inputs, and `Inversed Switch (Any)` sends its input to one of its outputs. [Switch (Any) / InversedSwitch (Any)](switch.md) explains them and `sel_mode`.
 * `Switch (Any)` has two more outputs. `selected_label` gives the label of the selected input slot, and `selected_index` gives the value of `select`.
-* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. After V9.4, `Inversed Switch (Any)` has it before the label of the output that it sends to.
+* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. Since V9.5, `Inversed Switch (Any)` has it before the label of the output that it sends to.
 * When `select` has a link, the number is known only when the switch runs. Before the first run, no input has the bar. After a run, a fainter bar and band show the input that this run took. The next run can take another input.
 * A collapsed switch shows no bar. Zoomed far out, where the canvas hides the labels, the bar is hidden too.
-* After V9.4, a node that is linked to a switch can select itself there with a button of the selection toolbox. See [Select a branch from one of its nodes](switch.md#select-a-branch-from-one-of-its-nodes).
+* Since V9.5, a node that is linked to a switch can select itself there with a button of the selection toolbox. See [Select a branch from one of its nodes](switch.md#select-a-branch-from-one-of-its-nodes).
 * With **Settings** > **Impact Pack** > **Switch (Any)** > **Name inputs after the connected node** on, a link to an input without a label labels that input `<number> - <title of the linked node>`, such as `2 - landscape: 768 x 512` in the picture below. `selected_label` gives that label. The setting is off by default.
 * The setting never changes a label that you typed, and loading a workflow changes no label. When you remove a link in the middle, the labels of the inputs below it take their new numbers.
 
@@ -223,7 +223,7 @@ The workflow below inpaints the area that is painted in the mask editor of `Load
 
 [![The page marks a Switch (Any) that returned None](../workflow/logic-switch-none.png)](../workflow/logic-switch-none.png)
 
-* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link. The workflow was saved with that 3. After V9.4 an `ImpactInt` on `select` no longer takes a typed 3 here: to build this by hand, link the core `Int` node.
+* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link. The workflow was saved with that 3. Since V9.5 an `ImpactInt` on `select` no longer takes a typed 3 here: to build this by hand, link the core `Int` node.
 * The switch returns `None`, and `Invert Image Colors` fails on it. The page marks the switch with the reason.
 * The fainter bar after `input3` shows that the run took `input3`, the input without a link.
 * Turn the Nodes 2.0 setting on before you run the picture.

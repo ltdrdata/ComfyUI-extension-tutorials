@@ -166,7 +166,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 ### Random Generator for List
 
 * `random_value` can go to `seed` of a sampler, to give each item a random seed.
-* After V1.25 `seed` sets the values: the same `seed` gives the same values in every run and in every node. The item at place n gets the value of `seed` + n, so `seed` 8 gives the values of `seed` 7 moved by one item. Up to V1.25 `seed` does not change the values: each run of the node gives other values, also with the same `seed`, and two nodes with the same `seed` give different values.
+* Since V1.26 `seed` sets the values: the same `seed` gives the same values in every run and in every node. The item at place n gets the value of `seed` + n, so `seed` 8 gives the values of `seed` 7 moved by one item. Up to V1.25 `seed` does not change the values: each run of the node gives other values, also with the same `seed`, and two nodes with the same `seed` give different values.
 * A run in which nothing before the node changed does not run it again, and the values stay.
 * Up to V1.25, for seeds that you can repeat, use `List Counter (Inspire)` and set the first seed with `base_value`, or keep the seed in the file name, as in the [first workflow of this section](#list-counter-and-random-generator-for-list).
 
