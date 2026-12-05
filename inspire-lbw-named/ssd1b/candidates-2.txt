@@ -1,0 +1,9 @@
+SDXL/person/2b_nier_automata.safetensors	2b, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/ahri_sdxl_lowlearningrate-000024.safetensors	ahri, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/MIAOKA_JINX_1.0_SDXL.safetensors	jinx, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/dark_magician_girl_xl_v4.safetensors	dark magician girl, a girl standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/RoboCop 1987.safetensors	robocop 1987 person standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/chun-li_xl_v1.safetensors	chun-li, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/d.va_xl_v1.safetensors	d.va, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/Elsa_XL.safetensors	elsa of arendelle, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer
+SDXL/person/Majin_Vegeta_XL.safetensors	majin face, majin body, a man standing on a pier at dusk, a lighthouse and fishing boats behind, looking at the viewer

@@ -1,0 +1,146 @@
+{
+ "about": "HiDream-O1 Image (fp8 checkpoint), character LoRA SamusAran_HiDreamO1_c1-st2000 (Samus Aran). Seed 123, 40 steps, dpmpp_2m_sde_gpu normal, cfg 5, noise scale 8, 1024x1024.",
+ "positive": "s4mus, a woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+ "negative": "",
+ "expected": 20,
+ "00-cold": {
+  "what": "the first picture after loading the model",
+  "block_vector": "first:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "139610e62d80d24e",
+  "sampler ran": true
+ },
+ "00-none": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "c346b879b75c6ef7",
+  "sampler ran": true
+ },
+ "01-line": {
+  "what": "whole LoRA",
+  "block_vector": "%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "139610e62d80d24e",
+  "sampler ran": true
+ },
+ "01-vector": {
+  "what": "whole LoRA",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "139610e62d80d24e",
+  "sampler ran": true
+ },
+ "02-line": {
+  "what": "LoRA off",
+  "block_vector": "%default=0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "c346b879b75c6ef7",
+  "sampler ran": true
+ },
+ "02-vector": {
+  "what": "LoRA off",
+  "block_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "c346b879b75c6ef7",
+  "sampler ran": true
+ },
+ "03-line": {
+  "what": "front half of the model",
+  "block_vector": "%default=0, base=1, all1of2=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "54759ab9b9034d78",
+  "sampler ran": true
+ },
+ "03-vector": {
+  "what": "front half of the model",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "54759ab9b9034d78",
+  "sampler ran": true
+ },
+ "04-line": {
+  "what": "back half of the model",
+  "block_vector": "%default=0, base=1, all2of2=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "08acd8cfa7e74b1b",
+  "sampler ran": true
+ },
+ "04-vector": {
+  "what": "back half of the model",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "08acd8cfa7e74b1b",
+  "sampler ran": true
+ },
+ "05-line": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "ALL-BACK-HALF",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "08acd8cfa7e74b1b",
+  "sampler ran": true
+ },
+ "05-vector": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "08acd8cfa7e74b1b",
+  "sampler ran": true
+ },
+ "06-line": {
+  "what": "weaker toward the end",
+  "block_vector": "%all=~[1,0.5,0]",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "cab12b0d66254564",
+  "sampler ran": true
+ },
+ "06-vector": {
+  "what": "weaker toward the end",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "cab12b0d66254564",
+  "sampler ran": true
+ },
+ "07-line": {
+  "what": "first third",
+  "block_vector": "%default=0, base=1, single1of3=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "162f9bf060274eb8",
+  "sampler ran": true
+ },
+ "07-vector": {
+  "what": "first third",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "162f9bf060274eb8",
+  "sampler ran": true
+ },
+ "08-line": {
+  "what": "middle third",
+  "block_vector": "%default=0, base=1, all2of3=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "af402e0f5f3e4988",
+  "sampler ran": true
+ },
+ "08-vector": {
+  "what": "middle third",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "af402e0f5f3e4988",
+  "sampler ran": true
+ },
+ "09-line": {
+  "what": "feed-forward off",
+  "block_vector": "%all.ff=0",
+  "populated_vector": "1,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0",
+  "pixels sha256": "167faf1770400900",
+  "sampler ran": true
+ },
+ "09-vector": {
+  "what": "feed-forward off",
+  "block_vector": "1,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0",
+  "populated_vector": "1,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0,1 1 1 1 0 0 0",
+  "pixels sha256": "167faf1770400900",
+  "sampler ran": true
+ }
+}

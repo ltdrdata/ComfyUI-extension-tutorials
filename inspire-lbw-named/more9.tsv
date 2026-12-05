@@ -1,0 +1,2 @@
+Qwen-Image 2512	model	unsloth/Qwen-Image-2512-GGUF	qwen-image-2512-Q3_K_M.gguf	unet/Qwen-Image-2512/qwen-image-2512-Q3_K_M.gguf	9012955680	3c9d3d83e0cd5729ef10e75cf1be9168d3565f855881b8697e07eeaf55d4f2d2
+HiDream I1 dev	model	city96/HiDream-I1-Dev-gguf	hidream-i1-dev-Q4_0.gguf	unet/HiDream-I1/hidream-i1-dev-Q4_0.gguf	10655712960	8a6364d93715f2ddd50989282860c18d51bd15b4097675fa3abed4844f4b6252

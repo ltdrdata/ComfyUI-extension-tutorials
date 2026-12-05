@@ -1,0 +1,58 @@
+{
+ "again-core-0": {
+  "what": "whole LoRA through Load LoRA of the core, the node bypassed",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-core-1": {
+  "what": "whole LoRA through Load LoRA of the core, the node bypassed",
+  "block_vector": "(the node bypassed) ",
+  "populated_vector": "",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-core-2": {
+  "what": "whole LoRA through Load LoRA of the core, the node bypassed",
+  "block_vector": "(the node bypassed)  ",
+  "populated_vector": "",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-node-0": {
+  "what": "whole LoRA through the node",
+  "block_vector": "run0:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-node-1": {
+  "what": "whole LoRA through the node",
+  "block_vector": "run1:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-node-2": {
+  "what": "whole LoRA through the node",
+  "block_vector": "run2:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5732bb526d52b887",
+  "sampler ran": true
+ },
+ "again-none-0": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)     ",
+  "populated_vector": "",
+  "pixels sha256": "ab59d376002e7140",
+  "sampler ran": true
+ },
+ "again-none-1": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)      ",
+  "populated_vector": "",
+  "pixels sha256": "ab59d376002e7140",
+  "sampler ran": true
+ }
+}

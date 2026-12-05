@@ -1,0 +1,188 @@
+{
+ "about": "ACE-Step 1.5 XL SFT, a model of sound, style LoRA ACE-step_1.5_XL_Ph0NK (phonk music). 20 seconds. Seed 123, 50 steps, euler simple, cfg 7, shift 3. The picture of a sound is its spectrogram, low notes at the bottom, with the hash of its samples in the last rows: two pictures are the same exactly when the sounds are.",
+ "positive": "instrumental, drums, bass, synthesizer",
+ "negative": "(the positive prompt, zeroed)",
+ "expected": 22,
+ "00-cold": {
+  "what": "the first picture after loading the model",
+  "block_vector": "first:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "a090e2791c7ae572",
+  "sampler ran": true
+ },
+ "00-none": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "fe2cc3f54f0a3d2b",
+  "sampler ran": true
+ },
+ "01-line": {
+  "what": "whole LoRA",
+  "block_vector": "%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "2e6b16475ec90cc4",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00124,
+  "same sound as its vector": true
+ },
+ "01-vector": {
+  "what": "whole LoRA",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5ee6f2002cbe7c72",
+  "sampler ran": true
+ },
+ "02-line": {
+  "what": "LoRA off",
+  "block_vector": "%default=0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "4ea0eca8436606c0",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00112,
+  "same sound as its vector": true
+ },
+ "02-vector": {
+  "what": "LoRA off",
+  "block_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "7e2481948020e279",
+  "sampler ran": true
+ },
+ "03-line": {
+  "what": "front half of the model",
+  "block_vector": "%default=0, base=1, all1of2=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "fbf3e0e486231261",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00151,
+  "same sound as its vector": true
+ },
+ "03-vector": {
+  "what": "front half of the model",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "6ed8e4aff5d31a52",
+  "sampler ran": true
+ },
+ "04-line": {
+  "what": "back half of the model",
+  "block_vector": "%default=0, base=1, all2of2=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "cd5723c4d6906168",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00109,
+  "same sound as its vector": true
+ },
+ "04-vector": {
+  "what": "back half of the model",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "6bf6cd0942d147ed",
+  "sampler ran": true
+ },
+ "05-line": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "ALL-BACK-HALF",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "3cf3e9917f3acc33",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00108,
+  "same sound as its vector": true
+ },
+ "05-vector": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "15bba9e9c728aeff",
+  "sampler ran": true
+ },
+ "06-line": {
+  "what": "weaker toward the end",
+  "block_vector": "%all=~[1,0.5,0]",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "4c4d5494569d18c4",
+  "sampler ran": true,
+  "sound difference from its vector": 0.0008,
+  "same sound as its vector": true
+ },
+ "06-vector": {
+  "what": "weaker toward the end",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "0c3cd2b172568870",
+  "sampler ran": true
+ },
+ "07-line": {
+  "what": "middle third",
+  "block_vector": "%default=0, base=1, all2of3=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "0c20c0d1f6cc8780",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00085,
+  "same sound as its vector": true
+ },
+ "07-vector": {
+  "what": "middle third",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2d84ea0d02c2dd68",
+  "sampler ran": true
+ },
+ "08-line": {
+  "what": "cross attention off",
+  "block_vector": "%all.cross=0",
+  "populated_vector": "1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1",
+  "pixels sha256": "07e293643392f5f5",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00091,
+  "same sound as its vector": true
+ },
+ "08-vector": {
+  "what": "cross attention off",
+  "block_vector": "1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1",
+  "populated_vector": "1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1,1 1 1 1 0 0 0 0 1 1 1",
+  "pixels sha256": "03e4f219de771a2c",
+  "sampler ran": true
+ },
+ "09-line": {
+  "what": "self attention off",
+  "block_vector": "%all.self=0",
+  "populated_vector": "1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1",
+  "pixels sha256": "973a099bdb353c8c",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00139,
+  "same sound as its vector": true
+ },
+ "09-vector": {
+  "what": "self attention off",
+  "block_vector": "1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1",
+  "populated_vector": "1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1,0 0 0 0 1 1 1 1 1 1 1",
+  "pixels sha256": "6c08514318963755",
+  "sampler ran": true
+ },
+ "10-line": {
+  "what": "feed-forward off",
+  "block_vector": "%all.ff=0",
+  "populated_vector": "1,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0",
+  "pixels sha256": "3e67aedf2209f4f4",
+  "sampler ran": true,
+  "sound difference from its vector": 0.00099,
+  "same sound as its vector": true
+ },
+ "10-vector": {
+  "what": "feed-forward off",
+  "block_vector": "1,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0",
+  "populated_vector": "1,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0,1 1 1 1 1 1 1 1 0 0 0",
+  "pixels sha256": "49ba681fa3ab112c",
+  "sampler ran": true
+ },
+ "sound": {
+  "same below": 0.01,
+  "largest difference of a line from its own vector": 0.00151,
+  "the node bypassed against the LoRA off line": 0.00112,
+  "the first sound after loading against the same line again": 0.00124,
+  "whole LoRA against the node bypassed": 1.34205,
+  "smallest difference between two lines with different vectors": 0.88273
+ }
+}

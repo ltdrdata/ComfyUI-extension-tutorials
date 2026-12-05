@@ -1,0 +1,44 @@
+{
+ "probe-00": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A photograph of a man standing on a pier at dusk, a lighthouse and fishing boats behind.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A man standing on the pier, looking at the camera.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "c14377d4312c693a",
+  "sampler ran": true
+ },
+ "probe-01": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A photograph of a man standing on a pier at dusk, a lighthouse and fishing boats behind.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A man standing on the pier.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "a8337e989dc9bafa",
+  "sampler ran": true
+ },
+ "probe-02": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"An illustration of a man standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A man standing on the pier, seen from the waist up, looking at the viewer.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "8f80a19a0962ada8",
+  "sampler ran": true
+ },
+ "probe-03": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A photograph of a clown standing on a pier at dusk, a lighthouse and fishing boats behind.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A clown standing on the pier, looking at the camera.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "b62148cb4e1d5807",
+  "sampler ran": true
+ },
+ "probe-04": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A wide photograph of a pier at dusk with a man standing in the middle distance, a lighthouse and fishing boats behind.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[350,400,850,600],\"desc\":\"A man standing on the pier, full figure, small in the frame.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "c8d77d99af9d4927",
+  "sampler ran": true
+ },
+ "probe-05": {
+  "what": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A photograph of a man standing on a pier at dusk, a lighthouse and fishing boats behind, upper body.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A man standing on the pier, upper body.\"}]}}",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "c40caecba1f1c5ba",
+  "sampler ran": true
+ }
+}

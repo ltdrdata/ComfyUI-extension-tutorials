@@ -1,0 +1,146 @@
+{
+ "about": "FLUX.2 Klein 9B (GGUF Q8_0), character LoRA Gwen_Stacy-klein-9B (Gwen Stacy of Spider-Verse). Seed 123, 4 steps, euler, Flux2Scheduler, cfg 1, 1024x1024.",
+ "positive": "Gwen Stacy, a young woman standing on a pier at dusk, a lighthouse and fishing boats behind, upper body, looking at the viewer",
+ "negative": "(the positive prompt, zeroed)",
+ "expected": 20,
+ "00-cold": {
+  "what": "the first picture after loading the model",
+  "block_vector": "first:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5a22cf03f46de82b",
+  "sampler ran": true
+ },
+ "00-none": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "2bef26f530837f25",
+  "sampler ran": true
+ },
+ "01-line": {
+  "what": "whole LoRA",
+  "block_vector": "%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5a22cf03f46de82b",
+  "sampler ran": true
+ },
+ "01-vector": {
+  "what": "whole LoRA",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "5a22cf03f46de82b",
+  "sampler ran": true
+ },
+ "02-line": {
+  "what": "LoRA off",
+  "block_vector": "%default=0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2bef26f530837f25",
+  "sampler ran": true
+ },
+ "02-vector": {
+  "what": "LoRA off",
+  "block_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "2bef26f530837f25",
+  "sampler ran": true
+ },
+ "03-line": {
+  "what": "front half of the model",
+  "block_vector": "%default=0, base=1, all1of2=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "1de2e0e3dfb8b281",
+  "sampler ran": true
+ },
+ "03-vector": {
+  "what": "front half of the model",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "1de2e0e3dfb8b281",
+  "sampler ran": true
+ },
+ "04-line": {
+  "what": "back half of the model",
+  "block_vector": "%default=0, base=1, all2of2=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b68d1c833416c2c6",
+  "sampler ran": true
+ },
+ "04-vector": {
+  "what": "back half of the model",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b68d1c833416c2c6",
+  "sampler ran": true
+ },
+ "05-line": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "ALL-BACK-HALF",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b68d1c833416c2c6",
+  "sampler ran": true
+ },
+ "05-vector": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b68d1c833416c2c6",
+  "sampler ran": true
+ },
+ "06-line": {
+  "what": "weaker toward the end",
+  "block_vector": "%all=~[1,0.5,0]",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "74d8484b5d3c8b65",
+  "sampler ran": true
+ },
+ "06-vector": {
+  "what": "weaker toward the end",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "74d8484b5d3c8b65",
+  "sampler ran": true
+ },
+ "07-line": {
+  "what": "two-stream blocks only",
+  "block_vector": "%default=0, base=1, double=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "dba3a9036aa946f4",
+  "sampler ran": true
+ },
+ "07-vector": {
+  "what": "two-stream blocks only",
+  "block_vector": "1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "dba3a9036aa946f4",
+  "sampler ran": true
+ },
+ "08-line": {
+  "what": "one-stream blocks only: the preset SINGLE-ALL",
+  "block_vector": "SINGLE-ALL",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b9b16c450a2a1918",
+  "sampler ran": true
+ },
+ "08-vector": {
+  "what": "one-stream blocks only: the preset SINGLE-ALL",
+  "block_vector": "1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "b9b16c450a2a1918",
+  "sampler ran": true
+ },
+ "09-line": {
+  "what": "text side of the two-stream blocks off",
+  "block_vector": "%double.text=0",
+  "populated_vector": "1,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "504b2179de157e4d",
+  "sampler ran": true
+ },
+ "09-vector": {
+  "what": "text side of the two-stream blocks off",
+  "block_vector": "1,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1 1 1 1 0 0 0 0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "504b2179de157e4d",
+  "sampler ran": true
+ }
+}

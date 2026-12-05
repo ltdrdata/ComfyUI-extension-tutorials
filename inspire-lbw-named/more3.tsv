@@ -1,0 +1,8 @@
+SD3.5 large	lora	prithivMLmods/SD3.5-Large-Anime-LoRA	SD3.5-Large-Anime-LoRA.safetensors	loras/SD3.5-Large/SD3.5-Large-Anime-LoRA.safetensors	269734722	0c11b3038a6c702b5cbb65bbf4268096d611c6f805a5b3c3101d1e6ff4c33e22
+AuraFlow	lora	p1atdev/auraflow-v0.3-pvc-style-lora	aura-pvc-2-_00010e_074520s.safetensors	loras/AuraFlow/aura-pvc-2-_00010e_074520s.safetensors	71664072	4f9386e5c62ce4100ce3b9dba3dedd9bd9e778fef83b9310bf2c75cafdda2b05
+FLUX.2 Klein 9B	lora	DeverStyle/Flux.2-Klein-Loras	dever_arcane_f2k_9b (arcane_visual_style).safetensors	loras/FLUX2-Klein-9B/dever_arcane_f2k_9b (arcane_visual_style).safetensors	82866728	18c7c42859ddef8913244823858207c6eb1600c2fb7d9180841e8cd39fcec9fc
+HiDream I1	lora	KristjanRRR/HiDream-I1-Full-ink-drawing-lora-3	checkpoint-1500/pytorch_lora_weights.safetensors	loras/HiDream-I1/pytorch_lora_weights.safetensors	31510456	adaef9b9ff723692d8b9a3c835d0f561236d7fb40db7343f60b8cb24ddd7873b
+Hunyuan Video	lora	trojblue/HunyuanVideo-lora-PixelArt	hyv_pixelart_e12.safetensors	loras/HunyuanVideo/hyv_pixelart_e12.safetensors	322519480	eae6759e1742cffe820891d377bd4ab0c0ab4f47990786ea02dffa5b9b13981f
+FLUX.3 Klein	lora	akhaliq/flux-3-image-klein-angles-lora	checkpoint-2000/pytorch_lora_weights.safetensors	loras/FLUX3-Klein/pytorch_lora_weights.safetensors	80386192	5c7439cc2ff672206297d1f0ae95222817dc2a8d153d109b2a65d51e109c4b76
+Mochi	lora	lucataco/mochi-lora-vhs	pytorch_lora_weights.safetensors	loras/Mochi/pytorch_lora_weights.safetensors	76072152	f95d73e376472ff00aeb3b4bcabf63ce1b9c7715775f666c79e4d7f7b5e7dd7c
+FLUX.2 dev	lora	pdurasie/es_cyo_flux_2_dev_edit_lora	flux_2_dev_lora_comfy.safetensors	loras/FLUX2-dev/flux_2_dev_lora_comfy.safetensors	332548624	a00cafc0efa31f82aea799cfe28212af619ce32f659e7d8fc8b99e2d0070624b

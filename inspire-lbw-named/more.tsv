@@ -1,0 +1,8 @@
+MageFlow	vae	Comfy-Org/Mage-Flow	vae/mage_flow_vae_bf16.safetensors	vae/Mage-Flow/mage_flow_vae_bf16.safetensors	345053056	34e076dc1e8a15321e1e07be5111d59cf16dd10b804b7c7e20b4de29013427e0
+Wan 2.2 TI2V-5B	vae	QuantStack/Wan2.2-TI2V-5B-GGUF	VAE/Wan2.2_VAE.safetensors	vae/Wan2.2/Wan2.2_VAE.safetensors	1409400960	e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156
+Qwen-Image 2.1	vae	Comfy-Org/Qwen-Image-2.1	vae/qwen_image_2.1_vae_bf16.safetensors	vae/Qwen-Image-2.1/qwen_image_2.1_vae_bf16.safetensors	675509688	bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9
+MOSS Image	model	Comfy-Org/MOSS-Image	diffusion_models/moss_image_sft_int8_convrot.safetensors	diffusion_models/MOSS-Image-int8/moss_image_sft_int8_convrot.safetensors	5413698958	b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f
+MOSS Image	text encoder	Comfy-Org/MOSS-Image	text_encoders/qwen3.5_9b_w4a8_gptq.safetensors	text_encoders/MOSS-Image/qwen3.5_9b_w4a8_gptq.safetensors	7343591088	4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c
+ERNIE Image	text encoder	Comfy-Org/ERNIE-Image	text_encoders/ministral-3-3b.safetensors	text_encoders/ERNIE-Image/ministral-3-3b.safetensors	7717637511	49a750a128863854eac7d85e1a277a7b44bf6ec3646405b84686dfeeca3708ca
+Boogu, Ideogram 4.0, Qwen-Image 2.1	text encoder	Comfy-Org/Boogu-Image	text_encoders/qwen3vl_8b_fp8_scaled.safetensors	text_encoders/qwen3vl_8b/qwen3vl_8b_fp8_scaled.safetensors	10588637512	4ba424cf62e51392e4d1a39933e803706f4e823c1065f36aaf149c6453f66bcd
+Krea 2	model	Comfy-Org/Krea-2	diffusion_models/krea2_turbo_fp8_scaled.safetensors	diffusion_models/Krea-2-fp8/krea2_turbo_fp8_scaled.safetensors	13141730784	eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1

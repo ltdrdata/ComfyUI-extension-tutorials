@@ -1,0 +1,125 @@
+{
+ "sd15": {
+  "title": "SD1.5 (UNet)"
+ },
+ "sdxl": {
+  "title": "SDXL (UNet)"
+ },
+ "ssd1b": {
+  "title": "SSD-1B (UNet, 줄인 SDXL)",
+  "note": "SSD-1B용 캐릭터 LoRA는 없어 SDXL용 LoRA를 씀. 줄인 SDXL이라 SDXL LoRA가 약하게만 먹음: SDXL 캐릭터 LoRA 21가지 조합을 그려 본 것 중 캐릭터가 가장 잘 드러난 2B를 고름(candidates-1, candidates-2 폴더)"
+ },
+ "sd3": {
+  "title": "SD3 medium (두 흐름)",
+  "note": "SD3 medium용 캐릭터 LoRA는 찾지 못함. yarn art style LoRA를 씀"
+ },
+ "sd35": {
+  "title": "SD3.5 large (두 흐름, GGUF)",
+  "note": "SD3.5 large용 캐릭터 LoRA는 찾지 못함. anime style LoRA를 씀"
+ },
+ "auraflow": {
+  "title": "AuraFlow v0.3 (두 흐름 + 한 흐름)",
+  "note": "AuraFlow v0.3용 캐릭터 LoRA는 없음(Civitai에 이 모델용 LoRA가 모두 3개). PVC style LoRA를 쓰고 얼굴 확대샷으로 그림. 프롬프트의 pvc figure는 이 LoRA의 trigger word이고, 빼면 LoRA가 드러나지 않음(파일럿)"
+ },
+ "flux1": {
+  "title": "FLUX.1 dev (두 흐름 + 한 흐름, GGUF)"
+ },
+ "flux2dev": {
+  "title": "FLUX.2 dev (두 흐름 + 한 흐름, GGUF)",
+  "note": "Q3_K_S(15.8GB)는 16GB 카드에서 sampling할 자리가 남지 않아 Q2_K(12.9GB)로 그림. 설치된 GGUF loader가 모델을 통째로 올려서, 이 모델군만 server를 --reserve-vram 3으로 띄움. 한 장에 약 100초라 줄 수는 4개. 해질녘 배경에서는 이 LoRA의 그림이 거의 검게 나와 이 모델군만 낮 배경. 이렇게 일부만 올린 조건에서는 LoRA가 붙은 그림이 늘 재현되지는 않음(again-reserve-vram 폴더: 코어의 Load LoRA로 세 번, 셋이 다름). 지금 보이는 실행은 4줄 모두 자기 벡터와 같은 픽셀"
+ },
+ "klein9b": {
+  "title": "FLUX.2 Klein 9B (두 흐름 + 한 흐름, GGUF)"
+ },
+ "klein4b": {
+  "title": "FLUX.2 Klein 4B (두 흐름 + 한 흐름, GGUF)"
+ },
+ "flux3klein": {
+  "title": "FLUX.3 Klein (한 흐름)",
+  "note": "처음 받은 LoRA는 diffusers 이름이라 ComfyUI가 받지 않음(0 weight). ComfyUI 이름의 LoRA로 바꿈. 이 모델용 캐릭터 LoRA는 찾지 못해 Hammershoi 그림 style LoRA를 씀"
+ },
+ "chroma": {
+  "title": "Chroma1-HD (두 흐름 + 한 흐름, GGUF)"
+ },
+ "hidream": {
+  "title": "HiDream I1 dev (두 흐름 + 한 흐름, GGUF)",
+  "note": "fp8 safetensors(카드보다 큼)로는 LoRA가 붙으면 그림이 매번 달라짐: 코어의 Load LoRA로 세 번 그려도 셋이 다름(again-dynamic-vram 폴더). 그래서 GGUF로 바꿔 그림"
+ },
+ "qwen": {
+  "title": "Qwen-Image 2512 (두 흐름, GGUF)",
+  "note": "fp8 safetensors(카드보다 큼)로는 LoRA가 붙으면 그림이 매번 달라짐: 코어의 Load LoRA로 세 번 그려도 셋이 다름(again-dynamic-vram 폴더). 그래서 GGUF로 바꿔 그림"
+ },
+ "qwen21": {
+  "title": "Qwen-Image 2.1 (한 흐름)",
+  "note": "GGUF는 설치된 ComfyUI-GGUF가 올리지 못함. int8을 받아서 그림"
+ },
+ "zimage": {
+  "title": "Z-Image turbo (한 흐름, GGUF)"
+ },
+ "anima": {
+  "title": "Anima (한 흐름 + cross attention)"
+ },
+ "krea2": {
+  "title": "Krea 2 (한 흐름)",
+  "note": "GGUF는 설치된 ComfyUI-GGUF가 올리지 못함. fp8을 받아서 그림. fp8 모델에 LoRA가 붙으면 이 설치에서 그림이 매번 달라짐: 코어의 Load LoRA로 세 번 그려도 셋이 다름(again-dynamic-vram 폴더). 그래서 9줄 중 5줄만 자기 벡터와 같은 픽셀이고, 다른 4줄의 차이(평균 3~6.5/255)는 같은 모델을 두 번 그린 차이와 같은 크기임"
+ },
+ "moss": {
+  "title": "MOSS Image (한 흐름)",
+  "note": "GGUF는 설치된 ComfyUI-GGUF가 올리지 못함. int8을 받아서 그림"
+ },
+ "ernie": {
+  "title": "ERNIE Image (한 흐름, GGUF)"
+ },
+ "boogu": {
+  "title": "Boogu (두 흐름 + 한 흐름, GGUF)"
+ },
+ "mageflow": {
+  "title": "MageFlow (두 흐름)",
+  "note": "MageFlow용 LoRA는 Civitai에 거의 없음. 이름 없는 캐릭터(The Weevil) LoRA를 씀"
+ },
+ "ideogram4": {
+  "title": "Ideogram 4.0 (한 흐름)",
+  "note": "GGUF는 설치된 ComfyUI-GGUF가 올리지 못함. fp8과 unconditional 모델을 받아서 그림. 프롬프트는 이 모델이 학습된 JSON caption 꼴. 모델에 내장된 filter가 LoRA 없이 일반 글 프롬프트 6개 모두와 \"부두의 남자\" JSON 7개 모두에 \"Image blocked by safety filter\" 그림을 냄(probe-2, probe-3 폴더). \"부두의 광대\" JSON은 그려져서 그것을 씀"
+ },
+ "hidreamo1": {
+  "title": "HiDream-O1 (한 흐름)",
+  "note": "GGUF는 설치된 ComfyUI-GGUF가 올리지 못함. fp8 checkpoint를 받아서 그림. 이 모델용 캐릭터 LoRA는 Civitai에 Samus Aran 하나뿐임(LoRA 5개 중). 의상 낱말 없이는 LoRA가 인물을 바꾸기만 하고 Samus로 알아보기는 어려움(파일럿 두 번)"
+ },
+ "wan14b": {
+  "title": "Wan 2.1 T2V 14B (한 흐름 + cross attention, GGUF, 한 프레임)"
+ },
+ "wan22": {
+  "title": "Wan 2.2 TI2V-5B (한 흐름 + cross attention, GGUF, 한 프레임)"
+ },
+ "hunyuanvideo": {
+  "title": "Hunyuan Video (두 흐름 + 한 흐름, 한 프레임)"
+ },
+ "ltx23": {
+  "title": "LTX-2.3 (한 흐름, 영상과 소리)",
+  "note": "영상과 소리 모델. 한 프레임만 그림. text encoder, projection, VAE 둘, distilled LoRA를 받는 중"
+ },
+ "minimaxh3": {
+  "title": "MiniMax H3 (한 흐름, 영상과 소리)",
+  "note": "영상과 소리 모델. GGUF는 올리지 못해 int8 모델을 받는 중. text encoder(14.6GB), VAE, turbo LoRA도 받는 중"
+ },
+ "lens": {
+  "title": "Lens (두 흐름)",
+  "cannot": "실제 LoRA 파일을 구하지 못함 (Hugging Face에 없음, Civitai는 로그인이 필요). 구조와 줄 대조는 header로 했음"
+ },
+ "others": {
+  "title": "SD2.1, Stable Cascade, Lumina 2, OmniGen2, PixArt-Sigma, LTXV 0.9, Mochi, Cosmos, HunyuanDiT, SVD",
+  "cannot": "실제 LoRA 파일을 구하지 못했거나(Hugging Face에서 찾지 못함) VAE가 없음. 줄 대조는 Civitai header로 한 것이 있음"
+ },
+ "acestep": {
+  "title": "ACE-Step 1.5 XL (소리 모델, 한 흐름 + cross attention)",
+  "note": "그림 자리에는 소리의 spectrogram이 있고, 재생 버튼으로 듣습니다. 이 모델용 LoRA는 모두 음악 style이라 phonk style LoRA를 씀. 프롬프트(tags)에는 phonk라는 말이 없음"
+ },
+ "audio": {
+  "title": "YuE2 (소리 모델)",
+  "cannot": "이 모델용 LoRA를 찾지 못함 (Civitai, Hugging Face)"
+ },
+ "notdetected": {
+  "title": "Kolors, CogVideoX",
+  "cannot": "Kolors는 ComfyUI가 모델로 알아보지 못함. CogVideoX는 받지 않음"
+ }
+}

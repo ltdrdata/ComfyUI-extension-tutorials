@@ -1,0 +1,146 @@
+{
+ "about": "Ideogram 4.0 (fp8, with its unconditional model), character LoRA 4rtcl0wn_id4 (Art the Clown). Seed 123, 20 steps, euler, Ideogram4Scheduler mu 0 std 1.75 (the preset Default of its template), cfg 7 with cfg 3 from 70%, 1024x1024. The prompt is a caption in JSON, as the model is trained.",
+ "positive": "{\"aspect_ratio\":\"1:1\",\"high_level_description\":\"A photograph of a clown standing on a pier at dusk, a lighthouse and fishing boats behind.\",\"compositional_deconstruction\":{\"background\":\"A harbor at dusk with a lighthouse and fishing boats behind the pier.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,250,1000,750],\"desc\":\"A clown standing on the pier, looking at the camera.\"}]}}",
+ "negative": "(the positive prompt, zeroed)",
+ "expected": 20,
+ "00-cold": {
+  "what": "the first picture after loading the model",
+  "block_vector": "first:%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "e7c74a613a8fa724",
+  "sampler ran": true
+ },
+ "00-none": {
+  "what": "LoRA not applied (the node bypassed)",
+  "block_vector": "(the node bypassed)",
+  "populated_vector": "",
+  "pixels sha256": "b62148cb4e1d5807",
+  "sampler ran": true
+ },
+ "01-line": {
+  "what": "whole LoRA",
+  "block_vector": "%default=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "e7c74a613a8fa724",
+  "sampler ran": true
+ },
+ "01-vector": {
+  "what": "whole LoRA",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "e7c74a613a8fa724",
+  "sampler ran": true
+ },
+ "02-line": {
+  "what": "LoRA off",
+  "block_vector": "%default=0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "b62148cb4e1d5807",
+  "sampler ran": true
+ },
+ "02-vector": {
+  "what": "LoRA off",
+  "block_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "b62148cb4e1d5807",
+  "sampler ran": true
+ },
+ "03-line": {
+  "what": "front half of the model",
+  "block_vector": "%default=0, base=1, all1of2=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "a3e4b8ed902a199a",
+  "sampler ran": true
+ },
+ "03-vector": {
+  "what": "front half of the model",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "a3e4b8ed902a199a",
+  "sampler ran": true
+ },
+ "04-line": {
+  "what": "back half of the model",
+  "block_vector": "%default=0, base=1, all2of2=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "25ba1b7fbd1b9f97",
+  "sampler ran": true
+ },
+ "04-vector": {
+  "what": "back half of the model",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "25ba1b7fbd1b9f97",
+  "sampler ran": true
+ },
+ "05-line": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "ALL-BACK-HALF",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "25ba1b7fbd1b9f97",
+  "sampler ran": true
+ },
+ "05-vector": {
+  "what": "the preset ALL-BACK-HALF",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+  "pixels sha256": "25ba1b7fbd1b9f97",
+  "sampler ran": true
+ },
+ "06-line": {
+  "what": "weaker toward the end",
+  "block_vector": "%all=~[1,0.5,0]",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "df0e0c56f9c170ec",
+  "sampler ran": true
+ },
+ "06-vector": {
+  "what": "weaker toward the end",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "df0e0c56f9c170ec",
+  "sampler ran": true
+ },
+ "07-line": {
+  "what": "first third",
+  "block_vector": "%default=0, base=1, single1of3=1",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "18234f9c9bdf1396",
+  "sampler ran": true
+ },
+ "07-vector": {
+  "what": "first third",
+  "block_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "18234f9c9bdf1396",
+  "sampler ran": true
+ },
+ "08-line": {
+  "what": "middle third",
+  "block_vector": "%default=0, base=1, all2of3=1",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "32aed1f912e238c0",
+  "sampler ran": true
+ },
+ "08-vector": {
+  "what": "middle third",
+  "block_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0",
+  "populated_vector": "1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0",
+  "pixels sha256": "32aed1f912e238c0",
+  "sampler ran": true
+ },
+ "09-line": {
+  "what": "feed-forward off",
+  "block_vector": "%all.ff=0",
+  "populated_vector": "1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1",
+  "pixels sha256": "3db91b0e3ce84821",
+  "sampler ran": true
+ },
+ "09-vector": {
+  "what": "feed-forward off",
+  "block_vector": "1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1",
+  "populated_vector": "1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1,1 1 0 0 0 1",
+  "pixels sha256": "3db91b0e3ce84821",
+  "sampler ran": true
+ }
+}
