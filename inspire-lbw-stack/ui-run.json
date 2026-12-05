@@ -1,0 +1,50 @@
+{
+ "journey": "ui_pr.py",
+ "passed": true,
+ "steps": [
+  {
+   "step": "1-apply-after-apply",
+   "observed": {
+    "one Apply for each LoRA": "ee8bb810ca6f2526"
+   }
+  },
+  {
+   "step": "2-make-into-make",
+   "observed": {
+    "Make into Make, one Apply": "ee8bb810ca6f2526"
+   }
+  },
+  {
+   "step": "Save LoRA Block Weight wrote",
+   "observed": "pr-make_00001_.lbw.safetensors"
+  },
+  {
+   "step": "3-saved-file",
+   "observed": {
+    "the saved file, one Apply": "ee8bb810ca6f2526"
+   }
+  },
+  {
+   "step": "4-stack",
+   "observed": {
+    "another LoRA and the same style at 0.6": "40954a75a50f1a87",
+    "the first LoRA and the style": "ee8bb810ca6f2526"
+   }
+  },
+  {
+   "step": "5-stack-reference",
+   "observed": {
+    "another LoRA and the same style at 0.6": "40954a75a50f1a87",
+    "the first LoRA and the style": "ee8bb810ca6f2526"
+   }
+  },
+  {
+   "step": "6-alone",
+   "observed": {
+    "the first LoRA alone": "e3981e8a89c99675",
+    "no LoRA": "f4e87a6358a87668",
+    "the second LoRA alone": "aaad6a066dec3181"
+   }
+  }
+ ]
+}
