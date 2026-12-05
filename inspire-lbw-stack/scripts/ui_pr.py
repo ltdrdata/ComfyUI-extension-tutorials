@@ -3,21 +3,22 @@
   1-apply-after-apply   two LoRAs with block weights as it works without the change: one Apply LoRA Block Weight for each
   2-make-into-make      the second Make LoRA Block Weight takes the first as prev_lbw_model, then one Apply and one Save
   3-saved-file          the file of 2 through Load LoRA Block Weight and one Apply
-  4-stack               one LBW_MODEL in two stacks, with Stack LoRA Block Weight
+  4-stack               one LBW_MODEL (a coat LoRA) in two stacks, with Stack LoRA Block Weight
   5-stack-reference     the two pictures of 4 with one Apply for each LoRA
-  6-alone               no LoRA, and each of the two LoRAs of 1 alone
+  6-for-comparison      no LoRA, each of the two LoRAs of 1 alone, and both without block weights (LoRA Loader twice)
 The pictures of 1, 2 and 3 must hold the same pixels, and each picture of 4 the pixels of its picture in 5.
 The graph of each canvas is written beside its screenshot as the page serializes it.
 """
 import hashlib
 import json
 
-# the character LoRAs on the middle block and OUT03 to OUT05 only: the face and the hair come from them, the clothes from the prompt and the style LoRA
+# the character LoRAs on the middle block and OUT03 to OUT05 only, for the face and the hair; the coat LoRA at half strength there and whole on the other blocks.
+# The base model does not draw the coat from its trigger words alone, so what the coat LoRA adds can be seen
 CHARACTER = ("SD1.5/person/aliceInWonderlandDisney_v10.safetensors", "1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0")
-STYLE = ("SD1.5/style/djzMechaPilot.safetensors", "1,0,0,0,0.5,0.5,1,1,1,1,1,1,1,1,1,1,1")
+STYLE = ("SD1.5/cloth/Plastic raincoat_V1.0.safetensors", "1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,1,1,1,1,1,1")
 OTHER = ("SD1.5/person/ChunLi_v1.safetensors", "1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0")
-ALICE = "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
-CHUNLI = "(best quality:1.2), chunli, 1girl, solo, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+ALICE = "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
+CHUNLI = "(best quality:1.2), chunli, 1girl, solo, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
 PREFIX = "pr-make"
 LEFT = {"1": [0, 0], "3": [0, 190], "2": [0, 400, 300, 110]}
 
@@ -85,11 +86,11 @@ def saved_file(file):
 
 
 def stacks(reference):
-    """One LBW_MODEL (the style) on two others. With `reference` the same two pictures by one Apply for each LoRA."""
+    """One LBW_MODEL (the coat) on two others. With `reference` the same two pictures by one Apply for each LoRA."""
     nodes, layout = base(), dict(LEFT)
     nodes["10"], nodes["11"], nodes["13"] = make(CHARACTER), make(STYLE), make(OTHER)
     layout.update({"10": [360, 0], "11": [360, 400], "13": [360, 800]})
-    for at, y, first, strength, text, title in ((3, 0, "10", 1.0, ALICE, "the first LoRA and the style"), (5, 800, "13", 0.6, CHUNLI, "another LoRA and the same style at 0.6")):
+    for at, y, first, strength, text, title in ((3, 0, "10", 1.0, ALICE, "the character and the coat"), (5, 800, "13", 0.6, CHUNLI, "another character and the same coat at 0.6")):
         if reference:
             nodes[f"{at}8"] = apply(["1", 0], ["1", 1], [first, 0])
             nodes[f"{at}9"] = apply([f"{at}8", 0], [f"{at}8", 1], ["11", 0], strength)
@@ -98,7 +99,7 @@ def stacks(reference):
             nodes[f"{at}9"] = apply(["1", 0], ["1", 1], [f"{at}8", 0])
         layout.update({f"{at}8": [800, y + 60], f"{at}9": [1080, y + 60]})
         branch(nodes, layout, at, 1360, y, [f"{at}9", 0], [f"{at}9", 1], title, text)
-    title = "The same two pictures with one Apply for each LoRA" if reference else "New: Stack LoRA Block Weight puts an LBW_MODEL on another. The LBW_MODEL of the style goes into two stacks, at 1 and at 0.6"
+    title = "The same two pictures with one Apply for each LoRA" if reference else "New: Stack LoRA Block Weight puts an LBW_MODEL on another. The LBW_MODEL of the coat LoRA goes into two stacks, at 1 and at 0.6"
     return nodes, layout, [[title, 340, -80, 2210, 1400]], (-40, -120, 2570, 1340)
 
 
@@ -110,7 +111,11 @@ def alone():
         nodes[f"{at}8"] = apply(["1", 0], ["1", 1], [f"{at}7", 0])
         layout.update({f"{at}7": [360, y], f"{at}8": [800, y]})
         branch(nodes, layout, at, 1360, y, [f"{at}8", 0], [f"{at}8", 1], title)
-    return nodes, layout, [["For the sheet: no LoRA, and each LoRA alone with its block weights", 340, -80, 2210, 1840]], (-40, -120, 2570, 1780)
+    nodes["97"] = {"class_type": "LoraLoader", "inputs": {"model": ["1", 0], "clip": ["1", 1], "lora_name": CHARACTER[0], "strength_model": 1.0, "strength_clip": 1.0}}
+    nodes["98"] = {"class_type": "LoraLoader", "inputs": {"model": ["97", 0], "clip": ["97", 1], "lora_name": STYLE[0], "strength_model": 1.0, "strength_clip": 1.0}}
+    layout.update({"97": [360, 1860], "98": [800, 1860]})
+    branch(nodes, layout, 9, 1360, 1860, ["98", 0], ["98", 1], "both LoRAs without block weights")
+    return nodes, layout, [["For comparison: no LoRA, each LoRA alone with its block weights, and both LoRAs without block weights", 340, -80, 2210, 2460]], (-40, -120, 2570, 2400)
 
 
 def show(ui, proof, name, nodes, layout, groups, box):
@@ -161,7 +166,7 @@ def run(ui, proof):
     (loaded,) = show(ui, proof, "3-saved-file", *saved_file(file)).values()
     stacked = show(ui, proof, "4-stack", *stacks(False))
     applied = show(ui, proof, "5-stack-reference", *stacks(True))
-    single = show(ui, proof, "6-alone", *alone())
+    single = show(ui, proof, "6-for-comparison", *alone())
     assert reference == made == loaded, (reference, made, loaded)
     assert stacked == applied and len(set(stacked.values())) == 2, (stacked, applied)
-    assert len({reference, *single.values()}) == 4, (reference, single)
+    assert len({reference, *single.values()}) == 5, (reference, single)

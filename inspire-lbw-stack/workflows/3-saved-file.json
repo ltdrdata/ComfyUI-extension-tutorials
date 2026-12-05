@@ -1,5 +1,5 @@
 {
- "id": "d687d4bc-8872-45dc-a61b-93bcd83dffd9",
+ "id": "66699e94-9596-43cd-8542-3972f9e889d8",
  "revision": 0,
  "last_node_id": 74,
  "last_link_id": 12,
@@ -584,10 +584,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    ],
    "widgets_values_named": {
-    "text": "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "text": "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    }
   },
   {

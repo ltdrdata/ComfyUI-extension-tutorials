@@ -6,8 +6,8 @@ What every comparison asks: does the one `LBW_MODEL` give what one `Apply LoRA B
 
 | file | what it shows |
 | --- | --- |
-| [workflows/](workflows) | Five workflows as they ran in the page (ComfyUI frontend, Run button), each as a screenshot and as the `.json` the page saves. `scripts/ui_pr.py` made them. |
-| [sheet-example.jpg](sheet-example.jpg) | The pictures of workflows 1, 2 and 3 side by side, with no LoRA and each LoRA alone, and the sha256 of their pixels. |
+| [workflows/](workflows) | Six workflows as they ran in the page (ComfyUI frontend, Run button), each as a screenshot and as the `.json` the page saves. `scripts/ui_pr.py` made them. |
+| [sheet-example.jpg](sheet-example.jpg) | The pictures of workflows 1, 2 and 3 side by side with those of workflow 6: no LoRA, each LoRA alone, and both LoRAs without block weights. The sha256 of the pixels is under each title. |
 | [sheet-stack-example.jpg](sheet-stack-example.jpg) | The pictures of workflows 4 and 5: one `LBW_MODEL` in two stacks, against one Apply for each LoRA. |
 | [ui-run.json](ui-run.json) | What that run read back: the sha256 of the pixels of every preview, and the file `Save LoRA Block Weight` wrote. |
 | [sheet-make-families.jpg](sheet-make-families.jpg) | `prev_lbw_model` on 8 model families: Apply after Apply, Make into Make, that `LBW_MODEL` saved and loaded, and a saved file read by Load on a Make. |
@@ -22,8 +22,9 @@ What every comparison asks: does the one `LBW_MODEL` give what one `Apply LoRA B
 | [1-apply-after-apply](workflows/1-apply-after-apply.png) | Works without the change: two `Make LoRA Block Weight`, one `Apply LoRA Block Weight` for each. |
 | [2-make-into-make](workflows/2-make-into-make.png) | The second Make takes the first as `prev_lbw_model`. One Apply, and one `Save LoRA Block Weight`. |
 | [3-saved-file](workflows/3-saved-file.png) | The file of workflow 2 through `Load LoRA Block Weight` and one Apply. The LoRA files are not read. |
-| [4-stack](workflows/4-stack.png) | `Stack LoRA Block Weight`: the `LBW_MODEL` of a style LoRA goes on two others, at strength 1 and at 0.6. |
+| [4-stack](workflows/4-stack.png) | `Stack LoRA Block Weight`: the `LBW_MODEL` of a coat LoRA goes on two others, at strength 1 and at 0.6. |
 | [5-stack-reference](workflows/5-stack-reference.png) | The two pictures of workflow 4 with one Apply for each LoRA. |
+| [6-for-comparison](workflows/6-for-comparison.png) | No LoRA, each LoRA of workflow 1 alone with its block weights, and both LoRAs through two `Load LoRA` nodes, without block weights. |
 
 ## Notes on the family pictures
 

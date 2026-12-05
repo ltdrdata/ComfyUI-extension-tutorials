@@ -1,5 +1,5 @@
 {
- "id": "d17b722f-39b9-4d79-ba59-2fe1d41ffb97",
+ "id": "3e6baf09-dc16-4ee6-a84a-55b6d104b7f2",
  "revision": 0,
  "last_node_id": 59,
  "last_link_id": 35,
@@ -833,26 +833,26 @@
    },
    "widgets_values": [
     "All",
-    "SD1.5/style/djzMechaPilot.safetensors",
+    "SD1.5/cloth/Plastic raincoat_V1.0.safetensors",
     false,
     0,
     "fixed",
     4,
     1,
     "Preset",
-    "1,0,0,0,0.5,0.5,1,1,1,1,1,1,1,1,1,1,1",
+    "1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,1,1,1,1,1,1",
     false
    ],
    "widgets_values_named": {
     "category_filter": "All",
-    "lora_name": "SD1.5/style/djzMechaPilot.safetensors",
+    "lora_name": "SD1.5/cloth/Plastic raincoat_V1.0.safetensors",
     "inverse": false,
     "seed": 0,
     "control_after_generate": "fixed",
     "A": 4,
     "B": 1,
     "preset": "Preset",
-    "block_vector": "1,0,0,0,0.5,0.5,1,1,1,1,1,1,1,1,1,1,1",
+    "block_vector": "1,1,1,1,1,1,1,0.5,0.5,0.5,0.5,1,1,1,1,1,1",
     "bypass": false
    }
   },
@@ -1208,10 +1208,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    ],
    "widgets_values_named": {
-    "text": "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "text": "(best quality:1.2), alicewonderlandwaifu, 1girl, solo, blonde hair, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    }
   },
   {
@@ -1556,7 +1556,7 @@
      "links": null
     }
    ],
-   "title": "the first LoRA and the style",
+   "title": "the character and the coat",
    "properties": {
     "Node name for S&R": "PreviewImage"
    },
@@ -1928,10 +1928,10 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "(best quality:1.2), chunli, 1girl, solo, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "(best quality:1.2), chunli, 1girl, solo, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    ],
    "widgets_values_named": {
-    "text": "(best quality:1.2), chunli, 1girl, solo, mechapilot style, white pilot suit, standing in a hangar, looking at viewer, upper body"
+    "text": "(best quality:1.2), chunli, 1girl, solo, plastic coat v1.0, standing in a street market, looking at viewer, upper body"
    }
   },
   {
@@ -2276,7 +2276,7 @@
      "links": null
     }
    ],
-   "title": "another LoRA and the same style at 0.6",
+   "title": "another character and the same coat at 0.6",
    "properties": {
     "Node name for S&R": "PreviewImage"
    },

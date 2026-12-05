@@ -5,13 +5,13 @@
   {
    "step": "1-apply-after-apply",
    "observed": {
-    "one Apply for each LoRA": "ee8bb810ca6f2526"
+    "one Apply for each LoRA": "8573034d56f6bd9c"
    }
   },
   {
    "step": "2-make-into-make",
    "observed": {
-    "Make into Make, one Apply": "ee8bb810ca6f2526"
+    "Make into Make, one Apply": "8573034d56f6bd9c"
    }
   },
   {
@@ -21,29 +21,30 @@
   {
    "step": "3-saved-file",
    "observed": {
-    "the saved file, one Apply": "ee8bb810ca6f2526"
+    "the saved file, one Apply": "8573034d56f6bd9c"
    }
   },
   {
    "step": "4-stack",
    "observed": {
-    "another LoRA and the same style at 0.6": "40954a75a50f1a87",
-    "the first LoRA and the style": "ee8bb810ca6f2526"
+    "another character and the same coat at 0.6": "b1bd6d022a13102d",
+    "the character and the coat": "8573034d56f6bd9c"
    }
   },
   {
    "step": "5-stack-reference",
    "observed": {
-    "another LoRA and the same style at 0.6": "40954a75a50f1a87",
-    "the first LoRA and the style": "ee8bb810ca6f2526"
+    "another character and the same coat at 0.6": "b1bd6d022a13102d",
+    "the character and the coat": "8573034d56f6bd9c"
    }
   },
   {
-   "step": "6-alone",
+   "step": "6-for-comparison",
    "observed": {
-    "the first LoRA alone": "e3981e8a89c99675",
-    "no LoRA": "f4e87a6358a87668",
-    "the second LoRA alone": "aaad6a066dec3181"
+    "both LoRAs without block weights": "08232e31c7c1f56b",
+    "the second LoRA alone": "da64b2b0cd751c1e",
+    "the first LoRA alone": "42ef140be6052605",
+    "no LoRA": "6260b416797ff176"
    }
   }
  ]
