@@ -84,7 +84,7 @@ All providers take `scale_method`, the method that resizes the picture in each s
 * `overlap` (only on `PixelTiledKSampleUpscalerProvider`) is the overlap of the VAE tiles where `Iterative Upscale (Image)` encodes its input. The tiles of the steps overlap by 64, whatever the value. This is a defect.
 * `PixelTiledKSampleUpscalerProviderPipe` takes the model, the VAE and both prompts from a `BASIC_PIPE`.
 * Each tile is sampled with the whole prompt, so at a high `denoise` a tile can paint the subject of the prompt again. Keep the `denoise` low, about 0.35. In a run at 0.55, tiles of the sky painted small houses, also with the tile ControlNet at `tile_cnet_strength` 1.0.
-* `DenoiseScheduleHookProvider`, `CfgScheduleHookProvider` and `StepsScheduleHookProvider` have no effect on the tiled providers: every step samples with the settings of the provider. The hooks that work on the latent, `NoiseInjectionHookProvider` and `UnsamplerHookProvider`, do act.
+* Every hook works on the tiled providers. Up to V9.5 `DenoiseScheduleHookProvider`, `CfgScheduleHookProvider` and `StepsScheduleHookProvider` had no effect on them: every step sampled with the settings of the provider.
 
 [![The two tiled providers take the cottage to 2304x1536 in tiles of 512](../workflow/pixel-tiled-upscaler-provider.png)](../workflow/pixel-tiled-upscaler-provider.png)
 
@@ -123,7 +123,7 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 * `DenoiseScheduleHookProvider` changes `denoise` to `target_denoise`. In an upscale, a high denoise in the first steps adds new detail, and a low denoise in the last steps keeps the picture from changing further.
 * `CfgScheduleHookProvider` changes `cfg` to `target_cfg`. The cfg of each step is cut to a whole number, the first step included: a provider cfg of 7.5 samples the first step with 7. This is a defect.
 * `StepsScheduleHookProvider` changes the sampling `steps` to `target_steps`. Provider steps 10 and a target of 20 give 10, 15 and 20 in 3 steps.
-* The three hooks work on `PixelKSampleUpscalerProvider`, its pipe variant and the TwoSamplersForMask providers. On the tiled providers they have no effect.
+* The three hooks work on every provider. Up to V9.5 they had no effect on the tiled providers.
 * [PK_HOOK](pk_hook.md) shows schedules of denoise and cfg together.
 * `schedule_for_iteration` has one option, `simple`.
 
