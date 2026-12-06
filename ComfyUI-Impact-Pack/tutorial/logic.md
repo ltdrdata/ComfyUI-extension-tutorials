@@ -311,7 +311,7 @@ The examples are on [Image Sender, Image Receiver, Latent Sender, Latent Receive
 
 * `node_id` names the target node, and `widget_name` names its widget, such as `seed`.
 * `Set Widget Value` sets the value of the input that has a link: `boolean_value`, `int_value`, `float_value` or `string_value`. With several links, the first in that order wins. With none, the node does nothing.
-* The page does not check the type. Give a value of the widget's type.
+* The page does not check the type or the range. Give a value of the widget's type, inside its range.
 * `Set Mute State` with `set_state` at `mute` mutes the target, and with `active` makes it active. It cannot bypass a node.
 * Both return their `signal` input as `signal_opt`. Lead `signal` from the node that must run before them.
 

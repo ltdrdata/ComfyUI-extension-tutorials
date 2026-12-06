@@ -35,7 +35,7 @@ A color mask is a picture painted in flat colors, one color for each region. The
 * `cfg`, `sampler_name`, `scheduler` and `sigma_factor` of each region are its own. Here the regions have `cfg` 8 with `sgm_uniform`, and the samplers `dpmpp_sde`, `dpmpp_3m_sde`, `dpmpp_sde` and `dpmpp_2m_sde`.
 * `KSamplerAdvancedProvider` is the base sampler, with `cfg` 5, `dpmpp_3m_sde` and `sgm_uniform`. Its prompt is `a photograph of a young woman standing on a cafe terrace, looking at viewer, upper knee`.
 * `RegionalSampler` samples 25 steps with the seed 3. In the first `base_only_steps`, 3 here, the base sampler samples the whole picture and sets the woman in her place. After them, each region samples its part of the picture.
-* The regions of this color mask cover the whole picture, so after the first 3 steps the base sampler has no part of its own. Keep `base_only_steps` at 1 or more with such a color mask: with 0, the result is noise.
+* The regions of this color mask cover the whole picture, so after the first 3 steps the base sampler has no part of its own. Keep `base_only_steps` at 1 or more: with 0, the result is noise, whatever the regions cover.
 * The result follows the four prompts: long black hair, a pink jacket over a white blouse, a green tie, and a tight yellow pencil skirt, in a cafe.
 
 ### Which way to take

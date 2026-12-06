@@ -50,12 +50,12 @@ How `RegionalSampler` samples:
 Its widgets:
 
 * `seed`: the seed of the noise.
-* `steps`: the number of steps it samples. `denoise`: as in `KSampler`. Below 1.0 it starts from the latent with less noise, for img2img.
+* `steps`: the number of steps it samples. `denoise`: as in `KSampler`. Below 1.0 it starts from the latent with less noise, for img2img. At 0 the node stops with `ZeroDivisionError`, where `KSampler` returns its input.
 * `base_only_steps`: how many of the `steps` the base only stage takes. It sets a stable composition before the regions are sampled.
-    * Keep it at 1 or more. With 0 the result is noise in V9.4.
+    * Keep it at 1 or more. With 0 the result is noise.
 * `seed_2nd` and `seed_2nd_mode`: a second noise after the base only stage.
     * **ignore** (the default): no second noise. The base only stage returns its latent with the noise that is left, and the regional stage samples it on.
-    * Every other mode: the base only stage removes all noise, then new noise with a second seed is added and the regional stage starts. In V9.4 the result is noise with these modes. Keep **ignore**.
+    * Every other mode: the base only stage removes all noise, then new noise with a second seed is added and the regional stage starts. The result is noise with these modes. Keep **ignore**.
         * **fixed**: the second seed is `seed_2nd`.
         * **seed+seed_2nd**: the second seed is `seed` + `seed_2nd`.
         * **seed-seed_2nd**: the second seed is `seed` - `seed_2nd`.
@@ -167,7 +167,7 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 
 * It has no base only stage, no `denoise` and no second seed. Every step from `start_at_step` on is a regional step.
 * Give it a latent that another sampler has started. Run the first steps on the whole picture with `KSampler (Advanced/pipe)` and `return_with_leftover_noise` enabled, then continue with `RegionalSamplerAdvanced` with `add_noise` disabled.
-    * With `add_noise` enabled on an empty latent, the picture comes out flat and blurry in V9.4, and the base prompt hardly shows.
+    * With `add_noise` enabled on an empty latent, the picture comes out flat and blurry, and the base prompt hardly shows.
 * To finish the picture with one prompt, stop at an `end_at_step` with `return_with_leftover_noise` enabled, and sample the rest with `KSampler (Advanced/pipe)` and `add_noise` disabled.
 * The last step of the range is sampled in the base region only, and with `restore_latent` enabled its result is dropped. So the regions stop one step early: the latent it returns has the noise level of step `end_at_step` - 1.
 
