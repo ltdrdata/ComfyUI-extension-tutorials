@@ -72,7 +72,7 @@ The seeds that a Run gave to `KSampler`, `KSampler (Advanced)` and `Seed Logger 
 * The same workflow with `mode` `control_after_generate` and `action` `increment`. The three nodes got 102, the value before the Run, and the two pictures are those of seed 102. Global Seed then shows 103, the seed of the next Run, and `last_seed` 102.
 
 * The actions count from 0 to 4294967295 and go round. `increment` from 4294967295 gives 0, and `decrement` from 0 gives 4294967295.
-* `value` takes larger numbers. `fixed` gives such a number as it is, but `increment` from 5000000000 gives 0.
+* `value` takes larger numbers, and `increment` and `decrement` count on from them: `increment` from 5000000000 gives 5000000001. `randomize` stays within 0 to 4294967295. Up to V1.26 `increment` from a number above 4294967295 gives 0.
 
 ### The seed that a widget shows
 
@@ -118,7 +118,9 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 
 * The workflow in the pictures of a run holds each seed widget with the seed of the run.
 * With `control_before_generate`, it holds Global Seed with the value of the run and `action` `fixed`. With `control_after_generate`, it holds Global Seed as it was before the Run. Drop such a picture on the canvas and click Run, and the run gets the same seeds.
-* This does not hold for `control_before_generate` with an action "for each node". The picture holds `fixed`, so Global Seed gives every node its value. A picture of a run with 101, 102 and 103 gave 101, 101 and 101 when it was run again. Mute Global Seed before you click Run: each node then uses the seed in its widget, and the same picture gave 101, 102 and 103.
+* After an action "for each node", the picture holds Global Seed muted and as it was before the Run. No value of Global Seed gives each node its own seed again, so the run takes the seeds from the widgets of the nodes: a picture of a run with 101, 102 and 103 gave 101, 102 and 103 again. After that Run each node changes its seed with its own `control_after_generate`, as it does without Global Seed. Unmute Global Seed (right-click, **Mode** > **Always**) when you want new seeds from it.
+* Up to V1.26 such a picture of a run with `control_before_generate` holds Global Seed with `fixed`, which gives every node its value: the same picture gave 101, 101 and 101. There, mute Global Seed before you click Run.
+* Up to V1.26 the picture holds these values by position only. With the setting **Restore widget values by name** on, the page reads the values by name and gets the seeds and Global Seed as they were before the Run.
 
 ## Seed Logger
 
@@ -134,7 +136,7 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 * It returns nothing.
 * With an action "for each node", Seed Logger gets a seed of its own, not the seed of a sampler. To log the seeds of the samplers, use an action without "for each node".
 * With `randomize`, the box keeps the random seeds of the last runs, so you can find the seed of a picture that you liked.
-* With a **Batch Count** above 1, the box can miss seeds. Each prompt of the batch carries the box as it was when the page made that prompt, and the page makes the prompts before the first one has run. In a batch of three prompts that ran 3 seconds each, the box showed `103` and `101`, without `102`.
+* With a **Batch Count** above 1, the box holds the seed of every prompt. Up to V1.26 it can miss seeds: each prompt of the batch carries the box as it was when the page made that prompt, and the page makes the prompts before the first one has run. In a batch of three prompts that ran 3 seconds each, the box showed `103` and `101`, without `102`.
 * Seed Logger does not run again when its seed and its box are the same as in the run before, and the box then stays as it is.
 
 ## Global Sampler
