@@ -113,7 +113,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 * The first turn makes 640 x 960, the second 960 x 1440. `after the loop` shows the result: the same woman on the same steps, with sharper eyes, hair and sneakers.
 * Each pass redraws the picture, so small details drift from the photo: here the hair comes out a lighter brown. A lower denoise keeps more of the photo and adds less detail.
 * The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors`, seed 1, 28 steps and `dpmpp_2m_sde` with `karras`.
-* A list of one item needs `initial_input`. Without it, the run stops with an error.
+* A list of one item without `initial_input` gives that item as the result, and the nodes inside the loop do not run. Up to V1.26 the run stopped with an error.
 
 ### What runs in each turn
 
@@ -153,7 +153,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 
 * The count starts at `base_value` and goes up by one for each item, in the order of the list.
 * A single value, not a list, gives `base_value`.
-* The count starts again when a run is queued.
+* The count starts again when a run starts. Up to V1.26 it started again when a run was queued, so a run queued while another one ran went on from the count of that one.
 
 [![Three prompts, each with its own seed and file name](../workflow/lists-seed-per-item.png)](../workflow/lists-seed-per-item.png)
 

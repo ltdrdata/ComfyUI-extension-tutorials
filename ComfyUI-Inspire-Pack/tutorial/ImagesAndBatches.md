@@ -107,7 +107,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 * The node keeps the picture in `image_data`, as the text of a PNG file (a data URL). **Run** reads only `image_data`. The file that `image` names is not read.
 * **Workflow** > **Export**, **Workflow** > **Save**, and the workflow that `Save Image` writes into its pictures keep `image_data`.
 * `IMAGE` is the picture. `MASK` is white where the picture is transparent. A picture without an alpha channel gives an empty mask of 64 x 64.
-* The page copies the picture through the browser. Pixels that are fully transparent lose their color and come out black in `IMAGE`. ComfyUI's `Load Image` keeps their color.
+* The page copies the picture through the browser. Pixels that are fully transparent keep their color in `IMAGE`, as with ComfyUI's `Load Image`. Up to V1.26 they came out black, and they still do where the browser has no WebGL or the picture is over the size limit of the GPU. A workflow saved with such a picture keeps its black pixels until you pick the file again.
 
 ### Putting a picture into the node
 
