@@ -207,7 +207,10 @@ The two nodes have these inputs.
 The two nodes have these inputs.
 
 * `seed_prompt` lists `seed:strength` items, separated by commas, such as `7:0.30, 12:0.10`. Each item mixes the noise of its seed into the noise inside the mask, in the order of the list.
-  * Line breaks are removed. An item without a colon, such as `7`, is skipped without a message.
+  * Line breaks are removed.
+  * Every item needs a strength, the first one too: these nodes have no first seed, because the noise comes in through `noise`. There is no default, because at strength 1 an item replaces the noise of the region so far.
+  * An item that is not `seed:strength`, such as `7`, is skipped. Up to V1.26 nothing says so. After V1.26 the log of ComfyUI names it: `Seed Explorer: skipped '7' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
+  * An item with a word in place of a number is skipped too. Up to V1.26 the log shows `IGNORED: SeedExplorer failed to processing` and a Python error, after V1.26 one line: `Seed Explorer: skipped 'seven:0.3' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
 * `enable_additional` true adds `additional_seed:additional_strength` after the list.
 * The **Add to prompt** button writes `additional_seed:additional_strength` at the end of `seed_prompt`, and adds 1 to `additional_seed`. Click it to keep a variation that you liked and try the next seed.
 * `noise_mode` decides where the noise of the seeds is made: `CPU`, or `GPU(=A1111)` on the GPU as A1111 makes it. The two give different noise.
