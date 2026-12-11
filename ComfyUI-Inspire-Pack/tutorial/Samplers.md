@@ -144,7 +144,9 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * The first item is the seed, such as `3`. The items after it are `seed:strength`, separated by commas, such as `3, 8:0.1, 12:0.05`.
 * Each `seed:strength` mixes the noise of that seed into the noise so far, at that strength. At strength 1 the noise is the noise of that seed: `3, 8:1.0` gives the picture of seed 8.
 * Line breaks are removed before the prompt is read.
-* An item after the first without a colon is skipped. An item with a word in place of a number is skipped, and the log of ComfyUI shows `IGNORED: SeedExplorer failed to processing`.
+* Every item after the first needs a strength. There is no default: at strength 1 an item replaces the noise so far, so a default of 1 would drop every item before it. Only the first item, the seed that the others are mixed into, has no strength.
+* An item after the first that is not `seed:strength`, such as `8` or `8:0.1:1`, is skipped. Up to V1.26 nothing says so. After V1.26 the log of ComfyUI names it: `Seed Explorer: skipped '8' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
+* An item with a word in place of a number, such as `eight:0.1`, is skipped. Up to V1.26 the log of ComfyUI shows `IGNORED: SeedExplorer failed to processing` and a Python error. After V1.26 it shows one line: `Seed Explorer: skipped 'eight:0.1' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
 * `initial_batch_seed_mode` is the `batch_seed_mode` of the first seed: `incremental` or `comfy`.
 * `latent` gives the size and the batch of the noise. Connect `model` when the model is not SD1.5 or SDXL, such as FLUX.1: the noise then gets the channels of that model. Without it, `KSamplerAdvanced (inspire)` stops with `The type of latent input for noise generation does not match the model's latent type`.
 
