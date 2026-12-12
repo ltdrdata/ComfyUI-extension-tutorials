@@ -635,12 +635,15 @@ The test presets, which start with `@`, write one line for each block, so that e
 * You can add such lines to `lbw-preset.custom.txt`.
 * These lines have no reference vector. Use them with `xyplot_mode` `Simple`.
 
-These two older workflows need Efficiency Nodes and also the custom scripts of pythongosssss (`ShowText|pysssss`). They were made with an older version of the nodes.
+[![Each of the 17 blocks of an SD1.5 LoRA alone, for three seeds](../workflow/xyplot-lbw-test-preset.png)](../workflow/xyplot-lbw-test-preset.png)
 
-* [xyplot-lbw.png](../workflow/xyplot-lbw.png) compares the default lines with `Diff+Heatmap`. The plot below is a result of this kind: the `diff` row is the difference to the reference, and the heatmap shows the changed areas in yellow.
-* [xyplot-lbw2.png](../workflow/xyplot-lbw2.png) applies each of the 17 entries alone with `@SD-FULL-TEST:17`, for three seeds.
+* This is the workflow above with `@SD-FULL-TEST:17` picked in `preset` and `xyplot_mode` `Simple`. The node writes the lines `B1` to `B17` into `block_vectors`, and each column of the plot applies one block of the LoRA alone, at `A` 1.
+* `Simple` makes one row, so `Y` of `XY Plot` is free for another input. Here `XY Input: Seeds++ Batch` of Efficiency Nodes with `batch_count` 3 goes there, in place of `Y (effect_compares)`: the plot has a row for each of the seeds 1081, 1082 and 1083.
 
-![An XY Plot of block vectors with Diff+Heatmap](../images/lora-block-weight-xyplot.jpg)
+![The plot: columns B1 to B17, rows for the seeds 1081, 1082 and 1083](../images/lbw-test-preset-xyplot.jpg)
+
+* No block alone gives the gown of the whole LoRA. `B5` to `B9` change the dress in every row: `B8` turns it white with seed 1081, and `B9` adds ruffled sleeves.
+* The columns `B2` to `B4` and `B15` to `B17` of a row look alike: those blocks hardly change the picture.
 
 ## Wildcards
 
