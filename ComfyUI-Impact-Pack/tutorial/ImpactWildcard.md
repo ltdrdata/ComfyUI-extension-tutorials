@@ -84,7 +84,7 @@ The picture gives these texts:
 
 * `{a|b|c}` is replaced by one of the options. Options can hold further options: `{blue apple|red {cherry|berry}|green melon}` gives `blue apple`, `red cherry`, `red berry` or `green melon`.
 * A number and `::` in front of an option give it a weight: `{5::red|4::green|7::blue|black}`. An option without a number has the weight 1. An option is chosen with its weight divided by the sum of the weights. Over 1000 seeds, this text gave `blue` 420 times, `red` 279 times, `green` 231 times and `black` 70 times.
-  * Weights that sum to 1 or less work the same way (V9.3.1 or later). Over 1000 seeds, `{0.3::red|0.7::blue}` gave `red` 281 times.
+  * Weights that sum to 1 or less work the same way. Over 1000 seeds, `{0.3::red|0.7::blue}` gave `red` 281 times.
   * A weight takes two colons. `{5:red|4:green}` has the options `5:red` and `4:green`, each with the weight 1.
 * `\{` and `\}` are not read as options. They stay in the text with their backslashes.
 * `{^1}`, a reference to an earlier choice as other wildcard tools write it, is not supported. It gives `^1`.
@@ -101,7 +101,6 @@ The picture gives these texts:
   * A YAML key with keys below it works the same way: `__fruit__` takes one entry of `fruit/red` and `fruit/yellow`.
 * A space in a file name becomes a hyphen: `light color.txt` is `__light-color__`. `__light color__` stays in the text as it is.
 * A line of a wildcard file can hold wildcard syntax of its own, such as `a __color__ house`. It is processed too.
-* A name that matches no file stays in the text, changed to `__*/name__`: `__nothing-here__` gives `__*/nothing-here__`.
 
 #### Several options at once
 
@@ -166,7 +165,7 @@ This syntax works in `ImpactWildcardEncode`, in the `wildcard` of the Detailers,
   * `name` is the file name of the LoRA, with or without `.safetensors`, with or without its subfolder: `<lora:ElementalMagicAIv2-000008>` finds `SD1.5/obj/ElementalMagicAIv2-000008.safetensors`.
   * A LoRA that is not found is skipped, and the log says `LORA NOT FOUND: <name>`.
   * When the same name comes twice, only the first tag is used.
-  * `LOADER=nunchaku`, as in `<lora:name:1.0:LOADER=nunchaku>`, loads a FLUX LoRA with `NunchakuFluxLoraLoader` of ComfyUI-nunchaku, for the model only. Without that pack, the default loader loads the LoRA. Up to V9.4 the run stops there with the error `'NunchakuFluxLoraLoader'`.
+  * `LOADER=nunchaku`, as in `<lora:name:1.0:LOADER=nunchaku>`, loads a FLUX LoRA with `NunchakuFluxLoraLoader` of ComfyUI-nunchaku, for the model only. Without that pack, the default loader loads the LoRA.
 * `BREAK` splits the text into parts that are encoded one by one and joined with `Conditioning (Concat)`. The log shows the parts, such as `CLIP: [firemagicai a car] + [a road]`.
 
 
@@ -176,11 +175,11 @@ The `wildcard` text of a Detailer is the prompt for the SEGs that it details.
 
 * When `wildcard` is empty, the Detailer details every SEG with its `positive`.
 * When it holds a text, the Detailer encodes the text with its `clip` and details with it in place of `positive`. LoRA tags and `BREAK` work as above.
-* The Detailer processes the text without a seed, separately for each SEG. `{red|green|blue} apple` gives each SEG its own colour, and another set of colours in each run, whatever the seed of the Detailer.
+* The Detailer processes the text separately for each SEG, with the seed that SEG is sampled with. `{red|green|blue} apple` gives each SEG its own colour, and the same seed gives the same colours again.
 
 A tag at the very beginning of `wildcard` changes this:
 
-* `[CONCAT]`: the text is added to `positive` with `Conditioning (Concat)`, in place of replacing it. `[CONCAT]` comes first, before any of the tags below. Written after another tag, it is not read and stays in the prompt as text.
+* `[CONCAT]`: the text is added to `positive` with `Conditioning (Concat)`, in place of replacing it. Write `[CONCAT]` at the very beginning, or right after one of the tags below when that tag is at the very beginning.
 * `[ASC]`, `[DSC]`, `[ASC-SIZE]`, `[DSC-SIZE]`, `[RND]`: `[SEP]` splits the text into one prompt for each SEG, and the tag sets the order of the SEGs that the prompts go to.
   - ASC: Ascending order (x, y)
   - DSC: Descending order (x, y)
@@ -194,8 +193,7 @@ A tag at the very beginning of `wildcard` changes this:
 
 * `[SEP]` works only after one of the order tags. Without one, the whole text, `[SEP]` included, is the prompt of every SEG.
 * With fewer prompts than SEGs, the prompts start over: with two prompts, the third SEG gets the first prompt again.
-* A prompt of nothing at all, such as `[SEP][SEP]`, details its SEG with `positive`.
-* A `[SEP]` and a line break at the end of the text add one more prompt, which holds only the line break. A SEG that gets it is detailed with an empty prompt, not with `positive`. Do not end the text with `[SEP]`.
+* A prompt of nothing at all, such as `[SEP][SEP]`, or of white space only, such as the line break after a last `[SEP]`, details its SEG with `positive`.
 * `[SKIP]` as the prompt of a SEG leaves that SEG as it is.
 * `[STOP]` as the prompt of a SEG leaves that SEG and every SEG after it as they are.
 * `[SEP:123]` in place of `[SEP]` samples the SEG of the next prompt with the seed 123. `[SEP:R]` gives it a random seed. Otherwise a SEG gets the seed of the Detailer plus its place in the order, from 0.
@@ -247,7 +245,7 @@ A tag at the very beginning of `wildcard` changes this:
   ```
 
   - A SEG with the label `Female` is detailed with `laugh, detailed eyes blue eyes`. A SEG whose label is not listed gets the prefix alone.
-  - The prefix and the prompt of the label are joined with one space (V9.1.1 or later; before, they were joined with nothing between them). No comma is added: to have one, end the `[ALL]` line with a comma.
+  - The prefix and the prompt of the label are joined with one space. No comma is added: to have one, end the `[ALL]` line with a comma.
   - Without an `[ALL]` line, a SEG whose label is not listed is detailed with `positive`.
   - A label holds letters, digits, `_`, `.` and spaces. A prompt of a label cannot hold `[`.
   - The label of a SEG comes from the detector, or from `SEGS Assign (label)`. `Wildcard Prompt from String` writes such a wildcard with the labels `1`, `2`, `3`, ... See [Wildcard Prompt from String](#wildcard-prompt-from-string).
@@ -271,7 +269,7 @@ A tag at the very beginning of `wildcard` changes this:
 ### Lora Block Weight support
 * With the [Inspire Pack](https://github.com/ltdrdata/ComfyUI-Inspire-Pack) installed, a LoRA tag takes a block weight spec, `LBW=spec;`, after its weights. The Inspire Pack's `Lora Loader (Block Weight)` then loads the LoRA. Without the Inspire Pack, the spec is ignored, the LoRA is loaded with its weights alone, and the log says so.
 * `spec` is a block vector or the name of a preset of the Inspire Pack, such as `SD-MIDD` or `SD-INALL`. `A=` and `B=` set the values `A` and `B` that a vector can use.
-  * Since V9.5, `A` and `B` are each 1.0 when the tag does not set them. Up to V9.4, a vector that uses `A`, `a`, `B` or `b` stops the run with a `TypeError` unless the tag sets that value.
+  * `A` and `B` are each 1.0 when the tag does not set them.
   * The parts of the spec are separated by semicolons. End the spec with a semicolon.
   * A vector may start with a name and a colon, such as `B11:`, as the presets of the Inspire Pack do. The name is dropped.
   * [Lora Block Weight](../../ComfyUI-Inspire-Pack/tutorial/LoraBlockWeight.md) of the Inspire Pack tutorial explains the vectors.
@@ -287,7 +285,7 @@ A tag at the very beginning of `wildcard` changes this:
 
 ## Lora Wildcard Source / Modes
 
-`Lora Wildcard Source / Modes` (`LoraWildcardSource`, V8.30 or later) takes a line with a LoRA tag from a wildcard file, applies the LoRA to `model` and `clip`, and encodes the prompt.
+`Lora Wildcard Source / Modes` (`LoraWildcardSource`) takes a line with a LoRA tag from a wildcard file, applies the LoRA to `model` and `clip`, and encodes the prompt.
 
 * `category` lists the `.txt` files directly in the `custom_wildcards` directory, the path that `custom_wildcards` in `impact-pack.ini` names. See [Wildcard Directories](#wildcard-directories). Files in subfolders, `.yaml` files and the `wildcards` directory are not listed.
   * The list comes with the node definitions. A file that you add appears after a reload of the page.
@@ -300,7 +298,6 @@ A tag at the very beginning of `wildcard` changes this:
   * `random`: a line chosen at random from `seed`. The same seed gives the same line.
   * `sequential`: the line at position `seed` modulo the number of lines, counted from 0. With `control_after_generate` set to `increment`, each run takes the next line.
   * `batch`: every line, in one run.
-  * `random`, `sequential` and `batch` take only lines whose tag has a single weight of 0 or more, such as `<lora:name:0.7>`. A line such as `<lora:name>` or `<lora:name:0.7:0.5>` works with `fixed` only. When no line qualifies, these modes encode `base_prompt` alone.
 * `strength` replaces the weight of the line's LoRA, for the model and the CLIP alike. When the line has several LoRA tags, the others keep their weights.
 * The prompt is `base_prompt` and the line, joined with a comma. The node applies its LoRA tags in order, removes them and encodes the rest. `BREAK` splits the prompt into parts that are encoded separately and concatenated.
   * Wildcards and dynamic prompts such as `__flower__` or `{a|b}` are not processed. The encoder gets them as written. `LBW=` specs are ignored.
@@ -331,7 +328,7 @@ plain, no lora
 
 ## Text Wildcard Source / Modes
 
-`Text Wildcard Source / Modes` (`TextWildcardSource`, V9.4) gives the lines of a wildcard file as prompts. It loads no model and processes no syntax.
+`Text Wildcard Source / Modes` (`TextWildcardSource`) gives the lines of a wildcard file as prompts. It loads no model and processes no syntax.
 
 * `category` lists the `.txt` files directly in the `custom_wildcards` directory, as for `Lora Wildcard Source / Modes`.
 * `text_wildcard` lists every line of that file. Empty lines and lines that start with `#` are left out.
@@ -369,15 +366,14 @@ photo of __color__ tulips in a glass vase on a wooden table
 * `string` is an input that another node fills, not a text field. `delimiter` splits it into parts. The default `\n` splits it at each line break.
 * The parts get the labels `1`, `2`, `3` and so on, in order. The `wildcard` output is `[LAB]` and then a line `[n] prefix_all tags postfix_all` for each part.
 * `segs_labels` lists the labels, as `1, 2, 3`. Connect it to `labels` of `SEGS Assign (label)`, so that the first SEG gets the label `1` and with it the first prompt.
-* A part is read as tags separated by `, `, a comma and a space. Only the tags that `restrict_to_tags` lists stay, and the tags that `exclude_tags` lists are removed. Both take tags separated by `, `. Leave them empty to keep all tags.
-  * When either is set, the tags of a part can come out in another order, and a tag that appears twice comes out once. The order can change each time ComfyUI starts.
+* A part is read as tags separated by `, `, a comma and a space. Only the tags that `restrict_to_tags` lists stay, and the tags that `exclude_tags` lists are removed. Both take tags separated by `, `. Leave them empty to keep all tags. With either set, the tags that stay keep their order, and a tag that comes twice stays once.
 * `prefix_all` and `postfix_all` go before and after the tags of every part. Double spaces and double commas are cleaned up.
 
 [![Wildcard Prompt from String gives each face of a photo its own tags](../workflow/wildcard-prompt-from-string.png)](../workflow/wildcard-prompt-from-string.png)
 
 * `BBOX Detector (SEGS)` finds the two faces of [sam-two-people.png](../images/sam-two-people.png), and `SEGS Filter (ordered)` with `target` `x1` in ascending order puts them from left to right.
 * `Text (Multiline)` holds a line of tags for each face, as a tagger would give them: `man, smiling, sunglasses, blurry` and `woman, laughing, red lipstick, blurry`.
-* `prefix_all` is `photo,`, `postfix_all` is `, detailed face`, and `exclude_tags` is `blurry`. `wildcard` shows `[1] photo, sunglasses, man, smiling, detailed face` and `[2] photo, laughing, woman, red lipstick, detailed face`: `blurry` is gone, and the other tags came out in another order.
+* `prefix_all` is `photo,`, `postfix_all` is `, detailed face`, and `exclude_tags` is `blurry`. `wildcard` shows `[1] photo, man, smiling, sunglasses, detailed face` and `[2] photo, woman, laughing, red lipstick, detailed face`: `blurry` is gone.
 * `segs_labels` is `1, 2`. `SEGS Assign (label)` gives the left face the label `1` and the right face `2`, so `Detailer (SEGS)` details each face with its own line.
 * In the result the man smiles behind sunglasses, and the woman laughs with red lipstick. The photo before the Detailer is below it.
 
@@ -402,7 +398,7 @@ ComfyUI/custom_nodes/ComfyUI-Impact-Pack/
 
 * Put your files into `custom_wildcards`. An update of the pack can change `wildcards`.
 * `custom_wildcards` in `impact-pack.ini` can name another directory. When that directory does not exist, the pack uses `custom_wildcards` and writes a warning to the log.
-* `impact-pack.ini` is in the Impact Pack directory. The pack creates it with the default values at the first start (V9.0.1 or later), and reads it only when ComfyUI starts.
+* `impact-pack.ini` is in the Impact Pack directory. The pack creates it with the default values at the first start, and reads it only when ComfyUI starts.
 
 The pack has two sample files in `wildcards/samples`. `__samples/flower__`, or `__flower__`, takes a line of `flower.txt`:
 
@@ -443,7 +439,7 @@ fruit.yaml          the YAML file above
 The pack reads the wildcard files when ComfyUI starts. It does not see a file that you add, edit or delete after that until you refresh:
 
 * Choose **Edit** > **Impact: Refresh Wildcard** in the menu of ComfyUI. The pack reads both directories again, and `Select to add Wildcard` lists the new set. A notice `Impact Wildcard List is refreshed!!` confirms it.
-* Until the refresh, a new file is not listed and its wildcard stays in the text as `__*/name__`. An edited file gives its old lines. A deleted file is still listed and still gives its lines.
+* Until the refresh, a new file is not listed. An edited file gives its old lines. A deleted file is still listed and still gives its lines.
 * Restarting ComfyUI reads the files again as well. Reload the page after the restart, since the page keeps the old list.
 * The text in `populated_text` changes only when the node populates again. In `fixed` mode it keeps the old text.
 * `Lora Wildcard Source / Modes` and `Text Wildcard Source / Modes` read their file each time they run, without a refresh. Their `category` list comes with the node definitions: reload the page to see a new file.
@@ -458,7 +454,6 @@ The pack reads the wildcard files when ComfyUI starts. It does not see a file th
   [default]
   wildcard_cache_limit_mb = 50
   ```
-  - Write the number alone on its line. A comment after it makes the value invalid, and the pack uses 50.
   - Lower limit → More likely to use on-demand mode
   - Higher limit → More likely to use full cache mode
 

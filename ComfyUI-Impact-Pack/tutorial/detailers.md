@@ -7,12 +7,11 @@ A Detailer crops each area of a `SEGS` from the image, enlarges the crop, sample
 * `guide_size_for`: what `guide_size` measures. `bbox` measures the bbox that the detector found, `crop_region` the crop region around it. (See [Detectors](detectors.md) for `bbox` and `crop_region`.)
   - With `bbox`, the enlarged crop region is `crop_factor` times as large as `guide_size`, unless `max_size` stops it first.
 * `max_size`: the longer side of the enlarged crop is at most this many pixels. It keeps a long, thin area from being enlarged too far.
-  - The enlarged size is rounded down to a size the VAE keeps whole: a multiple of 8 for SD1.5, SDXL, SD3 and FLUX.1, and of 16 for FLUX.2 (V8.31 or later). Before, the VAE cut off the rest, and the patch came back slightly wider or taller than the area it replaced, so lines broke where the patch met the image. `Upscaler (SEGS)` and `Upscaler (SEGS/pipe)` round the size of a crop in the same way. The Detailers for video are not changed.
-  - At a size the VAE does not keep whole, the same seed gives other pixels than before V8.31. At any other size nothing changes.
+  - The enlarged size is rounded down to a size the VAE keeps whole: a multiple of 8 for SD1.5, SDXL, SD3 and FLUX.1, and of 16 for FLUX.2. `Upscaler (SEGS)`, `Upscaler (SEGS/pipe)` and the Detailers for video round the size of a crop in the same way.
 * `force_inpaint` (on by default): no area is skipped for its size. An area that `guide_size` would not enlarge is sampled at its own size. This is useful when the aim is to change the area with another prompt rather than to add detail.
 * `noise_mask`: on, only the mask of each area is sampled, and the rest of the crop region stays as it is. Off, the whole crop region is sampled, and only the masked part is pasted back. [advanced-simple.png](../workflow/advanced-simple.png) shows what each samples.
 * `inpaint_model`: on, the crop and its mask go through ComfyUI's `InpaintModelConditioning`, as an inpaint model needs. It applies only with `noise_mask` on.
-* `noise_mask_feather` (20 by default): with `noise_mask` on, blurs the edge of the noise mask over about this many pixels of the picture on each side and samples with ComfyUI's Differential Diffusion, so that the change fades out toward the edge of the mask. From about 20 to 30 the blur grows little. Above 30 it grows with the value. `0` turns both off. See [Feathering the noise mask](#feathering-the-noise-mask).
+* `noise_mask_feather` (20 by default): with `noise_mask` on, blurs the edge of the noise mask over about this many pixels of the picture on each side and samples with ComfyUI's Differential Diffusion, so that the change fades out toward the edge of the mask. `0` turns both off. See [Feathering the noise mask](#feathering-the-noise-mask).
 * `refiner_ratio`: when the pipe holds a refiner, the share of the steps that the refiner samples at the end. The base model samples the rest.
 * `cycle`: samples each crop this many times, each time on the result of the time before. With a hook, the cycles can add noise between them or lower the denoise step by step, first building the shape and then refining it ([Detailer Hooks](detailer_hooks.md)).
 
@@ -37,15 +36,14 @@ batches, VAE tiling and crop outputs at the sampled size through the same hook i
 The section of each Detailer names the inputs it lacks.
 
 * `feather`: blurs the edge of the mask with which the refined crop is pasted back. At `0` the edge is hard.
-  * Up to V9.4 the value goes to 100, and a value above 30 gives the edge of 30.
-  * Since V9.5 it goes to 1024, and above 30 the blend gets wider with the value, as far as the mask bears it. A mask with a part under about 60 pixels across, or closer than 30 pixels to the border of its crop, keeps the edge of 30, so that a small mask does not fade away. A value up to 30 gives the same picture as before.
-  * `noise_mask_feather` goes to 1024 since V9.5 too.
+  * It goes to 1024, and above 30 the blend gets wider with the value, as far as the mask bears it. A mask with a part under about 60 pixels across, or closer than 30 pixels to the border of its crop, keeps the edge of 30, so that a small mask does not fade away.
+  * `noise_mask_feather` goes to 1024 too.
 * `seed`: each SEG is sampled with `seed` plus its place in the `SEGS`, counted from 0. Each further `cycle` adds 1.
 * `positive`, `negative`: when a conditioning holds a mask, such as one from `Conditioning (Set Mask)`, each SEG gets the part of the mask inside its crop region.
-  * When the conditioning went through ComfyUI's `Apply ControlNet`, each SEG gets the part of the ControlNet hint inside its crop region (since V9.5). Before, each crop got the whole hint, scaled to the crop and cut to its shape, so the edges or depth of other parts of the picture steered the area. Only the hint of ComfyUI's ControlNet and T2I-Adapter is cut; other kinds keep their whole hint. The conditioning itself keeps its whole hint for the nodes after the Detailer. See [A ControlNet in the conditioning](#a-controlnet-in-the-conditioning).
+  * When the conditioning went through ComfyUI's `Apply ControlNet`, each SEG gets the part of the ControlNet hint inside its crop region. Only the hint of ComfyUI's ControlNet and T2I-Adapter is cut; other kinds keep their whole hint. The conditioning itself keeps its whole hint for the nodes after the Detailer. See [A ControlNet in the conditioning](#a-controlnet-in-the-conditioning).
 * `wildcard`: a prompt for the SEGs. When it is not empty, it is encoded with the Detailer's `clip` and replaces `positive` for every SEG. It takes wildcards and LoRA tags.
   * A special syntax gives each SEG its own prompt, adds the prompt to `positive` in place of replacing it, or skips SEGs. See [Special syntax for Detailer wildcard](ImpactWildcard.md#special-syntax-for-detailer-wildcard) and [The wildcard of a Detailer](#the-wildcard-of-a-detailer).
-  * The options of `{a|b}` and of a `__name__` wildcard are drawn again for each SEG and on each run. `seed` does not fix them, so the same seed can give another prompt.
+  * The options of `{a|b}` and of a `__name__` wildcard are drawn again for each SEG, with the seed that SEG is sampled with. The same `seed` and text give the same prompts.
 * `detailer_hook`: a hook that changes how the Detailer samples or pastes, or which detections it keeps. See [Detailer Hooks](detailer_hooks.md).
   * A hook that filters detections works where the detection happens: in `FaceDetailer` and in the detector nodes, not in `Detailer (SEGS)`.
 * `tiled_encode`, `tiled_decode`: encode the enlarged crop and decode the sampled result in tiles of 512 pixels with an overlap of 64, so the VAE does not take a large crop at once.
@@ -53,7 +51,6 @@ The section of each Detailer names the inputs it lacks.
   * [Detailer Advanced Options](detailer_advanced_options.md#configure-vae-tiling-on-its-own) sets other tile sizes.
 * `scheduler_func_opt`: a function that makes the noise schedule, such as the one from `GITSScheduler Func Provider`. While it is connected, the `scheduler` widget is not used.
 * `model`: with `ImpactDummyInput` in place of the model, or as the model of the pipe, nothing is sampled and each crop goes back as it was. `FaceDetailer` still returns the `mask` of what it detected. See [Logic and flow control](logic.md#info-and-debug-nodes).
-  * The two Detailers for video do not take it: in V9.4 they stop with `'numpy.ndarray' object has no attribute 'cpu'`.
 
 ### GITSScheduler Func Provider
 
@@ -62,6 +59,25 @@ The section of each Detailer names the inputs it lacks.
 * `coeff`: the `coeff` of `GITSScheduler`, from 0.80 to 1.50.
 * `denoise`: the denoise of the schedule. Leave it at 1.0 in a Detailer, which applies its own `denoise` to the schedule it gets.
 * The same output goes to `scheduler_func_opt` of `KSampler (pipe)` ([Pipes](pipes.md#samplers-that-take-a-basic-pipe)) and of the iterative upscalers ([Iterative upscale](upscale.md)).
+
+### Preview in a window
+
+While a Detailer samples, ComfyUI draws the sampling preview on the node, and the node makes room for it. `Impact: Preview in a window` shows that preview in a window of its own, so the node keeps its size while it runs.
+
+![The button Impact: Preview in a window in the selection toolbox of Detailer (SEGS)](../images/detailer-preview-window-button.jpg)
+
+* Select a Detailer, and the selection toolbox above it has the button `Impact: Preview in a window`. Every Detailer node of this page has it. Other sampling nodes, such as `KSampler`, do not, and preview on the node.
+* A click opens a window beside the node, with the title and the ID of the node. The sampling preview of that node shows there, and nothing is drawn on the node.
+* Drag the title bar to move the window, and its lower right corner to resize it. The place and the size are saved with the workflow.
+* Each Detailer has a window of its own. Selecting a node outlines its window, and a click on a window selects its node.
+* A Detailer inside a subgraph previews in its window too.
+* The `✕` of the window, or the button again, closes the window, and the preview shows on the node.
+
+[![Two Detailers preview in their windows while one window is resized and moved](../video/detailer-preview-window.gif)](../video/detailer-preview-window.mp4)
+
+* Two `Detailer (SEGS)` nodes of one workflow have the option on. The first previews in its window while the window is resized and moved, then the second previews in its own window. Both nodes keep their size.
+* The linked video shows the whole use: the preview on the node without the option, the button, the windows of two Detailers, a workflow tab left and opened again, a window closed, and a Detailer in a subgraph.
+* The dot at the pointer and the caption at the bottom are added to the recording.
 
 ## FaceDetailer / FaceDetailer (pipe)
 
@@ -193,7 +209,7 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 * When a SEG already carries an image, `SEGSDetailer` refines that image and not the crop of `image`. The SEGS of the Ultralytics detectors and of an earlier `SEGSDetailer` carry one. `Remove Image from SEGS` takes it out.
 * `batch_size`: makes that many candidates of each SEG. The first round samples every SEG with `seed + 1`, the second with `seed + 2`, and so on. The output holds the SEGs of the first round, then those of the second, and so on.
 * `cnet_images`: as for `Detailer (SEGS)`.
-* The SEGS it returns no longer hold the ControlNet or IPAdapter that `ControlNetApply (SEGS)` (`ImpactControlNetApplyAdvancedSEGS`) or `IPAdapterApply (SEGS)` gave them ([Working with SEGS](segs.md#give-segs-a-controlnet-or-an-ipadapter)). `SEGSDetailer` itself uses them.
+* `SEGSDetailer` uses the ControlNet or IPAdapter that `ControlNetApply (SEGS)` (`ImpactControlNetApplyAdvancedSEGS`) or `IPAdapterApply (SEGS)` gave the SEGS ([Working with SEGS](segs.md#give-segs-a-controlnet-or-an-ipadapter)). The SEGS it returns keep them.
 * A SEG with an empty mask comes back unchanged.
 
 `SEGSPaste`:
@@ -246,9 +262,9 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 
 * `Detailer For Video (SEGS/pipe)` pastes each refined SEG into the frames, with `feather`. It returns the frames, the `SEGS` with the refined crops, the `basic_pipe` and `cnet_images`.
 * `SEGSDetailer For Video (SEGS/pipe)` returns the `SEGS` only and has no `feather`. Paste it with `SEGSPaste`, which has one.
+* Each frame is cropped from `image_frames`. Only a SEG that carries an image for every frame, such as one an earlier `SEGSDetailer For Video (SEGS/pipe)` returned, is refined from those images.
 * The mask of a SEG can hold one mask for each frame, as the SEGS of `Simple Detector for Video (SEGS)`, `SAM2 Video Detector (SEGS)`, `SAM3 Video Detector (SEGS)` and `MASK to SEGS for Video` do ([Detectors](detectors.md)). A single mask applies to every frame.
 * When a SEG holds more than one mask but not one for each frame, its masks are combined into one mask for every frame, and a warning is logged.
-* A SEG that carries an image is refined from that image in every frame. The SEGS of a detector that ran on one frame, such as `BBOX Detector (SEGS)`, carry the crop of that frame: the face then stays as it was in that frame through the whole video. Take the image out with `Remove Image from SEGS` first. The SEGS of `Simple Detector for Video (SEGS)` with `segs_pivot` `Combined mask` and of `MASK to SEGS for Video` carry no image.
 * They always inpaint inside the mask. They have no `force_inpaint`, `noise_mask`, `cycle`, `wildcard`, `inpaint_model` or tiled VAE. A crop is never skipped for its size.
 * Every SEG is sampled with the same `seed`.
 * `max_size` starts at 1024 in `Detailer For Video (SEGS/pipe)` and at 768 in `SEGSDetailer For Video (SEGS/pipe)`.
@@ -271,8 +287,7 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 * A batch of masks, one for each frame: the masks of all frames are joined into one. Each separate area of the joined mask becomes a SEG, or the whole of it with `combined` on. Each SEG holds the mask of every frame, cut to its crop region.
   * An area that shows in only some frames still becomes a SEG. Its mask is empty in the other frames.
   * The cut keeps any other area of the mask that lies inside the crop region. With a large `crop_factor`, the mask of one face can hold a part of the face next to it.
-  * `contour_fill` does not apply to a batch, and a line in the log says so. `bbox_fill` does not change the masks of the frames either.
-* A single mask: each separate area becomes a SEG, whose mask applies to every frame. The areas are separate SEGs also with `combined` on. The mask becomes binary.
+* A single mask: each separate area becomes a SEG, or all areas one SEG with `combined` on. The mask of a SEG applies to every frame. The mask becomes binary.
 * `crop_factor` and `drop_size` work as in `MASK to SEGS`.
 
 [![MASK to SEGS for Video turns the face masks of 4 frames into SEGS for Detailer For Video](../workflow/mask-to-segs-for-video.png)](../workflow/mask-to-segs-for-video.png)
@@ -319,7 +334,7 @@ How it works:
 * The picture is the one of the wildcard example: epiCRealism makes two young women in sportswear in a city park at 768x512.
 * `Detect Edges (Canny)` makes the hint from the picture. `Apply ControlNet` adds it with `control_v11p_sd15_canny` to the `positive` and `negative` that `FromBasicPipe_v2` takes from the pipe, and `Edit BasicPipe` puts the two into a copy of the pipe.
 * Both `DetailerDebug (SEGS/pipe)` nodes redraw the two faces with `denoise` 0.9. The upper one gets the pipe with the ControlNet, the lower one the plain pipe.
-* Since V9.5, the Detailer gives each face the part of the hint inside its crop region. The hint can have another size than `image`: it is cut at the same place, at its own resolution.
+* The Detailer gives each face the part of the hint inside its crop region. The hint can have another size than `image`: it is cut at the same place, at its own resolution.
 * Without the ControlNet, `denoise` 0.9 draws the faces anew: the left woman looks down, with a second head above her, and the right one tilts her head. With it, both keep the pose, the features and the hair of the faces before.
 
 ## Detailer hooks

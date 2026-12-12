@@ -21,4 +21,4 @@ What the node does when the condition is true:
 * Only the browser tab that queued the prompt stops. Auto queue in another tab keeps running.
 * With a false condition, the repetition goes on.
 
-Before V8.31 the node unchecked the Auto Queue box of the old menu, which current ComfyUI does not read, so the repetition went on. It needs a ComfyUI frontend of version 1.40.9 or later.
+The node needs a ComfyUI frontend of version 1.40.9 or later.

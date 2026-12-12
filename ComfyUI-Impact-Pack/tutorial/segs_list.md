@@ -2,7 +2,7 @@
 
 `Decompose (SEGS)` and `Assemble (SEGS)` take a `SEGS` apart into its elements (`SEG_ELT`) and put it together again, so that single elements can be changed in between. [Single SEGs](segs.md#single-segs) explains them, and its [SEGS manipulation workflow](../workflow/segs-manipulation-v2.png) shows this for one image.
 
-With a **list** of images there is a `SEGS` for each image, and this pair does not keep them apart: `Assemble (SEGS)` returns a single `SEGS` that holds the elements of all images. `Decompose (SEGS list)` and `Assemble (SEGS list)` (V8.31 or later) keep the list.
+With a **list** of images there is a `SEGS` for each image, and this pair does not keep them apart: `Assemble (SEGS)` returns a single `SEGS` that holds the elements of all images. `Decompose (SEGS list)` and `Assemble (SEGS list)` keep the list.
 
 * `Decompose (SEGS list)` takes the whole list of `SEGS`. It returns the list of headers and the list of elements, and notes on each of them which `SEGS` it came from.
 * `Assemble (SEGS list)` returns one `SEGS` for each header. Every element goes back into the `SEGS` it came from, in its order.

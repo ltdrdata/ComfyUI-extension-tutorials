@@ -21,8 +21,8 @@
 * Each sampler takes the model and the prompts of its own `BASIC_PIPE`. The provider takes only the VAE from its own `basic_pipe`, or from `vae` on the variant without a pipe.
 * In each step, the base sampler first samples everything where the mask is below 1.0. The mask sampler then samples the mask. The mask is resized to the size of each step.
 * `pk_hook_base_opt` and `pk_hook_mask_opt` are hooks for the two samplers. See [Hooks (PK_HOOK)](upscale.md#hooks-pk_hook).
-* A hook that works on the whole latent before the samplers, such as `UnsamplerHookProvider`, acts from `pk_hook_base_opt`. Up to V9.4, with `upscale_model_opt` connected, it acts from `pk_hook_mask_opt` instead, and one at `pk_hook_base_opt` does nothing.
-* Since V8.33 the tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension does not need to be installed, and a tiled sampler as the base sampler works on current ComfyUI again.
+* A hook that works on the whole latent before the samplers, such as `UnsamplerHookProvider`, acts from `pk_hook_base_opt`.
+* The tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension does not need to be installed.
 * A `TiledKSamplerProvider` samples each tile with the whole prompt, so at a high denoise a tile can paint the subject of the prompt again. Keep its denoise low.
 
 ### full_sample_schedule
@@ -37,5 +37,4 @@
   * `last1`: the last step.
   * `last2`: the last two steps.
   * `interleave1+last1`, `interleave2+last1`, `interleave3+last1`: the steps of the interleave, and the last step as well.
-* Up to V9.3.1, `last1` never sampled a step as a whole, `last2` sampled only the last step, and `interleave2+last1` and `interleave3+last1` did what `interleave1+last1` does. Since V9.4 every option does what its name says.
-* Up to V9.3.1, the steps that are not sampled as a whole used the first row of the mask for every row. Since V9.4 they use the mask as it is given.
+* The steps that are not sampled as a whole use the mask as it is given.

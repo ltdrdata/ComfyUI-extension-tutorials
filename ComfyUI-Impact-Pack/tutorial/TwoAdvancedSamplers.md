@@ -9,7 +9,7 @@
 * `overlap_factor` grows the mask, so that `mask_sampler` also samples a border around it. See [RegionalSampler](regional_sampler.md#regionalsampler).
 * The node returns the sampled `LATENT`.
 * It is `RegionalSampler` with the mask as its only region, `base_only_steps` 1, `seed_2nd_mode` `ignore`, `restore_latent` enabled, `additional_mode` `ratio between`, `additional_sampler` `AUTO` and `additional_sigma_ratio` 0.3. For other settings, or for more areas, use the [Regional Sampler](regional_sampler.md).
-* Since V9.1.1, samplers that draw their own noise, such as `euler_ancestral` or `lcm`, can be used in both sampler providers. Up to V9.1 the result with such a sampler was noise. See [Regional Sampler](regional_sampler.md#samplers-that-draw-their-own-noise).
+* Samplers that draw their own noise, such as `euler_ancestral` or `lcm`, can be used in both sampler providers. See [Regional Sampler](regional_sampler.md#samplers-that-draw-their-own-noise).
 
 [![TwoAdvancedSamplersForMask: blonde hair from the mask prompt, the rest as the base prompt draws it](../workflow/TwoAdvancedSamplersForMask.png)](../workflow/TwoAdvancedSamplersForMask.png)
 

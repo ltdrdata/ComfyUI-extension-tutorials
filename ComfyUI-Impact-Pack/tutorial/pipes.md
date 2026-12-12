@@ -184,7 +184,7 @@ A sampler provider holds a model, two prompts and sampler settings as one value.
 * `TiledKSamplerProvider` returns a `KSAMPLER` that samples in tiles of `tile_width` x `tile_height` pixels, so that a large latent needs less VRAM. `tiling_strategy` is `random`, `padded` or `simple`, as for the [tiled upscaler](upscale.md#pixeltiledksampleupscalerprovider-pixeltiledksampleupscalerproviderpipe). Its `scheduler` lists only the schedulers of ComfyUI, and it has no `scheduler_func_opt`.
 * `KSamplerAdvancedProvider` takes `cfg`, `sampler_name`, `scheduler`, `sigma_factor` and a `basic_pipe`, with `sampler_opt` and `scheduler_func_opt`. It returns a `KSAMPLER_ADVANCED`, which samples single steps: the node that takes it sets the seed, the steps and where in the schedule each step lies. See [Regional Sampler](regional_sampler.md).
 * All three take the model and the two prompts of the pipe. Its CLIP and VAE are not used.
-* Since V8.33 the tiled sampler is part of the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
+* The tiled sampler is part of the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
 
 ### Nodes that take a KSAMPLER
 

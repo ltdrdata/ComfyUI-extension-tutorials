@@ -36,7 +36,7 @@ The page also covers `Upscaler (SEGS)`, which enlarges a picture once and sample
 * `vae_compression` is the number of pixels that one latent cell covers, 8 for SD1.5 and SDXL. The node computes the size of each step from it, so a wrong value gives a wrong size.
 * `temp_prefix`: when it is not empty, the picture at the start of each step is saved in the temp folder of ComfyUI under this prefix.
 * While the node runs, a badge above its title shows the step and the scale, such as `1/2 steps | x1.25` and then `Final step | x1.50`.
-* A noise mask on the input latent is given to every step. `PixelKSampleUpscalerProvider` and its pipe variant then sample only inside the mask. The TwoSamplersForMask providers do not use it: they give their samplers masks of their own. The tiled providers do not use it either. This is a defect.
+* A noise mask on the input latent is given to every step. `PixelKSampleUpscalerProvider`, `PixelTiledKSampleUpscalerProvider` and their pipe variants then sample only inside the mask. The TwoSamplersForMask providers do not use it: they give their samplers masks of their own.
 
 [![Iterative Upscale (Image) on a picture from Load Image, with a cut of the same place from a plain resize](../workflow/iterative-upscale-image.png)](../workflow/iterative-upscale-image.png)
 
@@ -74,14 +74,14 @@ All providers take `scale_method`, the method that resizes the picture in each s
 ### PixelTiledKSampleUpscalerProvider, PixelTiledKSampleUpscalerProviderPipe
 
 * Samples the latent of each step in tiles of `tile_width` x `tile_height` pixels, so that a large picture needs less VRAM. The decode and the encode of each step also work in tiles, of the larger of the two sizes.
-* Since V8.33 the tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
+* The tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
 * `tiling_strategy`:
   * `random`: the grid of tiles moves by a random offset at every sampling step, so the borders of the tiles change from step to step.
   * `padded`: adds grids moved by half a tile and blends the tiles with masks.
   * `simple`: one fixed grid.
 * `scheduler` lists only the schedulers of ComfyUI, and there is no `scheduler_func_opt`.
 * `tile_cnet_opt` and `tile_cnet_strength` work as for `PixelKSampleUpscalerProviderPipe`.
-* `overlap` (only on `PixelTiledKSampleUpscalerProvider`) is the overlap of the VAE tiles where `Iterative Upscale (Image)` encodes its input. The tiles of the steps overlap by 64, whatever the value. This is a defect.
+* `overlap` (only on `PixelTiledKSampleUpscalerProvider`) is the overlap of the VAE tiles where `Iterative Upscale (Image)` encodes its input.
 * `PixelTiledKSampleUpscalerProviderPipe` takes the model, the VAE and both prompts from a `BASIC_PIPE`.
 * Each tile is sampled with the whole prompt, so at a high `denoise` a tile can paint the subject of the prompt again. Keep the `denoise` low, about 0.35. In a run at 0.55, tiles of the sky painted small houses, also with the tile ControlNet at `tile_cnet_strength` 1.0.
 * Every hook works on the tiled providers. A `DenoiseScheduleHookProvider` lets the first, small step sample at the `denoise` of the provider and takes the larger steps down to `target_denoise`. In a run from 512x512 to 1536x1536 in 3 steps at `denoise` 0.45, each step painted more cabins into the picture. With `target_denoise` 0.15 the steps sampled at 0.45, 0.3 and 0.15, and the two larger steps kept the picture of the first.
@@ -121,7 +121,7 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 
 * Each one moves one setting of the provider from its own value in the first step to the target in the last step, in equal parts. With 1 step, the target is used.
 * `DenoiseScheduleHookProvider` changes `denoise` to `target_denoise`. In an upscale, a high denoise in the first steps adds new detail, and a low denoise in the last steps keeps the picture from changing further.
-* `CfgScheduleHookProvider` changes `cfg` to `target_cfg`. The cfg of each step is cut to a whole number, the first step included: a provider cfg of 7.5 samples the first step with 7. This is a defect.
+* `CfgScheduleHookProvider` changes `cfg` to `target_cfg`.
 * `StepsScheduleHookProvider` changes the sampling `steps` to `target_steps`. Provider steps 10 and a target of 20 give 10, 15 and 20 in 3 steps.
 * The three hooks work on every provider.
 * [PK_HOOK](pk_hook.md) shows schedules of denoise and cfg together.
@@ -140,16 +140,16 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 ### NoiseInjectionHookProvider
 
 * Adds noise to the latent of each step after it is encoded, before it is sampled. The provider then adds its own noise for `denoise` on top, so the step starts from a noisier latent than its `denoise` alone gives. A higher strength adds more noise.
-* Since V9.5 the hook needs no other nodepack: the pack carries the noise code. Up to V9.4 it needs the [ComfyUI_Noise](https://github.com/BlenderNeko/ComfyUI_Noise) extension, and without it the run stops with `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` The picture is the same either way.
-* The first step uses `start_strength`. Each later step moves towards `end_strength` but does not reach it: from 2 to 1 in 2 steps gives 2, then 1.5. This is a defect. Both are 1.0 by default.
-* `seed` is the seed of the noise in the first step. Each later step adds 2 to it. This is a defect: it was meant to add 1.
+* The hook needs no other nodepack: the pack carries the noise code.
+* The first step uses `start_strength` and the last step `end_strength`. The steps between move from one to the other in equal parts: from 2 to 1 in 4 steps gives 2, 1.67, 1.33 and 1. Both are 1.0 by default.
+* `seed` is the seed of the noise in the first step. Each later step adds 2 to it.
 * `source` makes the noise on the `CPU` or the `GPU`.
 
 [![The same upscale without and with NoiseInjectionHookProvider, with a cut of the same place from each](../workflow/noise-injection-hook.png)](../workflow/noise-injection-hook.png)
 
 * `VAE Encode` makes the latent of [stone-cottage.png](../images/inputs/stone-cottage.png). Two `Iterative Upscale (Latent/on Pixel Space)` nodes take it to 1536x1024 in 2 steps.
 * Both `PixelKSampleUpscalerProviderPipe` nodes sample each step with the same seed and 25 steps of `dpmpp_2m_sde` and `karras` at `denoise` 0.35.
-* The second provider has a `NoiseInjectionHookProvider` with `start_strength` 1.0 and `end_strength` 0.5, so it adds noise of strength 1.0, then 0.75.
+* The second provider has a `NoiseInjectionHookProvider` with `start_strength` 1.0 and `end_strength` 0.5, so it adds noise of strength 1.0, then 0.5.
 * Without the hook, the stones, the roof and the door are soft. With it, the joints of the stones, the roof tiles and the panels of the door are sharp, and the cottage keeps its build. The two cuts of the door show it.
 * A higher strength adds more than the sampler can remove at this denoise. In runs with strength 2.0 the stones and the sky turned grainy, and with 4.0 the picture turned into colored specks.
 
@@ -158,14 +158,14 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 * Runs a sampler backwards on the latent of each step after it is encoded, which takes it back towards noise. The provider then samples the result. The step then repaints more of the picture than its `denoise` alone would.
 * Its own `model`, `positive`, `negative`, `steps`, `cfg`, `sampler_name` and `scheduler` drive this reverse sampling. The Unsampler is part of the Impact Pack, so no other extension is needed.
 * The reverse sampling stops at a step of `steps`, counted as in a forward schedule. A lower step goes further back towards noise.
-* The first step stops at `start_end_at_step`. Each later step moves towards `end_end_at_step` but does not reach it: from 21 to 24 in 2 steps gives 21, then 22. This is a defect.
+* The first step stops at `start_end_at_step` and the last step at `end_end_at_step`. The steps between move from one to the other in equal parts, cut to a whole number: from 21 to 24 in 4 steps gives 21, 22, 23 and 24.
 * `normalize` `enable` shifts and scales the result to a mean of 0 and a standard deviation of 1.
 
 [![The Unsampler in an upscale, without and with the hook](../workflow/iterative-upscale-unsampler-steps.png)](../workflow/iterative-upscale-unsampler-steps.png)
 
 * The same cottage picture is upscaled to 1536x1024 in 3 steps, each with a `PixelKSampleUpscalerProviderPipe` at `denoise` 0.6 and 25 sampling steps.
 * At this denoise both branches draw the cottage anew. Without a hook, it stands on the shore by a path, with flower pots beside the door.
-* With `UnsamplerHookProvider` the latent of each step is sampled back to step 12, 13 and 14 of 20 before the provider samples it. The steps repaint more of the picture: the cottage gets a second gable, and a red flowering bush grows beside it.
+* With `UnsamplerHookProvider` the latent of each step is sampled back to step 12, 13 and 15 of 20 before the provider samples it. The steps repaint more of the picture: the cottage gets a second gable, and a red flowering bush grows beside it.
 * The provider adds its own noise on top of the Unsampler. With a low `denoise` the step cannot remove both: in runs at `denoise` 0.35 with the Unsampler back to step 10 or 6 of 20, the result was colored noise. Keep the `denoise` of the provider at about 0.6, or stop the Unsampler at a later step.
 
 ### PixelKSampleHookCombine
@@ -178,8 +178,8 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 
 `Upscaler (SEGS)` (`SEGSUpscaler`) and `Upscaler (SEGS/pipe)` (`SEGSUpscalerPipe`) enlarge the picture in one step and sample again only the areas of a `SEGS`.
 
-* The whole picture is enlarged by `rescale_factor`, first with `upscale_model_opt` when it is connected, then with bicubic resampling. `resampling_method` has no effect. This is a defect. `supersample` `true` resizes to 8 times the size first and then down. `true` is the default, and at a large size this needs much memory and time.
-* `rounding_modulus` has no effect. This is a defect. The new size is the old size times `rescale_factor`.
+* The whole picture is enlarged by `rescale_factor`, first with `upscale_model_opt` when it is connected, then with `resampling_method`. `supersample` `true` resizes to 8 times the size first and then down. `true` is the default, and at a large size this needs much memory and time.
+* The new size is the old size times `rescale_factor`.
 * The node scales the `SEGS` to the enlarged picture, so make them from the picture that you give it.
 * The crop region of each SEG is then sampled again at its new size and pasted back through the mask of the SEG, blurred by `feather`. Each SEG uses `seed` plus its index.
 * There is no `guide_size` as in the Detailers. A crop region of 300 pixels at `rescale_factor` 2 is sampled at 600 pixels. Choose SEGS whose crop regions, enlarged, suit the model.
@@ -202,13 +202,13 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 
 ## Make Tile SEGS
 
-`Make Tile SEGS` (`ImpactMakeTileSEGS`) cuts a picture into square tiles and returns them as `SEGS`, for `Upscaler (SEGS)` or a Detailer that samples a large picture tile by tile. The node is in the `ImpactPack/Util` menu. Up to V9.4 it is in `ImpactPack/__for_testing`.
+`Make Tile SEGS` (`ImpactMakeTileSEGS`) cuts a picture into square tiles and returns them as `SEGS`, for `Upscaler (SEGS)` or a Detailer that samples a large picture tile by tile. The node is in the `ImpactPack/Util` menu.
 
 * `bbox_size` is the size of a tile in pixels. When the picture is smaller, the tiles take the size of its shorter side.
 * `min_overlap` is the least overlap of two tiles. The node spreads the tiles evenly over the picture, so they can overlap more. The tiles of the last column and row end at the edge of the picture.
 * `crop_factor` sets the crop region of each tile, as for the detectors. The mask covers only the tile, and the crop region around it gives the sampler context.
 * `mask_irregularity` above 0 gives the masks of the tiles irregular edges, so that the seams between the tiles are less straight. The tiles then grow and are fewer. An edge of a tile that lies on the edge of its crop region, as at the border of the picture, stays straight.
-* `irregular_mask_mode`: `Reuse fast` and `Reuse quality` give all tiles the same edges, drawn at 128 and at 512 pixels. `All random fast` and `All random quality` give each tile edges of its own. Both draw at 512 pixels and give the same masks, so `All random fast` is not faster. This is a defect.
+* `irregular_mask_mode`: `Reuse fast` and `Reuse quality` give all tiles the same edges, drawn at 128 and at 512 pixels. `All random fast` and `All random quality` give each tile edges of its own.
 * `filter_out_segs_opt` takes SEGS to leave out, such as people. Their masks are cut out of the tiles, and a tile left without mask is dropped.
 * `filter_in_segs_opt` takes SEGS to keep. The tiles cover only the area of these SEGS, and each mask is cut to them.
 * `filter_segs_dilation` grows the masks of both filters before they are applied, by about half its value on each side. A negative value shrinks them.
@@ -267,7 +267,6 @@ A hook goes into the `pk_hook_opt` of a provider and acts in every step of the i
 * `Reencode Latent` decodes a latent with `input_vae` and encodes the picture with `output_vae`. Use it to give a latent to a model that has another VAE.
 * `tile_mode` selects which side works in tiles of `tile_size`, with `overlap`: `None`, `Both`, `Decode(input) only` or `Encode(output) only`.
 * `Reencode Latent (pipe)` (`ReencodeLatentPipe`) takes the two VAEs from `input_basic_pipe` and `output_basic_pipe`. It has no `tile_size` or `overlap`: its tiles are 512 pixels with an overlap of 64.
-* A noise mask on the input latent is not kept. This is a defect.
 
 [![An SDXL photo handed to an SD1.5 model of 3D animation and back to SDXL, through Reencode Latent (pipe) and Reencode Latent](../workflow/reencode-latent.png)](../workflow/reencode-latent.png)
 

@@ -110,9 +110,9 @@ the final image.
 * The mask is the alpha channel of that picture, as the mask editor of ComfyUI saves it. `Load Image` gives it at its `MASK` output and shows the masked armor as a gray hole. The face and the hair are outside the mask and stay as they are.
 * Two `MaskDetailer (pipe)` nodes redraw the armor with `SDXL/juggernautXL_juggernautX.safetensors`, the prompt `photo of steel plate armor, (rusty:1.3), mud stains, detailed`, `cycle` 3, `denoise` 0.6 and 25 steps of `dpmpp_2m` and `karras`.
 * The lower one, titled `denoise schedule only`, has only `DenoiseSchedulerDetailerHookProvider` with `target_denoise` 0.3. Its three cycles sample at denoise 0.6, 0.45 and 0.3. The polished armor comes out rusty: patches of rust on the thigh plates, a rust stain at the waist, and boots stained with mud and rust.
-* The upper one, titled `denoise schedule + Unsampler`, joins the same scheduler on `hook1` and a `Switch (Any)` on `hook2` with `DetailerHookCombine`. The Switch selects input 1, `UnsamplerDetailerHookProvider`, and the bar after `input1` shows it. That hook takes the latent back towards noise before each cycle. The armor comes out rustier: rust covers most of the thigh plates, and the lower edge of the waist plates is rusty too.
+* The upper one, titled `denoise schedule + Unsampler`, joins the same scheduler on `hook1` and a `Switch (Any)` on `hook2` with `DetailerHookCombine`. The Switch selects input 1, `UnsamplerDetailerHookProvider`, and the bar after `input1` shows it. That hook takes the latent back towards noise before each cycle. The armor comes out rustier: rust covers most of the thigh plates, and a line of rust runs along the waist.
 * The three previews at the bottom right show the picture before, the result of the schedule alone and the result with Unsampler, side by side at the same size.
-* Input 2 of the Switch is `NoiseInjectionDetailerHookProvider`. Up to V9.4 it needs the ComfyUI_Noise node pack; without it, `select` 2 stops the run with the error `'BNK_NoisyLatentImage', 'BNK_InjectNoise' nodes are not installed.` Since V9.5 it runs without that pack.
+* Input 2 of the Switch is `NoiseInjectionDetailerHookProvider`. It needs no other node pack.
 
 Combine the scheduler with noise injection or Unsampler using the next two
 sections. Add [Advanced Options](detailer_advanced_options.md) when you also
@@ -123,8 +123,7 @@ want to compare or select the completed cycle images.
 Use `NoiseInjectionDetailerHookProvider` to add noise to the current latent
 before sampling a cycle. This can give a later pass more room to change the
 region while a denoise scheduler gradually reduces refinement strength.
-Up to V9.4 the hook requires the ComfyUI_Noise node pack. Since V9.5 the Impact Pack
-carries that code, and the hook needs no other node pack.
+The hook needs no other node pack.
 
 1. Keep the denoise scheduler on `DetailerHookCombine.hook1`.
 2. Connect the noise-injection hook to `hook2`, then the Combine to the Detailer.
@@ -137,10 +136,8 @@ carries that code, and the hook needs no other node pack.
 In the [cycle hook example](../workflow/detailer-hook-v2.png), set `select` of the
 `Switch (Any)` to 2 to take this branch. The hook there uses `from_start`, CPU
 noise, `start_strength` 9 and `end_strength` 1, with three cycles of denoise 0.6,
-0.45 and 0.3. The strengths of the three cycles are 9, about 6.33 and about 3.67:
-the injection does not reach `end_strength` on the last cycle. Those are the
-settings of the example, not defaults for every model. Up to V9.4 that branch does
-not run without the ComfyUI_Noise node pack.
+0.45 and 0.3. The strengths of the three cycles are 9, 5 and 1: the last cycle
+gets `end_strength`. Those are the settings of the example, not defaults for every model.
 
 With `skip_start` and `cycle=1`, no injection occurs. When comparing the noise
 and Unsampler branches, keep the input, Detailer seed and denoise schedule fixed.
@@ -165,9 +162,9 @@ let you control that preparation separately from the following refinement.
 In the [cycle hook example](../workflow/detailer-hook-v2.png), `select` 1 of the
 `Switch (Any)` takes the Unsampler hook. The hook there uses `steps` 20,
 `start_end_at_step` 16, `end_end_at_step` 20, `cfg` 8, `euler`, `normal`,
-`normalize` disable and `from_start`. It stops at step 16, 17 and 18 in the three
-cycles. It uses the model and the negative prompt of the `MaskDetailer (pipe)`,
-and its own positive prompt `perfect armor, clean, glossy, polished`.
+`normalize` disable and `from_start`. It uses the model and the negative prompt of
+the `MaskDetailer (pipe)`, and its own positive prompt
+`perfect armor, clean, glossy, polished`.
 
 * The Unsampler is part of the Impact Pack. It needs no other node pack.
 * It runs the sampler backwards with its own prompts. In the example the positive
@@ -253,12 +250,12 @@ and you want to see the image as each processed region is pasted back.
 * `KSampler (pipe)` samples a 512 x 768 photo of a woman in a white linen shirt, black jeans and white sneakers walking in a white room, with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` and 30 steps of `dpmpp_2m_sde` and `karras`. `Upscale Image By` enlarges it to 1024 x 1536.
 * `Make Tile SEGS` cuts the enlarged picture into tiles of 512 pixels with `crop_factor` 1.5. `Detailer (SEGS/pipe)` takes the models and prompts from the `basic_pipe` of `KSampler (pipe)` and redraws the crop region of each tile at `denoise` 0.35 with the prompt of the picture.
 * The picture is taken after the run. `PreviewDetailerHookProvider` shows the whole image as it was after the last paste. During the run it changes after each tile.
-* Up to V9.4 the node stays empty while the Detailer runs and shows only the last picture when the run ends. Since V9.5 it shows each paste while the Detailer runs, as in the video.
+* It shows each paste while the Detailer runs, as in the video.
 * The picture on the hook node is a WebP file of `quality` 95, so it is close to the Detailer's output, not equal to it.
 
 [![The Preview hook node shows the picture after each of the 12 tiles while Detailer (SEGS/pipe) runs](../video/preview-detailer-hook.gif)](../video/preview-detailer-hook.mp4)
 
-* The video is the run of the workflow above on V9.5. The node shows each of the 12 tiles about 0.3 seconds after it is sampled.
+* The video is the run of the workflow above. The node shows each of the 12 tiles about 0.3 seconds after it is sampled.
 
 Combine Preview with a scheduler or a custom sampler to keep both behaviors.
 Preview updates after pasting; it does not select a cycle or provide an `IMAGE`
@@ -340,7 +337,7 @@ The hooks of this section change it.
 
 ### Give the long side the margin of the short side
 
-`CropRegionEqualMarginDetailerHookProvider` came with V9.4. It has no options.
+`CropRegionEqualMarginDetailerHookProvider` has no options.
 
 * `crop_factor` multiplies both sides of the box, so a tall or wide box gets a
   much larger margin on its long side. With `crop_factor` 3, a box of 100 x 300
@@ -363,8 +360,6 @@ The hooks of this section change it.
 
 ### Use a crop factor per side
 
-`CropRegionXYFactorDetailerHookProvider` came with V9.4.
-
 * `crop_factor_x` sets the width of the crop region as a multiple of the width
   of the box, and `crop_factor_y` the height as a multiple of its height. Both
   are 3.0 by default, and at least 1.0.
@@ -379,8 +374,6 @@ The hooks of this section change it.
 * `CropRegionXYFactorDetailerHookProvider` with `crop_factor_x` 4.0 and `crop_factor_y` 1.2 makes a wide, low crop region of 213 x 194: four times the width of the box and 1.2 times its height.
 
 ### Make crop regions a multiple of a size
-
-`CropRegionMultipleDetailerHookProvider` came with V9.4.
 
 * `multiple` is 64 by default, from 8 to 1024 in steps of 8. The width and the
   height of each crop region become a multiple of it.
@@ -397,8 +390,7 @@ The hooks of this section change it.
 
 ### Apply a crop region hook to existing SEGS
 
-`Apply Crop Region Hook (SEGS)` (`ImpactSEGSApplyCropRegionHook`) came with V9.4.
-It gives each SEG of `segs` the crop region that `detailer_hook` makes of it, as a
+`Apply Crop Region Hook (SEGS)` (`ImpactSEGSApplyCropRegionHook`) gives each SEG of `segs` the crop region that `detailer_hook` makes of it, as a
 detector with that hook does.
 
 * Use it on SEGS from nodes that take no hook, such as `Make Tile SEGS` and
@@ -421,7 +413,7 @@ detector with that hook does.
 
 ## Round the corners of the mask
 
-`SEGSRoundCornersDetailerHookProvider` came with V9.4. It rounds the corners of
+`SEGSRoundCornersDetailerHookProvider` rounds the corners of
 the mask of each detection. A box detector gives a rectangular mask, and the
 Detailer pastes the refined crop through it, so the corners of the box can show.
 
@@ -501,7 +493,7 @@ attempt; rejected attempts are excluded.
 
 ## Sample each crop at a listed resolution
 
-`SamplingSizeDetailerHookProvider` came with V9.5. It makes the Detailer sample
+`SamplingSizeDetailerHookProvider` makes the Detailer sample
 each crop at one of the resolutions that you list, such as the sizes a model was
 trained on. `guide_size` and `max_size` then no longer set the size of a crop.
 
@@ -562,8 +554,7 @@ What the hook does:
 
 * At a detector, it cuts the crop region of each detection to the aspect ratio
   of `mode`, so that the crop is not stretched. The box keeps its place in the
-  region. Before V9.3.1 the region was cut from one side, and a box in the middle
-  of its region could end up at the edge of the new region or partly outside it.
+  region.
 * While sampling, it samples each crop at the size of `mode`, whatever
   `guide_size` and `max_size` say. It samples a batch of two latents and keeps
   the first.
@@ -612,7 +603,7 @@ What each example of this page needs to run:
 
 | Example | Models | Example image | Other node pack |
 | --- | --- | --- | --- |
-| [detailer-hook-v2.png](../workflow/detailer-hook-v2.png) | `SDXL/juggernautXL_juggernautX.safetensors` | [hooks-armor.png](../images/inputs/hooks-armor.png) | ComfyUI_Noise, only for Switch input 2 and only up to V9.4 |
+| [detailer-hook-v2.png](../workflow/detailer-hook-v2.png) | `SDXL/juggernautXL_juggernautX.safetensors` | [hooks-armor.png](../images/inputs/hooks-armor.png) | none |
 | [hooks-variation-seed.png](../workflow/hooks-variation-seed.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors`, `bbox/face_yolov8m.pt` | [sam-two-people.png](../images/sam-two-people.png) | none |
 | [detailer-with-detail-daemon.png](../workflow/detailer-with-detail-daemon.png) | an SD1.5 model, `bbox/face_yolov8m.pt`, `sam_vit_b_01ec64.pth` | none | Detail Daemon |
 | [PreviewDetailerHookProvider-v2.png](../workflow/PreviewDetailerHookProvider-v2.png) | `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` | none | none |

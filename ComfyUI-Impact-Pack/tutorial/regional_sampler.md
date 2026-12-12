@@ -50,12 +50,11 @@ How `RegionalSampler` samples:
 Its widgets:
 
 * `seed`: the seed of the noise.
-* `steps`: the number of steps it samples. `denoise`: as in `KSampler`. Below 1.0 it starts from the latent with less noise, for img2img. At 0 the node stops with `ZeroDivisionError`, where `KSampler` returns its input.
+* `steps`: the number of steps it samples. `denoise`: as in `KSampler`. Below 1.0 it starts from the latent with less noise, for img2img. At 0 the node returns the latent it was given.
 * `base_only_steps`: how many of the `steps` the base only stage takes. It sets a stable composition before the regions are sampled.
-    * Keep it at 1 or more. With 0 the result is noise.
 * `seed_2nd` and `seed_2nd_mode`: a second noise after the base only stage.
     * **ignore** (the default): no second noise. The base only stage returns its latent with the noise that is left, and the regional stage samples it on.
-    * Every other mode: the base only stage removes all noise, then new noise with a second seed is added and the regional stage starts. The result is noise with these modes. Keep **ignore**.
+    * Every other mode: the base only stage removes all noise, then new noise with a second seed is added and the regional stage starts.
         * **fixed**: the second seed is `seed_2nd`.
         * **seed+seed_2nd**: the second seed is `seed` + `seed_2nd`.
         * **seed-seed_2nd**: the second seed is `seed` - `seed_2nd`.
@@ -65,15 +64,14 @@ Its widgets:
 * `overlap_factor`: grows each region mask with a square of this size. The mask grows by about half of `overlap_factor` on every side, in pixels of the mask.
     * A mask at the size of the picture grows by about 5 pixels with the default 10. That is less than one pixel of the latent. Raise it for a wider border.
 * `restore_latent`: **enabled** (the default) keeps, after the step of each region, only the part inside its grown mask. The rest is put back as it was before that step. Keep it enabled; the option is there for old workflows.
-    * With a sampler that draws its own noise, the area outside the mask is put back after every step, whatever this option is set to (V9.1.1 or later). See [Samplers that draw their own noise](#samplers-that-draw-their-own-noise).
-* `additional_mode`, `additional_sampler` and `additional_sigma_ratio`: a second sampling of each step for the samplers `uni_pc`, `uni_pc_bh2`, `dpmpp_sde`, `dpmpp_sde_gpu`, `dpmpp_2m_sde`, `dpmpp_2m_sde_gpu`, `dpmpp_3m_sde` and `dpmpp_3m_sde_gpu`. With them a region is not denoised properly in a single step, and the harmony of the picture breaks. With any other sampler these three widgets do nothing.
+    * With a sampler that draws its own noise, the area outside the mask is put back after every step, whatever this option is set to. See [Samplers that draw their own noise](#samplers-that-draw-their-own-noise).
+* `additional_mode`, `additional_sampler` and `additional_sigma_ratio`: a second sampling of each step for the samplers `uni_pc`, `uni_pc_bh2`, `dpmpp_sde`, `dpmpp_sde_gpu`, `dpmpp_2m_sde`, `dpmpp_2m_sde_gpu`, `dpmpp_3m_sde` and `dpmpp_3m_sde_gpu`. With any other sampler these three widgets do nothing.
     * `additional_mode`:
         * **DISABLE**: no second sampling.
         * **ratio additional**: the sampler of the region samples the step, then `additional_sampler` samples it again with the noise levels times `additional_sigma_ratio`. The total denoise grows.
         * **ratio between** (the default): the sampler of the region samples the step with the noise levels times 1 - `additional_sigma_ratio`, then `additional_sampler` with the noise levels times `additional_sigma_ratio`. The total denoise stays the same.
     * `additional_sampler`: **AUTO** takes `dpm_fast` for `uni_pc`, `uni_pc_bh2`, `dpmpp_sde` and `dpmpp_sde_gpu`, and `dpmpp_2m` for the four `..._2m_sde` and `..._3m_sde` samplers. The other options take that sampler.
     * The second sampling takes more time. The base only stage has none.
-    * For a new picture, prefer a sampler that these three widgets leave alone, such as `dpmpp_2m` or `euler`. With `dpmpp_2m_sde` and **ratio between** the picture comes out soft and flat, and with **DISABLE** its regions do not fit together.
 * While it runs, the node shows the step and the region it samples.
 
 
@@ -135,7 +133,6 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
     * `variation_strength` 0 (the default) changes nothing. At 1.0 the noise inside the mask is the noise of `variation_seed`.
     * `variation_method`: **linear** mixes the two noises and scales the result back to the strength of a noise. **slerp** blends them along a sphere.
     * The variation is mixed in where the noise is made: in the base only stage of `RegionalSampler`, and in the first step of `RegionalSamplerAdvanced` with `add_noise` enabled. With `add_noise` disabled it does nothing.
-    * With the variation on, the noise is 0 where the mask, scaled to the latent, is between 0 and 1, such as along a blurred edge. Use a mask with hard edges for it.
 
 [![The right girl of the img2img example with a variation of the noise of her region](../workflow/regional-prompt-variation.png)](../workflow/regional-prompt-variation.png)
 
@@ -167,16 +164,14 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 
 * It has no base only stage, no `denoise` and no second seed. Every step from `start_at_step` on is a regional step.
 * Give it a latent that another sampler has started. Run the first steps on the whole picture with `KSampler (Advanced/pipe)` and `return_with_leftover_noise` enabled, then continue with `RegionalSamplerAdvanced` with `add_noise` disabled.
-    * With `add_noise` enabled on an empty latent, the picture comes out flat and blurry, and the base prompt hardly shows.
 * To finish the picture with one prompt, stop at an `end_at_step` with `return_with_leftover_noise` enabled, and sample the rest with `KSampler (Advanced/pipe)` and `add_noise` disabled.
-* The last step of the range is sampled in the base region only, and with `restore_latent` enabled its result is dropped. So the regions stop one step early: the latent it returns has the noise level of step `end_at_step` - 1.
 
 [![RegionalSamplerAdvanced between two KSampler (Advanced/pipe) nodes](../workflow/regional-sampler-advanced.png)](../workflow/regional-sampler-advanced.png)
 
 * The masks, prompts and providers are those of [regional prompts](#regional-prompts). All three samplers take 25 steps with seed 5.
 * The first `KSampler (Advanced/pipe)` samples steps 0 to 2 with the base prompt on the whole picture and returns the latent with the noise that is left.
 * `RegionalSamplerAdvanced` samples steps 2 to 22 in the regions, with `add_noise` disabled and `return_with_leftover_noise` enabled.
-* The second `KSampler (Advanced/pipe)` takes the pipe of the first and samples from step 21, one step before the `end_at_step` of `RegionalSamplerAdvanced`, to the end, with `add_noise` disabled. The last steps run with the base prompt alone.
+* The second `KSampler (Advanced/pipe)` takes the pipe of the first and samples from step 21 to the end, with `add_noise` disabled. The last steps run with the base prompt alone.
 * The result is nearly the same picture as in [regional prompts](#regional-prompts), which uses the same seed and 2 base only steps: the pink jacket, the green tie and the yellow pleated skirt.
 
 
@@ -184,15 +179,13 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 
 Samplers such as `euler_ancestral`, `dpmpp_2s_ancestral` and `lcm` add new noise in every step. The Regional Sampler samples one step at a time, first the base region and then each region, so such a sampler is called once for every step.
 
-* Up to V9.1, each of these calls drew the same noise and added it outside the mask as well. The result of `RegionalSampler`, `RegionalSamplerAdvanced` and `TwoAdvancedSamplersForMask` with such a sampler was noise.
-* Since V9.1.1, such a sampler gets a seed of its own for each step, and the latent outside its mask is put back after the step. These samplers can be used in `KSamplerAdvancedProvider` like any other.
-* Samplers without noise, such as `euler` or `dpmpp_2m`, and the `..._sde` samplers are sampled as before. Their results do not change.
+* Such a sampler gets a seed of its own for each step, and the latent outside its mask is put back after the step. These samplers can be used in `KSamplerAdvancedProvider` like any other.
 
 The workflow below is the workflow of [regional prompts](#regional-prompts) with `euler_ancestral` in every `KSamplerAdvancedProvider` and in the `KSampler (pipe)`.
 
 [![Regional sampling with euler_ancestral](../workflow/regionalsampling-ancestral.png)](../workflow/regionalsampling-ancestral.png)
 
-* `RegionalSampler`, on the right, returns a picture, not noise: the girl wears the pink jacket, the dark green tie and the yellow pleated skirt, among the tables and chairs of the cafe.
+* `RegionalSampler`, on the right, returns a picture: the girl wears the pink jacket, the dark green tie and the yellow pleated skirt, among the tables and chairs of the cafe.
 * `KSampler (pipe)`, on the left, with all colors in one prompt mixes them up: the jacket comes out yellow, the tie pink and the skirt pale green.
 
 

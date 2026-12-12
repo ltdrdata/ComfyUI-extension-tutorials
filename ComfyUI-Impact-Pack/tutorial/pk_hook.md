@@ -5,7 +5,7 @@ A `PK_HOOK` changes the settings of an upscaler from step to step of an iterativ
 * A `PK_HOOK` goes into the `pk_hook_opt` input of `PixelKSampleUpscalerProvider`, `PixelTiledKSampleUpscalerProvider` and their pipe variants. `TwoSamplersForMask Upscaler Provider` and its pipe variant take one hook for each of their samplers.
 * `Iterative Upscale (Latent/on Pixel Space)` and `Iterative Upscale (Image)` tell the hook which step runs, so the hook sets the values of that step.
 * `DenoiseScheduleHookProvider`, `CfgScheduleHookProvider` and `StepsScheduleHookProvider` move `denoise`, `cfg` or the sampling `steps` of the upscaler to a target value. See [their options](upscale.md#denoiseschedulehookprovider-cfgschedulehookprovider-stepsschedulehookprovider).
-* `NoiseInjectionHookProvider` adds noise to the latent of each step before it is sampled. Up to V9.4 it needs the [ComfyUI_Noise](https://github.com/BlenderNeko/ComfyUI_Noise) extension; since V9.5 it needs no other nodepack. See [its options](upscale.md#noiseinjectionhookprovider).
+* `NoiseInjectionHookProvider` adds noise to the latent of each step before it is sampled. It needs no other nodepack. See [its options](upscale.md#noiseinjectionhookprovider).
 * `UnsamplerHookProvider` runs a sampler backwards on the latent of each step before it is sampled, which takes it back towards noise. The Unsampler is part of the Impact Pack. See [its options](upscale.md#unsamplerhookprovider).
 * `PixelKSampleHookCombine` joins two hooks. It is explained below.
 * The tiled providers apply every hook.

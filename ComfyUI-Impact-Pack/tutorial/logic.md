@@ -18,7 +18,7 @@ These nodes hold values, compare them and choose with the result: which value go
 
 ### ImpactInt on the select of a switch
 
-Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the range of that `select`. One `ImpactInt` can then set several switches together without naming an input that a switch does not have.
+An `ImpactInt` that is linked to the `select` of a switch takes the range of that `select`. One `ImpactInt` can then set several switches together without naming an input that a switch does not have.
 
 * It holds for `Switch (Any)`, the legacy switches and `Inversed Switch (Any)`. The range goes from 1 to the number of linked inputs, or of linked outputs for `Inversed Switch (Any)`.
 * A new `ImpactInt` holds 0. When you link it to `select` it becomes 1, and a number above the range comes down to its top.
@@ -26,7 +26,6 @@ Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the 
 * Only a direct link to `select` counts, not one through a `Reroute` or into a subgraph. An `ImpactInt` linked to another input of a switch keeps its range.
 * Only `ImpactInt` takes the range. The core `Int` node linked to `select` takes any number, also one without an input. [When the switch returns None](#when-the-switch-returns-none) shows what the switch then does.
 * A workflow that was saved with a number outside the range loads with that number. The range holds from the next change on.
-* Up to V9.4, an `ImpactInt` on `select` takes any number from 0.
 
 [![An ImpactInt linked to the select of two switches takes their range](../video/impactint-range.gif)](../video/impactint-range.mp4)
 
@@ -58,7 +57,6 @@ Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the 
 
 * A value whose text is a decimal number, such as `1.5` or `-3`, gives that number. `INT` drops the decimals, so 1.5 gives 1 and -1.5 gives -1. `BOOLEAN` is true for every number except 0.
 * The text `false`, in any case, and the boolean false give 0 and false.
-* Any other value gives 1 and true. This includes an empty text and the text `1e5`.
 * `STRING` is the value as text.
 
 [![ImpactConvertDataType turns the text -1.5 into four types](../workflow/logic-convert.png)](../workflow/logic-convert.png)
@@ -131,7 +129,7 @@ Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the 
 
 * Both switches take the same text at `input1`. The first selects `input1` and gives the text, so `bool` is true. The bar stands after its `input1`.
 * The second selects `input2`, which has no link. It gives `None`, so `bool` is false. Its `select` comes from a link, so the fainter bar after `input2` shows what the last run took.
-* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link can name an input without a link. Here the `ImpactInt` holds 2, a number that the workflow was saved with. Since V9.5 an `ImpactInt` on `select` no longer takes a typed 2 here, see [ImpactInt on the select of a switch](#impactint-on-the-select-of-a-switch): to build this by hand, link the core `Int` node.
+* The `select` widget of `Switch (Any)` goes only up to the number of linked inputs. A `select` from a link can name an input without a link. Here the `ImpactInt` holds 2, a number that the workflow was saved with. An `ImpactInt` on `select` does not take a typed 2 here, see [ImpactInt on the select of a switch](#impactint-on-the-select-of-a-switch): to build this by hand, link the core `Int` node.
 
 ### SEGS isn't Empty
 
@@ -147,11 +145,10 @@ Since V9.5, an `ImpactInt` that is linked to the `select` of a switch takes the 
 
 ### MASK isn't Empty
 
-Since V9.5, `MASK isn't Empty` (`ImpactIsNotEmptyMask`) is true when the mask has at least one pixel that is not 0, and false for a black mask. Give it a mask to skip the work on a picture where nothing is masked.
+`MASK isn't Empty` (`ImpactIsNotEmptyMask`) is true when the mask has at least one pixel that is not 0, and false for a black mask. Give it a mask to skip the work on a picture where nothing is masked.
 
 * A mask batch is true when any mask of the batch has such a pixel.
 * A faint pixel counts too. To count faint values as black, put [ToBinaryMask](masks.md#tobinarymask) before it.
-* Up to V9.4, `MASK to SEGS` with `combined` on and `SEGS isn't Empty` after it give the same answer.
 
 The workflow below inpaints the area that is painted in the mask editor of `Load Image`, and passes a picture without a mask on as it is.
 
@@ -172,8 +169,6 @@ The workflow below inpaints the area that is painted in the mask editor of `Load
 
 `ImpactMinMax` returns the greater of `a` and `b` with `mode` at `max`, and the smaller with `min`.
 
-* The output is an `INT` socket, but the node does not convert the value. With two floats it returns a float, so give it whole numbers.
-
 [![ImpactMinMax gives the longer and the shorter side of a picture](../workflow/logic-minmax.png)](../workflow/logic-minmax.png)
 
 * `ImpactImageInfo` gives the `width` 1024 and the `height` 576 of the picture. Both `ImpactMinMax` nodes take the width at `a` and the height at `b`.
@@ -185,10 +180,10 @@ The workflow below inpaints the area that is painted in the mask editor of `Load
 
 * `Switch (Any)` passes on one of its inputs, and `Inversed Switch (Any)` sends its input to one of its outputs. [Switch (Any) / InversedSwitch (Any)](switch.md) explains them and `sel_mode`.
 * `Switch (Any)` has two more outputs. `selected_label` gives the label of the selected input slot, and `selected_index` gives the value of `select`.
-* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. Since V9.5, `Inversed Switch (Any)` has it before the label of the output that it sends to.
+* A bar after the label of an input shows the input that `Switch (Any)` passes on, and a light band runs behind that row. The bar follows `select` when you change it. It shows with and without **Modern Node Design (Nodes 2.0)**. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` have the bar too. `Inversed Switch (Any)` has it before the label of the output that it sends to.
 * When `select` has a link, the number is known only when the switch runs. Before the first run, no input has the bar. After a run, a fainter bar and band show the input that this run took. The next run can take another input.
 * A collapsed switch shows no bar. Zoomed far out, where the canvas hides the labels, the bar is hidden too.
-* Since V9.5, a node that is linked to a switch can select itself there with a button of the selection toolbox. See [Select a branch from one of its nodes](switch.md#select-a-branch-from-one-of-its-nodes).
+* A node that is linked to a switch can select itself there with a button of the selection toolbox. See [Select a branch from one of its nodes](switch.md#select-a-branch-from-one-of-its-nodes).
 * With **Settings** > **Impact Pack** > **Switch (Any)** > **Name inputs after the connected node** on, a link to an input without a label labels that input `<number> - <title of the linked node>`, such as `2 - landscape: 768 x 512` in the picture below. `selected_label` gives that label. The setting is off by default.
 * The setting never changes a label that you typed, and loading a workflow changes no label. When you remove a link in the middle, the labels of the inputs below it take their new numbers.
 
@@ -213,17 +208,16 @@ The workflow below inpaints the area that is painted in the mask editor of `Load
 `Switch (Any)` returns `None` when `select` names an input without a link, and passes on a `None` that the selected input gives. A node that takes the `None` usually fails. The page then marks where the `None` came from.
 
 * The mark is an orange frame and a bubble above the node, with the reason. It shows only with the **Modern Node Design (Nodes 2.0)** setting on.
-* The page marks the switch when the node that fails takes the output of the switch directly.
+* The page marks the switch when the node that fails takes the output of the switch directly. `Switch (latent/legacy)` and `Switch (SEGS/legacy)` are marked as `Switch (Any)` is.
 * `select` names an input without a link: the switch is marked, for example with `returned None: select is 3, input3 has no link`.
 * The selected input gave `None`: the switch is marked with `passed on the None of input1`, and the node that gave it with `gave None to the Switch (Any)`.
 * The button on a bubble removes that mark. The next **Run** removes all marks.
-* Only `Switch (Any)` is marked, not `Switch (latent/legacy)` or `Switch (SEGS/legacy)`.
 * The server log also names the switch, the `select` and the reason.
 * To use the `None` on purpose, test it with `ImpactIfNone`. A run that does not fail shows no mark.
 
 [![The page marks a Switch (Any) that returned None](../workflow/logic-switch-none.png)](../workflow/logic-switch-none.png)
 
-* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link. The workflow was saved with that 3. Since V9.5 an `ImpactInt` on `select` no longer takes a typed 3 here: to build this by hand, link the core `Int` node.
+* `ImpactInt` gives `select` 3, but only `input1` and `input2` have a link. The workflow was saved with that 3. An `ImpactInt` on `select` does not take a typed 3 here: to build this by hand, link the core `Int` node.
 * The switch returns `None`, and `Invert Image Colors` fails on it. The page marks the switch with the reason.
 * The fainter bar after `input3` shows that the run took `input3`, the input without a link.
 * Turn the Nodes 2.0 setting on before you run the picture.
@@ -311,7 +305,6 @@ The examples are on [Image Sender, Image Receiver, Latent Sender, Latent Receive
 
 * `node_id` names the target node, and `widget_name` names its widget, such as `seed`.
 * `Set Widget Value` sets the value of the input that has a link: `boolean_value`, `int_value`, `float_value` or `string_value`. With several links, the first in that order wins. With none, the node does nothing.
-* The page does not check the type or the range. Give a value of the widget's type, inside its range.
 * `Set Mute State` with `set_state` at `mute` mutes the target, and with `active` makes it active. It cannot bypass a node.
 * Both return their `signal` input as `signal_opt`. Lead `signal` from the node that must run before them.
 
@@ -331,7 +324,6 @@ The examples are on [Image Sender, Image Receiver, Latent Sender, Latent Receive
 * The server writes `value` into the widget `widget_name` of the node `node_id` in the prompt, and the page shows the new value in that widget. The prompt that you queued already uses it.
 * They act on every prompt, also when nothing about them changed.
 * `Remote Boolean (on prompt)` sets only a boolean widget. `Remote Int (on prompt)` sets an integer or a float widget.
-* `Remote Int (on prompt)` also writes its number into a boolean widget. The toggle then holds a number, and 5 gave true. Use `Remote Boolean (on prompt)` for a toggle.
 * The node does nothing when the target is not in the prompt, for example because it is muted. It also does nothing when the target has no widget of that name, when that widget has a link, or when the widget holds a type that the node does not set.
 * They act before the other prompt handlers of the pack. A `Remote Int (on prompt)` can therefore set the `select` of a switch in `select_on_prompt` mode.
 
@@ -395,7 +387,7 @@ To repeat a workflow until a condition is true, use `ImpactConditionalStopIterat
 ### ImpactImageInfo and ImpactLatentInfo
 
 * `ImpactImageInfo` returns the number of images in the batch as `batch`, the size in pixels as `height` and `width`, and the number of channels as `channel`.
-* `ImpactLatentInfo` returns the same for a latent. `height` and `width` are the size of the latent times 8, and `channel` is the number of latent channels. For a video latent, which has a frame axis, `height` gives the number of frames times 8, and `width` the height of the latent times 8.
+* `ImpactLatentInfo` returns the same for a latent. `height` and `width` are the size of the latent times 8, and `channel` is the number of latent channels. For a video latent they are the size of a frame.
 
 [![ImpactImageInfo with the size of a picture](../workflow/logic-image-info.png)](../workflow/logic-image-info.png)
 
