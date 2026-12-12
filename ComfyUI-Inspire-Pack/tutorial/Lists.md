@@ -43,9 +43,10 @@ The values that `Float Range (Inspire)` makes:
 
 * 0 to 1 in steps of 0.25 gives 0.0, 0.25, 0.5, 0.75, 1.0.
 * `ensure_end` makes `stop` the last value. 0 to 1 in steps of 0.3 gives 0.0, 0.3, 0.6, about 0.9 and 1.0 when `ensure_end` is enabled, and ends at about 0.9 when it is disabled. When `stop` falls on a step, as with 0.25, it is in the list either way.
-* Each value is the one before plus `step`, so a step such as 0.1 or 0.3 gathers a small rounding error, and the later values are not exact: 0 to 1 in steps of 0.1 gives twelve values, a value just under 1.0 and then 1.0. Use a step such as 0.25 or 0.5 when exact values matter.
-* A `start` above `stop` counts down, with the steps counted from the lower value: 1 to 0 in steps of 0.3 gives 1.0, about 0.9, 0.6, 0.3 and 0.0.
+* Each value is the one before plus `step`, so a step such as 0.1 or 0.3 gathers a small rounding error, and the later values are not exact. A value that misses `stop` by that error alone still counts as `stop`: 0 to 1 in steps of 0.1 with `ensure_end` enabled gives eleven values, about 0.9 and then 1.0, and 0 to 0.3 in steps of 0.1 with `ensure_end` disabled gives 0.0, 0.1, 0.2 and about 0.3. Use a step such as 0.25 or 0.5 when exact values matter.
+* A `start` above `stop` counts down from `start`: 1 to 0 in steps of 0.3 gives 1.0, 0.7, about 0.4, about 0.1 and 0.0.
 * `limit` is the largest number of values, from 2 to 4096. The default is 100. When `limit` cuts the list short and `ensure_end` is enabled, the list still ends with `stop`: 0 to 1 in steps of 0.25 with `limit` 3 gives 0.0, 0.25, 1.0.
+* Counting down, `limit` keeps the values from `start`: 1 to 0 in steps of 0.25 with `limit` 3 gives 1.0, 0.75, 0.0, and 1.0, 0.75, 0.5 with `ensure_end` disabled.
 * A `step` of 0, or `start` equal to `stop`, gives one value: `start`.
 * `start` and `stop` go from -100 to 100, and `step` from 0 to 100.
 * The values are `FLOAT`. Connect them to a `FLOAT` input, such as `cfg` or `denoise`.
@@ -113,7 +114,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 * The first turn makes 640 x 960, the second 960 x 1440. `after the loop` shows the result: the same woman on the same steps, with sharper eyes, hair and sneakers.
 * Each pass redraws the picture, so small details drift from the photo: here the hair comes out a lighter brown. A lower denoise keeps more of the photo and adds less detail.
 * The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors`, seed 1, 28 steps and `dpmpp_2m_sde` with `karras`.
-* A list of one item without `initial_input` gives that item as the result, and the nodes inside the loop do not run. Up to V1.26 the run stopped with an error.
+* A list of one item without `initial_input` gives that item as the result. The nodes inside the loop do not run, nor a node outside it that takes `item`.
 
 ### What runs in each turn
 
@@ -133,7 +134,7 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 * `If/Else Switch` passes `remained_list` on while the picture is narrower than 960 pixels, and the output of `Drop Items (Inspire)` once it is 960 pixels wide.
 * The first pass makes 640 x 960 and the second 960 x 1440, so the loop stops after two of the four passes. The turn that reaches the size still counts: `after the loop` shows its picture, the same as in The starting value.
 * The size decides how many passes run, so a smaller photo gets more of them. The check comes after each pass, so a photo that is already 960 pixels wide still gets one.
-* After `Drop Items (Inspire)`, the badge shows the loop as done: `4/4 steps`, after two turns.
+* After `Drop Items (Inspire)`, the badge counts the turns that ran: `2/4 steps`.
 * Give `Drop Items (Inspire)` the `remained_list` of the `▶Foreach List (Inspire)` of the same loop.
 
 ## List Counter and Random Generator for List
@@ -147,13 +148,13 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 * `signal` passes the list on unchanged. Here it brings the prompts to `CLIP Text Encode (Prompt)`, so each prompt runs with its own seed.
 * `List Counter (Inspire)` counts the prompts: 1, 2, 3 with `base_value` 1. With `base_value` 0 it counts 0, 1, 2.
 * `file name` is a `Format Text` with `landscape_{a}_seed_{b}`: the count and the seed. `file names` shows the three names, and `Save Image` saves the pictures as `landscape_1_seed_…_00001_.png` and so on, so the seed of each picture is in its file name.
-* The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors` at 768 x 512, with 28 steps of `dpmpp_2m_sde` and `karras`. The pictures are from V1.25, where every run gets other random seeds, so your pictures differ from these.
+* The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors` at 768 x 512, with 28 steps of `dpmpp_2m_sde` and `karras`.
 
 ### List Counter
 
 * The count starts at `base_value` and goes up by one for each item, in the order of the list.
 * A single value, not a list, gives `base_value`.
-* The count starts again when a run starts. Up to V1.26 it started again when a run was queued, so a run queued while another one ran went on from the count of that one.
+* The count starts again when a run starts.
 
 [![Three prompts, each with its own seed and file name](../workflow/lists-seed-per-item.png)](../workflow/lists-seed-per-item.png)
 
@@ -166,9 +167,9 @@ In [A row of pictures over cfg](#a-row-of-pictures-over-cfg), `Stitch Images` of
 ### Random Generator for List
 
 * `random_value` can go to `seed` of a sampler, to give each item a random seed.
-* Since V1.26 `seed` sets the values: the same `seed` gives the same values in every run and in every node. The item at place n gets the value of `seed` + n, so `seed` 8 gives the values of `seed` 7 moved by one item. Up to V1.25 `seed` does not change the values: each run of the node gives other values, also with the same `seed`, and two nodes with the same `seed` give different values.
+* `seed` sets the values: the same `seed` gives the same values in every run and in every node. The item at place n gets the value of `seed` + n, so `seed` 8 gives the values of `seed` 7 moved by one item.
 * A run in which nothing before the node changed does not run it again, and the values stay.
-* Up to V1.25, for seeds that you can repeat, use `List Counter (Inspire)` and set the first seed with `base_value`, or keep the seed in the file name, as in the [first workflow of this section](#list-counter-and-random-generator-for-list).
+* Each run starts again at the first place.
 
 ## RGB Hex To HSV
 

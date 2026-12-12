@@ -30,7 +30,7 @@ The samplers of the Inspire Pack sample as the `KSampler` of ComfyUI does, with 
 
 * `CPU` makes the noise on the CPU, as the `KSampler` of ComfyUI does. With `batch_seed_mode` set to `comfy` and no variation, `KSampler (inspire)` gives the picture of the `KSampler` of ComfyUI.
 * `GPU(=A1111)` makes the noise on the GPU, the way the A1111 WebUI makes it. The same seed then gives other noise, and another picture.
-* Since V1.26, on a machine where ComfyUI runs on the CPU only, `GPU(=A1111)` follows the seed and gives the picture of `CPU`. Up to V1.25 the seed does not set its noise there. On a device that is neither CUDA nor the CPU, such as a Mac, the pack seeds the noise with `torch.cuda.manual_seed`, which seeds the CUDA device only, so the seed does not set the noise of `GPU(=A1111)`. Use `CPU` there.
+* On a machine where ComfyUI runs on the CPU only, `GPU(=A1111)` follows the seed and gives the picture of `CPU`. On a device that is neither CUDA nor the CPU, such as a Mac, the pack seeds the noise with `torch.cuda.manual_seed`, which seeds the CUDA device only, so the seed does not set the noise of `GPU(=A1111)`. Use `CPU` there.
 * `GPU+internal_seed` and `CPU+internal_seed` make the noise in the same places, and read `internal_seed`. See [internal_seed](#internal_seed).
 
 To make a picture of the A1111 WebUI again, match two more things.
@@ -49,7 +49,7 @@ To make a picture of the A1111 WebUI again, match two more things.
 * `comfy` makes the noise of the whole batch from the seed at once, as the `KSampler` of ComfyUI does. Picture 1 is the picture of the seed, the same as picture 1 of `incremental`. The other pictures have no seed of their own, so a batch of 1 cannot make them again.
 * `variation str inc:0.05` gives every picture of the batch the noise of the seed, and mixes in the noise of `variation_seed`. The strength starts at `variation_strength` and grows by 0.05 for each picture: 0.1, 0.15, 0.2 and 0.25 with seed 101 in the workflow. The four pictures of the third preview keep her pose, the cape and the ruin, and the armor changes from picture to picture.
 * `variation str inc:0.01` does the same in steps of 0.01.
-* A latent that carries batch indexes, such as the output of `Get Latent From Batch`, gets the noise of ComfyUI for those indexes. `batch_seed_mode` and the variation are not applied to it.
+* A latent that carries batch indexes, such as the output of `Get Latent From Batch`, gets the noise that those pictures have in the whole batch: with `incremental` the latent at `batch_index` 2 gets the seed + 2, as picture 3 of the batch does, and with `variation str inc` it gets the strength of picture 3. With `comfy` it gets the noise of ComfyUI for those indexes. The variation is mixed in, in each mode.
 
 ### variation_seed and variation_strength
 
@@ -136,17 +136,17 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * The workflow samples the woman in armor of the batch example with Juggernaut XL at 832 x 1216 and `GPU(=A1111)` noise.
 * The upper preview is `KSampler (inspire)` with seed 1. The seed prompt `1` alone gives the same picture.
 * `1, 20:0.03`, in the middle preview, mixes the noise of seed 20 into the noise of seed 1 at 0.03. Her pose, the cape and the ruin stay, and the armor changes.
-* `1, 20:0.03, 33:0.02`, in the lower preview, mixes the noise of seed 33 into that at 0.02, for one more small change.
+* `1, 20:0.03, 33:0.02`, in the lower preview, mixes the noise of seed 33 into that at 0.02, and the armor changes again.
 * The `noise_mode` of `KSamplerAdvanced (inspire)` does not make the start noise here: that noise comes from `noise_opt`.
 
 ### The seed prompt
 
 * The first item is the seed, such as `3`. The items after it are `seed:strength`, separated by commas, such as `3, 8:0.1, 12:0.05`.
-* Each `seed:strength` mixes the noise of that seed into the noise so far, at that strength. At strength 1 the noise is the noise of that seed: `3, 8:1.0` gives the picture of seed 8.
+* Each `seed:strength` mixes the noise of that seed into the noise so far, at that strength, as `variation_strength` of the samplers does, with `variation_method`: `3, 8:0.3` gives the picture of `KSampler (inspire)` with seed 3, `variation_seed` 8, `variation_strength` 0.3 and the same `noise_mode`. See [variation_seed and variation_strength](#variation_seed-and-variation_strength). At strength 1 the noise is the noise of that seed: `3, 8:1.0` gives the picture of seed 8.
 * Line breaks are removed before the prompt is read.
 * Every item after the first needs a strength. There is no default: at strength 1 an item replaces the noise so far, so a default of 1 would drop every item before it. Only the first item, the seed that the others are mixed into, has no strength.
-* An item after the first that is not `seed:strength`, such as `8` or `8:0.1:1`, is skipped. Up to V1.26 nothing says so. After V1.26 the log of ComfyUI names it: `Seed Explorer: skipped '8' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
-* An item with a word in place of a number, such as `eight:0.1`, is skipped. Up to V1.26 the log of ComfyUI shows `IGNORED: SeedExplorer failed to processing` and a Python error. After V1.26 it shows one line: `Seed Explorer: skipped 'eight:0.1' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
+* An item after the first that is not `seed:strength`, such as `8` or `8:0.1:1`, is skipped, and the log of ComfyUI names it: `[Inspire Pack] Seed Explorer: skipped '8' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
+* An item with a word in place of a number, such as `eight:0.1`, is skipped, and the log of ComfyUI shows one line: `[Inspire Pack] Seed Explorer: skipped 'eight:0.1' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
 * `initial_batch_seed_mode` is the `batch_seed_mode` of the first seed: `incremental` or `comfy`.
 * `latent` gives the size and the batch of the noise. Connect `model` when the model is not SD1.5 or SDXL, such as FLUX.1: the noise then gets the channels of that model. Without it, `KSamplerAdvanced (inspire)` stops with `The type of latent input for noise generation does not match the model's latent type`.
 
@@ -166,21 +166,14 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * Then `additional_seed` is set to 8. Click 2 adds `8:0.10`, and `additional_seed` becomes 9.
 * The picture shows the page only: it holds no workflow.
 
-### What to watch for
-
-* Up to V1.25, on a machine with an NVIDIA GPU, use `GPU(=A1111)`. With `CPU` there, every `seed:strength` is skipped, and the log shows `IGNORED: SeedExplorer failed to processing` for each: `3, 8:1.0` gives the picture of `3`. Since V1.26 `CPU` mixes the seeds too: `3, 8:1.0` gives the picture of `8`.
-* Keep the strengths small, 0.05 or less in all, or use 1. Seed Explorer mixes the noises without scaling the sum back, as `linear` of the samplers does, so each item makes the noise weaker: with Juggernaut XL, `1, 20:0.05, 33:0.05` turns the armor and the ruin of the example above into a plain suit and a plain wall.
-* `variation_method` is not read: `slerp` gives the same pixels as `linear`.
-* Up to V1.25, without CUDA, `GPU(=A1111)` does not follow the seed. See [noise_mode](#noise_mode).
-
 ## Composite Noise
 
 `Composite Noise (Inspire)` (`CompositeNoise //Inspire`) pastes the noise `source` into the noise `destination` and returns the result as a `NOISE_IMAGE`. The noises come from `Seed Explorer (Inspire)`, and the result goes into `noise_opt` of `KSamplerAdvanced (inspire)`. The node is in **InspirePack** > **Prompt**.
 
 * `mode` decides where the source goes: `center`, `left-top`, `right-top`, `left-bottom`, `right-bottom`, or `xy` at `x` and `y`.
-* `x` and `y` count cells of the latent, and a cell is 8 x 8 pixels of the picture. `x` 32 is 256 pixels from the left, though the widget steps by 8. On a 512 x 512 destination, a 256 x 256 source at `xy` 32, 32 gives the pixels of `right-bottom`.
+* `x` and `y` count cells of the latent, and a cell is 8 x 8 pixels of the picture: `x` 32 is 256 pixels from the left, and `x` 3 is 24. On a 512 x 512 destination, a 256 x 256 source at `xy` 32, 32 gives the pixels of `right-bottom`.
 * A source that reaches past the destination is cut at its edge.
-* Up to V1.25, on a destination that is not square, `right-top`, `left-bottom` and `right-bottom` take the height for the width, and paste at the wrong place or not at all. On a 384 x 256 destination with a 256 x 256 source, `right-top` gives the pixels of `left-top`. Use `center`, `left-top` or `xy` there. Since V1.26 the three modes paste at their corners: on a 384 x 320 destination with a 256 x 256 source, `right-top` gives the pixels of `xy` at 16, 0, and `right-bottom` those of `xy` at 16, 8.
+* On a destination that is not square, `right-top`, `left-bottom` and `right-bottom` paste at their corners: on a 384 x 320 destination with a 256 x 256 source, `right-top` gives the pixels of `xy` at 16, 0, and `right-bottom` those of `xy` at 16, 8.
 
 [![The noise of seed 2 pasted into the noise of seed 1](../workflow/composite-noise.png)](../workflow/composite-noise.png)
 
@@ -202,7 +195,7 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * `KSampler Progress (Inspire)` has `omit_start_latent` on by default, and `KSampler Advanced Progress (Inspire)` has it off.
 * The two nodes have no `batch_seed_mode` and no variation.
 * With `denoise` below 1, `KSampler Progress (Inspire)` runs the last steps of a longer schedule, as `KSampler` does, and the progress counts those steps only.
-* Up to V1.25, with a FLUX.1 model, or another model with 16 latent channels, `KSampler Advanced Progress (Inspire)` with `omit_start_latent` off stops on an `Empty Latent Image` of ComfyUI with `Sizes of tensors must match except in dimension 0. Expected size 4 but got size 16`. Turn `omit_start_latent` on, or use the empty latent of that model, such as `EmptySD3LatentImage`. Since V1.26 it runs on that latent too.
+* With a FLUX.1 model, or another model with 16 latent channels, `KSampler Advanced Progress (Inspire)` with `omit_start_latent` off runs on an `Empty Latent Image` of ComfyUI too.
 
 [![The steps of a sampling](../workflow/ksampler-progress.png)](../workflow/ksampler-progress.png)
 
@@ -269,7 +262,7 @@ This workflow raises the CFG on SDXL from 1 to 4 with `exp`. It uses the SDXL ch
 * For each attention call, the node picks one of the `swap_size` largest numbers of tiles that divide the size. `seed` decides the picks, where the `HyperTile` of ComfyUI picks at random.
 * With `swap_size` 1 there is one choice, and `seed` changes nothing.
 * `max_depth` and `scale_depth` work as in the `HyperTile` of ComfyUI.
-* Since V1.26 the picks start from `seed` at every sampling: with seed 3, then 4, then 3 again in the sampler, the two pictures of seed 3 are equal. Up to V1.25 the picks start from `seed` only when the node runs, which is when its inputs change. While they stay the same, every sampling goes on with the picks of the samplings before it, and the second picture of seed 3 differs from the first.
+* The picks start from `seed` at every sampling: with seed 3, then 4, then 3 again in the sampler, the two pictures of seed 3 are equal.
 
 [![HyperTile on the second pass of a hires fix](../workflow/hypertile-inspire.png)](../workflow/hypertile-inspire.png)
 

@@ -72,7 +72,7 @@ The seeds that a Run gave to `KSampler`, `KSampler (Advanced)` and `Seed Logger 
 * The same workflow with `mode` `control_after_generate` and `action` `increment`. The three nodes got 102, the value before the Run, and the two pictures are those of seed 102. Global Seed then shows 103, the seed of the next Run, and `last_seed` 102.
 
 * The actions count from 0 to 4294967295 and go round. `increment` from 4294967295 gives 0, and `decrement` from 0 gives 4294967295.
-* `value` takes larger numbers, and `increment` and `decrement` count on from them: `increment` from 5000000000 gives 5000000001. `randomize` stays within 0 to 4294967295. Up to V1.26 `increment` from a number above 4294967295 gives 0.
+* `value` takes larger numbers, and `increment` and `decrement` count on from them: `increment` from 5000000000 gives 5000000001. `randomize` stays within 0 to 4294967295.
 
 ### The seed that a widget shows
 
@@ -81,7 +81,6 @@ The seed widget of a node shows the seed of the run, whatever its own `control_a
 * Global Seed decides the seed, and the `control_after_generate` of the node has no part in it. A new `KSampler` has `randomize`, and you can leave it so.
 * After a **Batch Count** above 1, the widgets show the seeds of the last prompt.
 * A seed on a subgraph node shows the seed of the run too.
-* Up to V1.26 the widget shows the seed of the run only when its own `control_after_generate` is `fixed`. With `increment`, a node that ran with 101 shows 102. With `randomize`, it shows a random number. The run still used the seed of Global Seed, and the pictures of the run hold it.
 
 ### Keeping a seed out
 
@@ -95,8 +94,8 @@ The seed widget of a node shows the seed of the run, whatever its own `control_a
 
 To link a seed, add `Int` (**Add Node** > `utilities` > `primitive`, or search for `Int`), and drag a link from its output onto the `seed` widget.
 
-* The `Primitive` node of older workflows keeps a seed out in the same way. The node runs with the number of the `Primitive`, and the `control_after_generate` of the `Primitive` changes it. Up to V1.26 it does not keep a seed out: Global Seed replaces its number.
-* Up to V1.25, after a Run, a linked seed widget holds the link in place of a number. When you remove the link, the widget shows `NaN`. Type a seed into it before the next Run. With `NaN`, the Run sends the old link in place of a seed, and when the linked node is gone, it stops with `Failed to convert an input value to a INT value`. Since V1.26 the widget keeps its number through a Run and shows it again when the link is removed.
+* The `Primitive` node of older workflows keeps a seed out in the same way. The node runs with the number of the `Primitive`, and the `control_after_generate` of the `Primitive` changes it.
+* A linked seed widget keeps its number through a Run and shows it again when the link is removed.
 
 To stop Global Seed for a while, mute or bypass it: right-click the node and use **Mode** or **Bypass**. Each node then runs with the seed in its widget and changes it with its own `control_after_generate`, and `$GlobalSeed.value$` stays as it is in a text.
 
@@ -119,8 +118,6 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 * The workflow in the pictures of a run holds each seed widget with the seed of the run.
 * With `control_before_generate`, it holds Global Seed with the value of the run and `action` `fixed`. With `control_after_generate`, it holds Global Seed as it was before the Run. Drop such a picture on the canvas and click Run, and the run gets the same seeds.
 * After an action "for each node", the picture holds Global Seed muted and as it was before the Run. No value of Global Seed gives each node its own seed again, so the run takes the seeds from the widgets of the nodes: a picture of a run with 101, 102 and 103 gave 101, 102 and 103 again. After that Run each node changes its seed with its own `control_after_generate`, as it does without Global Seed. Unmute Global Seed (right-click, **Mode** > **Always**) when you want new seeds from it.
-* Up to V1.26 such a picture of a run with `control_before_generate` holds Global Seed with `fixed`, which gives every node its value: the same picture gave 101, 101 and 101. There, mute Global Seed before you click Run.
-* Up to V1.26 the picture holds these values by position only. With the setting **Restore widget values by name** on, the page reads the values by name and gets the seeds and Global Seed as they were before the Run.
 
 ## Seed Logger
 
@@ -136,7 +133,7 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 * It returns nothing.
 * With an action "for each node", Seed Logger gets a seed of its own, not the seed of a sampler. To log the seeds of the samplers, use an action without "for each node".
 * With `randomize`, the box keeps the random seeds of the last runs, so you can find the seed of a picture that you liked.
-* With a **Batch Count** above 1, the box holds the seed of every prompt. Up to V1.26 it can miss seeds: each prompt of the batch carries the box as it was when the page made that prompt, and the page makes the prompts before the first one has run. In a batch of three prompts that ran 3 seconds each, the box showed `103` and `101`, without `102`.
+* With a **Batch Count** above 1, the box holds the seed of every prompt.
 * Seed Logger does not run again when its seed and its box are the same as in the run before, and the box then stays as it is.
 
 ## Global Sampler
@@ -149,8 +146,9 @@ To stop Global Seed for a while, mute or bypass it: right-click the node and use
 * With the same sampler, scheduler and seed on both sides, the pictures differ only by `cfg`: they are the pictures of the first example.
 * It sets `KSampler (inspire)` and any other node with both widgets in the same way. `KSamplerSelect` has only `sampler_name` and `BasicScheduler` only `scheduler`. Both keep theirs.
 * Like Global Seed, it works when the page sends the prompt, needs no link and has no output. Mute or bypass it to stop it.
-* `scheduler` lists the schedulers of ComfyUI and the extra schedulers of the Inspire Pack, such as `AYS SD1` and `GITS[coeff=1.2]`. `KSampler` and `KSampler (Advanced)` of ComfyUI list only the schedulers of ComfyUI. Since V1.26 Global Sampler leaves the `scheduler` of such a node as it is and still sets its `sampler_name`: with `dpmpp_2m` and `AYS SD1`, `KSampler` runs with `dpmpp_2m` and its own scheduler. Up to V1.25, with an extra scheduler, **Run** shows `Invalid input: The value AYS SD1 for KSampler's scheduler is not available.`, and that sampler does not run. The samplers of the Inspire and Impact Packs take the extra schedulers.
-* A widget linked from another node is left alone, and the other widget is still set. A `KSampler (inspire)` with `scheduler` linked from `Impact Scheduler Adapter` of the Impact Pack kept that scheduler and got the `sampler_name` of Global Sampler. A `KSampler` with `sampler_name` linked from the `Primitive` node kept its `heun` and got the scheduler of Global Sampler. Up to V1.26 a link does not keep a widget out: both nodes got the sampler and the scheduler of Global Sampler.
+* The workflow in the pictures of the run holds the `sampler_name` and `scheduler` that the run used.
+* `scheduler` lists the schedulers of ComfyUI and the extra schedulers of the Inspire Pack, such as `AYS SD1` and `GITS[coeff=1.2]`. `KSampler` and `KSampler (Advanced)` of ComfyUI list only the schedulers of ComfyUI. Global Sampler leaves the `scheduler` of such a node as it is and still sets its `sampler_name`: with `dpmpp_2m` and `AYS SD1`, `KSampler` runs with `dpmpp_2m` and its own scheduler. The samplers of the Inspire and Impact Packs take the extra schedulers.
+* A widget linked from another node is left alone, and the other widget is still set. A `KSampler (inspire)` with `scheduler` linked from `Impact Scheduler Adapter` of the Impact Pack kept that scheduler and got the `sampler_name` of Global Sampler. A `KSampler` with `sampler_name` linked from the `Primitive` node kept its `heun` and got the scheduler of Global Sampler.
 
 ## Nodes inside a subgraph
 
@@ -162,4 +160,3 @@ Global Seed and Global Sampler reach the nodes inside a subgraph.
 * Global Seed held 102 with `increment`. The `KSampler` inside and `KSampler (Advanced)` outside both got 103, and the two pictures are those of the first example.
 * The subgraph node shows 103. The pictures of the run hold it on the subgraph node too.
 * The page puts only a widget named `seed` on the subgraph node. A `noise_seed` inside, such as that of `KSampler (Advanced)`, does not show there, but Global Seed sets it all the same.
-* In V1.25, the seeds on the subgraph node keep their old values, though the nodes inside run with the seeds of Global Seed. In V1.26, the subgraph node shows a random number when the `control_after_generate` of the node inside is `randomize`.
