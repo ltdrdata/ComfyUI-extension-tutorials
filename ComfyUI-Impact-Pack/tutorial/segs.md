@@ -13,7 +13,6 @@ To make SEGS from a mask, see [MASK to SEGS](detectors.md#mask-to-segs). To make
 
 * The picture is the image that the SEG carries. See [The image a SEG carries](#the-image-a-seg-carries).
 * A SEG without an image shows the crop of `fallback_image_opt`. When `fallback_image_opt` is not connected either, the node shows nothing for that SEG.
-* When the first SEG has no image and `fallback_image_opt` is not connected, the node shows nothing at all, even for the SEGs after it that have an image.
 * With `alpha_mode` enabled, the area outside the mask is see-through. `min_alpha` sets how much of that area stays visible, from 0 for nothing to 1 for all of it.
 * The `IMAGE` output is a list with the picture of each SEG. With `alpha_mode`, the pictures are black outside the mask.
 
@@ -54,7 +53,7 @@ Three nodes turn SEGS into masks of the size of the image. The mask of each SEG 
 
 ### SEGS to bounding boxes
 
-`SEGS to Bounding Boxes` (`ImpactSEGSToBoundingBoxes`, V9.3 or later) returns the bbox of each SEG as the `BOUNDING_BOX` that nodes of ComfyUI take, such as `SAM3 Detect`, `Draw BBoxes` and `Crop By Bounding Boxes`.
+`SEGS to Bounding Boxes` (`ImpactSEGSToBoundingBoxes`) returns the bbox of each SEG as the `BOUNDING_BOX` that nodes of ComfyUI take, such as `SAM3 Detect`, `Draw BBoxes` and `Crop By Bounding Boxes`.
 
 * The output is a list of boxes for each frame. A box has `x`, `y`, `width` and `height`, the label of the SEG as `label` and its confidence as `score`.
 * The SEGS of an image give one list. A node of ComfyUI that gets one list with a batch of images uses it for every image.
@@ -220,7 +219,7 @@ In the Picker workflow below, `SEGSDetailer` with `batch_size` 4 makes four refi
 [![The gallery of Picker (SEGS) with the second picture selected](../workflow/segs-picker-gallery.png)](../workflow/segs-picker-gallery.png)
 
 * A selected picture has a blue frame.
-* The gallery lies over the canvas, which shows through it. **Cancel** closes it without changing `picks`.
+* **Cancel** closes it without changing `picks`.
 
 ### Example
 
@@ -294,7 +293,6 @@ A detector looks at the whole picture and gives one SEGS of what it finds. To re
 * `Pixelwise(SEGS - SEGS)` takes the masks of the faces out of the masks of the people: SEGS 2. Each SEG keeps its crop region, so a Detailer still sees the whole person around the mask it refines.
 * `SEGS to MASK (combined)` and `Invert Mask` make a mask of everything that is not a person. `MASK to SEGS` with `combined` on turns it into one SEG: SEGS 3.
 * Give each SEGS to a Detailer of its own, with its own prompt, ControlNet or IPAdapter, and give the image of one Detailer to the next.
-* `Pixelwise(SEGS - SEGS)` drops the ControlNet and the IPAdapter of the SEGs. Attach them after it.
 * A face of a BBOX detector is a box, so SEGS 2 has a box cut out. For the shape of the face, run a [SAM Detector](detectors.md#sam-detector) on the faces or use a segmentation model for faces.
 * For a tile upscale, `Make Tile SEGS` takes SEGS in `filter_out_segs_opt` to leave them out of the tiles, or in `filter_in_segs_opt` to tile only them.
 
@@ -306,6 +304,7 @@ A detector looks at the whole picture and gives one SEGS of what it finds. To re
 `Dilate Mask (SEGS)` (`ImpactDilateMaskInSEGS`) and `Gaussian Blur Mask (SEGS)` (`ImpactGaussianBlurMaskInSEGS`) change the mask of every SEG.
 
 * A positive `dilation` grows the mask, and a negative `dilation` shrinks it. 0 leaves the mask as it is.
+* On a SEG that holds a mask for each frame of a video, `Dilate Mask (SEGS)` changes the mask of each frame.
 * `kernel_size` and `sigma` set how strongly the edges of the mask are softened. `kernel_size` 0 leaves the mask as it is.
 * The bbox and the crop region stay as they are, so a mask cannot grow past its crop region.
 * To cut the masks of SEGS with a mask or with other SEGS, use `Pixelwise(SEGS & MASK)`, `Pixelwise(SEGS & SEGS)` or `Pixelwise(SEGS - SEGS)`.
@@ -408,8 +407,8 @@ To change single SEGs, take the SEGS apart, change its elements and put them tog
 `ScaleBy BBOX (SEG_ELT)` (`ImpactScaleBy_BBOX_SEG_ELT`) scales the bbox around its middle by `scale_by` and clears the mask outside the new bbox. The crop region stays as it is.
 
 * A `scale_by` below 1 cuts the mask to a smaller box in the middle of the object.
+* On a SEG that holds a mask for each frame of a video, both nodes change the mask of each frame.
 * A `scale_by` above 1 leaves the mask and makes the bbox larger. A Detailer with `guide_size_for` set to `bbox` upscales the crop by `guide_size` divided by the shorter side of the bbox, so it then upscales less.
-* The node fails on a SEG that holds a mask for each frame of a video.
 
 [![ScaleBy BBOX (SEG_ELT) and Dilate Mask (SEG_ELT) keep a smile in the middle of each face](../workflow/segs-elt-mask.png)](../workflow/segs-elt-mask.png)
 
@@ -434,7 +433,8 @@ These nodes attach a ControlNet or an IPAdapter to every SEG. The Detailer appli
 * `strength`, `start_percent` and `end_percent` work as in ComfyUI's `Apply ControlNet`. The percentages count on the full schedule. A Detailer with `denoise` 0.5 samples only the second half, so there an `end_percent` of 0.5 has no effect.
 * `vae` is passed on to ComfyUI's ControlNet, for models that need one.
 * `attn_mask` is a mask of the whole picture. The node scales it to the size of the image of the SEGS and cuts it to the crop region of each SEG. The ControlNet then acts only where the mask is set, and a gray value weakens it there. Without `attn_mask`, the ControlNet acts on the whole crop of each SEG.
-* `SEGS Merge`, `Pixelwise(SEGS & MASK)`, `Pixelwise(SEGS & SEGS)` and `Pixelwise(SEGS - SEGS)` drop the ControlNet of the SEGs. Attach it after them.
+* `SEGS Merge` drops the ControlNet of the SEGs. Attach it after `SEGS Merge`.
+* The SEGS keep the ControlNet through a Detailer, `SEGSDetailer`, the Detailers for video and the `Pixelwise` SEGS nodes. `ImpactControlNetClearSEGS` takes it off.
 * In `SEGSDetailer For Video (SEGS/pipe)` and `Detailer For Video (SEGS/pipe)`, the ControlNet needs the ComfyUI-Advanced-ControlNet extension.
 
 [![ControlNetApply (SEGS), SEGSPreview (CNET Image) and ImpactControlNetClearSEGS](../workflow/segs-controlnet.png)](../workflow/segs-controlnet.png)
@@ -454,13 +454,12 @@ These nodes attach a ControlNet or an IPAdapter to every SEG. The Detailer appli
 
 #### A ControlNet on the conditioning
 
-Since V9.5, a ControlNet that ComfyUI's `Apply ControlNet` puts on the conditioning of a Detailer also fits each SEG.
+A ControlNet that ComfyUI's `Apply ControlNet` puts on the conditioning of a Detailer also fits each SEG.
 
-* The Detailer cuts the hint of that ControlNet to the crop region of each SEG, at the resolution of the hint. Before, each SEG got the whole hint squeezed into its crop, and the edges or the depth of another part of the picture steered the refined area.
-* This holds for `FaceDetailer`, `FaceDetailer (pipe)`, `MaskDetailer (pipe)`, `Detailer (SEGS)`, `Detailer (SEGS/pipe)`, `Detailer (SEGS) with auto retry`, the `DetailerDebug` nodes and `SEGSDetailer`. The video Detailers are not changed.
+* The Detailer cuts the hint of that ControlNet to the crop region of each SEG, at the resolution of the hint.
+* This holds for `FaceDetailer`, `FaceDetailer (pipe)`, `MaskDetailer (pipe)`, `Detailer (SEGS)`, `Detailer (SEGS/pipe)`, `Detailer (SEGS) with auto retry`, the `DetailerDebug` nodes and `SEGSDetailer`.
 * Only the hints of ComfyUI's ControlNet and T2I-Adapter are cut. The Reference ControlNet, ControlNet++ and SparseCtrl of Advanced-ControlNet keep their hint.
 * The conditioning that went in keeps its whole hint, so a sampler after the Detailer can use it again.
-* A `wildcard` of the Detailer replaces the positive conditioning, and with it the ControlNet that `Apply ControlNet` put on it. Only the negative keeps its ControlNet: with the tile ControlNet of the workflow above, the faces come out as white and black patches. Start the wildcard with `[CONCAT]`: it is then added to the positive conditioning, which keeps its ControlNet. `ControlNetApply (SEGS)` works with either.
 * `Apply ControlNet` works for every SEG that the Detailer refines. `ControlNetApply (SEGS)` works for the SEGs you give it, so two SEGS can get two different ControlNets, and its `segs_preprocessor` sees the upscaled crop.
 
 [![Apply ControlNet on the conditioning of a Detailer holds each face](../workflow/segs-controlnet-conditioning.png)](../workflow/segs-controlnet-conditioning.png)
@@ -476,7 +475,7 @@ Since V9.5, a ControlNet that ComfyUI's `Apply ControlNet` puts on the condition
 * It shows the crop of the `control_image` of the last `ControlNetApply (SEGS)`.
 * A SEG without a `control_image` shows a black square. A `segs_preprocessor` makes its image only while the Detailer runs, and the `cnet_images` output of the Detailer shows it.
 * The `IMAGE` output holds the control images only.
-* When `IPAdapterApply (SEGS)` was the last of these nodes, the SEGs carry no control image and the node shows the black square for each of them (V9.5 or later).
+* When `IPAdapterApply (SEGS)` was the last of these nodes, the SEGs carry no control image and the node shows the black square for each of them.
 
 [![SEGSPreview (CNET Image) shows the control image of each face](../workflow/segs-preview-cnet.png)](../workflow/segs-preview-cnet.png)
 
@@ -491,8 +490,6 @@ Since V9.5, a ControlNet that ComfyUI's `Apply ControlNet` puts on the condition
 * It needs the ComfyUI IPAdapter Plus extension. The `ipadapter_pipe` comes from `IPAdapterModelHelper //Inspire` of the Inspire Pack.
 * The node scales `reference_image` to the size of the image of the SEGS. Each SEG gets the part of it around its crop region, `context_crop_factor` times the size of the crop region.
 * `weight`, `weight_type`, `start_at`, `end_at`, `combine_embeds` and `neg_image` go to `IPAdapterAdvanced` of IPAdapter Plus. `weight_v2` is its FaceID v2 weight.
-* Of the three choices of `weight_type`, IPAdapter Plus knows only `linear`. It treats `original` and `channel penalty` as `linear`.
-* `noise`, `unfold_batch` and `faceid_v2` are not passed on and change nothing.
 
 A tile upscale samples each tile with one prompt for the whole picture, so the prompt cannot say what each tile shows. `IPAdapterApply (SEGS)` gives each tile the IPAdapter of its own part of the picture instead.
 

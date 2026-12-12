@@ -23,7 +23,7 @@
 
 
 ### Models exported by Ultralytics YOLO
-In V9.3.1 or later, `ONNXDetectorProvider` takes a detection model that Ultralytics YOLO exported to ONNX. It gives a `BBOX_DETECTOR` without the Impact Subpack and without the `ultralytics` package.
+`ONNXDetectorProvider` takes a detection model that Ultralytics YOLO exported to ONNX. It gives a `BBOX_DETECTOR` without the Impact Subpack and without the `ultralytics` package.
 
 * Place the `.onnx` file into **ComfyUI/models/onnx**.
   * A model that is published as ONNX works as it is, such as `yolov8n-face-lindevs.onnx` from the [releases of lindevs/yolov8-face](https://github.com/lindevs/yolov8-face/releases).

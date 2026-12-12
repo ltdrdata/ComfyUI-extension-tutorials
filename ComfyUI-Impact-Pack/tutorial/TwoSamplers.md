@@ -13,7 +13,7 @@ How it samples:
 * Then `mask_sampler` samples the result, all its steps, and keeps only the area of the mask. Where the mask is between 0 and 1, its result is blended with the result of `base_sampler`.
 * With an empty mask only `base_sampler` changes the picture.
 * The mask area is sampled only after the base is finished. So the two areas are not sampled together, and from an empty latent the border between them can show. [TwoAdvancedSamplersForMask](TwoAdvancedSamplers.md) samples both areas in each step instead.
-* Before V8.32, TwoSamplersForMask left its mask on the latent it was given. Another sampler that used the same latent, such as a second sampler on the same `Empty Latent Image`, then sampled under the inverse of that mask. Since V8.32 the node sets the mask on a copy, and the latent it is given stays as it was.
+* The node sets the mask on a copy, and the latent it is given stays as it was.
 
 [![TwoSamplersForMask: the jeans become a yellow skirt, the rest of the picture stays](../workflow/TwoSamplersForMask.png)](../workflow/TwoSamplersForMask.png)
 
@@ -58,7 +58,7 @@ How it samples:
   * `padded`: adds three grids moved by half a tile, and keeps the middle of each tile.
   * `simple`: one fixed grid.
 * `scheduler` lists only the schedulers of ComfyUI, and there is no `scheduler_func_opt`.
-* Since V8.33 the tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
+* The tiled sampler is included in the Impact Pack. The `ComfyUI_TiledKSampler` extension is not needed.
 * Each tile is sampled with the whole prompt, so keep its `denoise` low.
 
 [![A TiledKSamplerProvider as the base_sampler of an upscale: the woman stays, the trees around her bloom](../workflow/two-samplers-upscaler-provider.png)](../workflow/two-samplers-upscaler-provider.png)

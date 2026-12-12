@@ -17,7 +17,7 @@ A sender passes what it got to every receiver with the same `link_id`. The recei
 * The page does step 2, so a receiver gets nothing while the page is closed.
 * A sender that ComfyUI takes from its cache, because nothing before it changed, does not run and sends nothing.
 * A sender sends only the first picture of a batch.
-* The sender reaches the receivers of the main graph, and in V9.4 or later also the receivers inside subgraphs.
+* The sender reaches the receivers of the main graph, and also the receivers inside subgraphs.
 * ComfyUI empties its temp folder when it starts. After a restart, a receiver that holds the name of a sent file stops the run with `Invalid image file`. `save_to_workflow` keeps the picture in the workflow instead.
 
 ## Image Sender
@@ -46,7 +46,7 @@ A sender passes what it got to every receiver with the same `link_id`. The recei
 `Image Receiver` (`ImageReceiver`) gives the picture it holds as `IMAGE` and `MASK`.
 
 * `image`: a picture of the input folder of ComfyUI, as in `Load Image`. A sender replaces it with the file it sent, as `<file name> [temp]`. Pick the picture that the receiver gives in the first run.
-* `link_id`: the number of the sender. You can link a node to it. The receiver then uses the first widget of that node as its number (V9.4 or later).
+* `link_id`: the number of the sender. You can link a node to it. The receiver then uses the first widget of that node as its number.
 * `save_to_workflow`:
   * `false` (default): the receiver reads the file named in `image`.
   * `true`: the receiver reads the picture from `image_data` and never reads `image`. The picture then is a part of the workflow. It is saved with the workflow and with the pictures that the workflow makes, and the temp folder no longer matters.
@@ -77,10 +77,10 @@ A sender passes what it got to every receiver with the same `link_id`. The recei
 * `samples`: the latent to send.
 * `filename_prefix`: the start of the file name. Default `latents/LatentSender`, a folder `latents` in the temp folder of ComfyUI.
 * `link_id`: as for `Image Sender`.
-* `preview_method`: how the thumbnail of the latent is drawn.
+* `preview_method`: how the thumbnail of the latent is drawn. A new sender starts at `Latent2RGB-SDXL`. Pick the method of your model: with the SDXL method, the thumbnail of an SD1.5 latent has other colours than the picture.
   * The `Latent2RGB-...` methods are quick, coarse approximations, one for each model family. The `TAE...` methods decode with a small model and draw a clean thumbnail. `TAESD15` needs `taesd_encoder.pth` and `taesd_decoder.pth` in `models/vae_approx`, the other `TAE...` methods the files of their family. Without them, the sender draws the `Latent2RGB` thumbnail and says so in the log and on the node.
   * `None` draws no thumbnail, only the label.
-  * For a method that does not fit the channels of the latent, the sender uses the one method that fits, or draws only the label when none or several fit, and says so in the log and on the node. A new sender starts with `Latent2RGB-FLUX.1`, which draws only the label for an SD1.5 or SDXL latent: pick the method of your model.
+  * For a method that does not fit the channels of the latent, the sender uses the one method that fits, or draws only the label when none or several fit, and says so in the log and on the node.
 * The sender saves a `.latent.png` file: the thumbnail, with the latent stored inside the file.
 
 `LatentReceiver`:

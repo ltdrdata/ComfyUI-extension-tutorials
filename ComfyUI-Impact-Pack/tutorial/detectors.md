@@ -106,9 +106,9 @@ In the workflow below, the two combined detectors take the two outputs of the pe
 
 * `ONNXDetectorProvider` loads an `.onnx` model from `models/onnx` and returns a `BBOX_DETECTOR`. Give it to `BBOX Detector (SEGS)` like any other `BBOX_DETECTOR`.
 * It takes a model in one of two formats. [ONNX detection models](ONNX.md) says where to get such models and has a workflow for them.
-  * A detection model that Ultralytics YOLO exported to ONNX, in V9.3.1 or later. The labels of its SEGS are the class names of the model, such as `face`.
+  * A detection model that Ultralytics YOLO exported to ONNX. The labels of its SEGS are the class names of the model, such as `face`.
   * The NudeNet model `detector_v2_base_checkpoint.onnx`, which the ONNX detector was written for. The labels of its SEGS are the class numbers of the model, such as `0` or `2`. Write these numbers in `labels`.
-* A model in another format stops the detector node with an error. In V9.3.1 or later the error names the two formats.
+* A model in another format stops the detector node with an error that names the two formats.
 * The model runs on the CPU.
 
 In the workflow below, the legacy node finds the faces, and `Detailer (SEGS)` refines them.
@@ -150,8 +150,8 @@ The workflow below uses the `BBOX Detector` to generate `SEGS`, and then the `SA
   * `center-1`: the box of the SEG and one point at its center.
   * `none`: the box only.
   * `horizontal-2`: the box and two points on its horizontal center line, at one third and two thirds of its width. `vertical-2`: the same on the vertical center line.
-  * `rect-4`: the box and the four points of `horizontal-2` and `vertical-2`, which form a diamond.
-  * `diamond-4`: the box and four points at one third and two thirds of its width and of its height, which form a rectangle.
+  * `rect-4`: the box and the four points of `horizontal-2` and `vertical-2`.
+  * `diamond-4`: the box and four points at one third and two thirds of its width and of its height.
   * `mask-point-bbox`: the same as `center-1`.
   * `mask-area`: the box and points on a grid over the mask of the SEG, where the mask is above `mask_hint_threshold`. It is for SEGS whose mask is a shape, such as those of `MASK to SEGS`.
   * `mask-points`: no boxes. The center of each SEG is a point, and all points go to SAM together, which returns one shape. See [Mask Pointer](maskpointer.md).
@@ -162,7 +162,7 @@ The workflow below uses the `BBOX Detector` to generate `SEGS`, and then the `SA
 * `mask_hint_use_negative`: adds points that SAM must leave out of the mask.
   * `False`: none.
   * `Small`: with `mask-points`, a SEG narrower than 10 pixels becomes a point to leave out. With `mask-area`, the points where the mask of the SEG is 0.
-  * `Outter`: points on a grid outside the crop region of each SEG. It does not apply to `mask-points`. The code lays the grid out with the width and the height of the picture swapped, so on a picture that is not square the points miss part of it and fall outside it.
+  * `Outter`: points on a grid outside the crop region of each SEG. It does not apply to `mask-points`.
 
 ### SAM, SAM2 and SAM3 models
 
@@ -170,21 +170,21 @@ The workflow below uses the `BBOX Detector` to generate `SEGS`, and then the `SA
 
 | Model | Files | What it needs |
 | --- | --- | --- |
-| SAM | `.pth`, `.pt` or `.safetensors` files in `models/sams`. A name with `vit_h` or `vit_l` selects that model, any other name is ViT-B. | Nothing more. The `.safetensors` form, such as the files of [kornia/sam](https://huggingface.co/kornia/sam), loads since V9.0.2. |
-| SAM2 | `sam2_hiera_*.pt` and `sam2.1_hiera_*.pt` in `models/sams`, under their original names. | The `sam2` package. Since V9.1 it is not installed with `requirements.txt`: run `pip install -r requirements-sam2.txt` in the Impact Pack directory with the Python of ComfyUI. |
-| SAM3 | A file whose name starts with `sam3`, in `models/sams` or `models/checkpoints`, such as [`sam3.1_multiplex_fp16.safetensors`](https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors). | Impact Pack V9.1 or later and ComfyUI v0.21.0 or later. No extra package: it runs on ComfyUI's own SAM3. |
+| SAM | `.pth`, `.pt` or `.safetensors` files in `models/sams`. A name with `vit_h` or `vit_l` selects that model, any other name is ViT-B. | Nothing more. The files of [kornia/sam](https://huggingface.co/kornia/sam) are in the `.safetensors` form. |
+| SAM2 | `sam2_hiera_*.pt` and `sam2.1_hiera_*.pt` in `models/sams`, under their original names. | The `sam2` package. It is not installed with `requirements.txt`: run `pip install -r requirements-sam2.txt` in the Impact Pack directory with the Python of ComfyUI. |
+| SAM3 | A file whose name starts with `sam3`, in `models/sams` or `models/checkpoints`, such as [`sam3.1_multiplex_fp16.safetensors`](https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors). | ComfyUI v0.21.0 or later. No extra package: it runs on ComfyUI's own SAM3. |
 
-* A [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) file, such as `mobile_sam.pt`, loads as a SAM model under any file name (V9.4 or later).
+* A [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) file, such as `mobile_sam.pt`, loads as a SAM model under any file name.
 * `SAMLoader (Impact)` does not list a file whose name holds `hq`.
-* A SAM3 model works in `SAMDetector (combined)`, `SAMDetector (segmented)`, the `Simple Detector` nodes and the `sam_model_opt` of the detailers. Since V9.1 a SAM2 model works in `SAMDetector (segmented)` too.
+* A SAM3 model works in `SAMDetector (combined)`, `SAMDetector (segmented)`, the `Simple Detector` nodes and the `sam_model_opt` of the detailers. A SAM2 model works in `SAMDetector (segmented)` too.
 * SAM3 returns one mask for a prompt, without a score. The `threshold` of a SAM detector does not apply to it.
-* The SAM editor (`Open in SAM Detector`) takes SAM models, and since V9.5 SAM2 and SAM3 models too. See [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector).
+* The SAM editor (`Open in SAM Detector`) takes SAM, SAM2 and SAM3 models. See [Interactive SAM + PreviewBridge](sam_with_preview_bridge.md#the-model-of-the-sam-detector).
 
 `device_mode` says where a SAM or SAM2 model is kept between detections.
 * `AUTO`: the model moves to the GPU for a detection and back to the CPU afterwards.
 * `Prefer GPU`: the model moves to the GPU once and stays there. When the VRAM is short it stays on the CPU, with a line in the log.
 * `CPU`: the model runs on the CPU.
-* Since V9.1.1 the three modes work for a SAM2 model as well. Before, `Prefer GPU` failed in `SAMLoader (Impact)` and `CPU` ran on the GPU.
+* The three modes work for a SAM2 model as well.
 * `device_mode` does not apply to a SAM3 model. ComfyUI's model management places it.
 
 The workflow below gives the two faces that the `BBOX Detector` finds to a SAM3 model, as in [SAM Detector](#sam-detector). `SAMDetector (combined)` returns one mask with both faces, and the `batch_masks` of `SAMDetector (segmented)` holds a mask for each face. `Detailer (SEGS)` refines the faces inside their shapes. To use another model, select it in `SAMLoader (Impact)`. The rest of the workflow stays as it is.
@@ -215,7 +215,6 @@ The `Simple Detector` first performs primary detection using `BBOX_DETECTOR` and
 * `sub_threshold` and `sub_dilation` are the `threshold` and `dilation` of the second step, SAM or the SEGM detection.
 * `sub_bbox_expansion` widens the box that SAM gets by this many pixels on every side. It applies to SAM only.
 * The mask of each SEG is the part of the SAM or SEGM mask that lies inside the mask of its BBOX detection. Raise `bbox_dilation` when the silhouette reaches out of the box.
-* `sam_mask_hint_threshold` has no effect. The Simple Detector gives SAM the hint `center-1`, and the value applies to `mask-area` only.
 * `post_dilation` grows the final mask of each SEG. A negative value shrinks it.
 * There is no `labels` input. Filter the result with `SEGS Filter (label)`.
 * `Simple Detector (SEGS)` takes one image, as `BBOX Detector (SEGS)` does.
@@ -236,16 +235,16 @@ The `Simple Detector` first performs primary detection using `BBOX_DETECTOR` and
 
 `Simple Detector For AnimateDiff` is a detector designed for video processing, such as AnimateDiff, based on the Simple Detector.
 
-* In the node menu it is `Simple Detector for Video (SEGS)` (`ImpactSimpleDetectorSEGS_for_AD`). It takes the frames as a batch in `image_frames`, runs the detection of the Simple Detector on each frame, and returns one `SEGS` for all frames. It has no `post_dilation`.
+* In the node menu it is `Simple Detector for Video (SEGS)` (`ImpactSimpleDetectorSEGS_for_AD`). It takes the frames as a batch in `image_frames`, runs the detection of the Simple Detector on each frame, and returns one `SEGS` for all frames.
 * The basic configuration is similar to the Simple Detector, but additional features such as `masking_mode` and `segs_pivot` are provided.
 * `masking_mode` configures how masks are composed:
   * `Pivot SEGS`: Utilizes only one mask from the segs specified by `segs_pivot`. When used in conjunction with the Combined mask, it employs a unified mask that encompasses all frames.
-  * `Combine neighboring frames`: each frame's mask is joined with the masks of the frame before it and of the frame after it. Up to V9.4 the node joins the frame before twice and never the frame after, and the first two frames keep their own masks, so the masks are narrower there.
+  * `Combine neighboring frames`: each frame's mask is joined with the masks of the frame before it and of the frame after it.
   * `Don't combine`: Uses the original mask for each frame without combining them.
   * With `Combine neighboring frames` and `Don't combine`, the mask of each SEG is a batch with a mask for every frame, cut to the SEG of `segs_pivot`.
 * `segs_pivot` sets the mask image that serves as the basis for identifying SEGS.
   * `Combined mask`: Combines the masks of all frames into one frame before identifying separate masks for each SEGS. If moving objects overlap, they may be recognized as a single object.
-  * `1st frame mask`: takes the SEGS from the mask of the first frame. The SEGS leave the node without the picture of the first frame, so a video Detailer crops every frame itself. It works since V9.5. Up to V9.4, with `Pivot SEGS` the node returns a list in place of `SEGS`, and the next node stops with `'Tensor' object has no attribute 'cropped_mask'`. With the other two modes, the node itself stops with that error. Use `Combined mask` there.
+  * `1st frame mask`: takes the SEGS from the mask of the first frame. The SEGS leave the node without the picture of the first frame, so a video Detailer crops every frame itself.
 
 In the workflow below, the two masking modes blur the face of a woman who walks toward the camera, in every frame of a video.
 
@@ -266,7 +265,7 @@ In the workflow below, the two masking modes blur the face of a woman who walks 
 * The `bbox_detector` finds the objects in the first frame. The SAM model then follows each of them through all frames.
   * When the first frame has no object, the last frame is tried, and the objects are followed backwards.
 * The result is a `SEGS` with one SEG for each object. The mask of a SEG is a batch that holds the mask of that object in every frame.
-* `SAM2 Video Detector (SEGS)` needs a SAM2 model, and `SAM3 Video Detector (SEGS)` (V9.1 or later) needs a SAM3 model. Each node reports the other kind of model as an error.
+* `SAM2 Video Detector (SEGS)` needs a SAM2 model, and `SAM3 Video Detector (SEGS)` needs a SAM3 model. Each node reports the other kind of model as an error.
 * `sam2_threshold` of the SAM2 node decides which pixels belong to the mask. At 0.5, the default, a pixel belongs to it when SAM2 finds it more likely in than out. The node compares the raw score of SAM2 with `sam2_threshold` x 100 - 50, so a small change of the value is a large change of the mask: 0.6 already keeps only the pixels SAM2 is nearly sure of. The SAM3 node has no such input: SAM3 returns masks.
 
 In the workflow below, the `BBOX_DETECTOR` of the person model `segm/person_yolov8m-seg.pt` finds the woman in the first frame of [detector-video-walk.mp4](../images/inputs/detector-video-walk.mp4), and `SAM3 Video Detector (SEGS)` follows her through the 12 frames while she walks toward the camera. Her mask in every frame keeps her sharp in front of a blurred background.
@@ -295,7 +294,7 @@ The same workflow with `SAM2 Video Detector (SEGS)` and the SAM2 model `sam2.1_h
 * `bbox_fill`: the mask of each SEG is replaced by its bbox. With `combined` on, that is the box around all areas.
 * `crop_factor`: the size of the crop region around the bbox, as in the detectors.
 * `drop_size`: with `combined` off, an area is kept only when its bbox is wider and higher than this many pixels.
-* `contour_fill`: with `combined` off, the mask of each SEG is its area with the holes filled, at full strength. Off, the mask keeps the values of the input mask inside the area, holes and soft edges included. With `combined` on it does nothing.
+* `contour_fill`: with `combined` off, the mask of each SEG is its area with the holes filled, at full strength. Off, the mask keeps the values of the input mask inside the area, holes and soft edges included.
 * `MASK to SEGS for Video` does the same for a batch of masks.
 
 In the workflow below, the mask is the alpha channel of [sam-two-people-mask.png](../images/inputs/sam-two-people-mask.png): a mask over the two faces, as the mask editor of `Load Image` paints one. Put the picture in the `input` folder of ComfyUI.
@@ -305,11 +304,11 @@ In the workflow below, the mask is the alpha channel of [sam-two-people-mask.png
 * `Load Image` gives the mask at its `MASK` output, and three `MASK to SEGS` nodes make SEGS of it at `crop_factor` 1.5. A `SEGSPreview` shows the SEGS of each over the photo.
 * With `combined` off, there is a SEG for each face. With `combined` on, one SEG holds both faces. With `bbox_fill` on as well, the mask of that one SEG is its whole bbox.
 * `Detailer (SEGS)` refines each face of `combined` off inside its area of the mask with `SD1.5/epicrealism_naturalSinRC1VAE.safetensors` at `denoise` 0.35, with a prompt for each face in `wildcard`.
-* Since V9.1.1 the bbox of a `combined` SEG ends where the mask ends. Before, it was one pixel short on the right and at the bottom, and `bbox_fill` with `combined` on did not fill the box of the mask. A workflow that uses `combined` gets results that differ by these pixels.
+* The bbox of a `combined` SEG ends where the mask ends.
 
 ## Bounding Boxes to SEGS
 
-`Bounding Boxes to SEGS` (`ImpactBoundingBoxesToSEGS`, V9.3 or later) makes `SEGS` from the `BOUNDING_BOX` that nodes of ComfyUI give, so that what they find can be given to the Detailer. `SAM3 Detect`, `Run Real-Time Detection (RT-DETR)`, `Detect Face Landmarks (MediaPipe)`, `Create Bounding Boxes` and `Bounding Box` give such boxes.
+`Bounding Boxes to SEGS` (`ImpactBoundingBoxesToSEGS`) makes `SEGS` from the `BOUNDING_BOX` that nodes of ComfyUI give, so that what they find can be given to the Detailer. `SAM3 Detect`, `Run Real-Time Detection (RT-DETR)`, `Detect Face Landmarks (MediaPipe)`, `Create Bounding Boxes` and `Bounding Box` give such boxes.
 
 * Each box becomes a SEG, as `BBOX Detector (SEGS)` gives it: the mask of the SEG is the box.
 * `image`: the image that the boxes belong to. It gives the `SEGS` their size, and each SEG the picture of its crop region.
@@ -354,11 +353,8 @@ The workflow below gives the classifier to `SEGS Classify`, which is explained i
 * A condition is one comparison of a label with a number or with another label, such as `female > 0.5` or `#Female > #Male`. The operators are `>`, `<`, `>=`, `<=` and `=`.
   * A label stands for the score the model gives the SEG for that label. The labels are those of the model: see the `config.json` of its repository, or the `detected_labels` output.
   * `#Female` stands for whichever of `female`, `Female`, `Human Female`, `woman`, `women` and `girl` the model returns, and `#Male` for `male`, `Male`, `Human Male`, `man`, `men` and `boy`. One condition then works with models that name their labels differently.
-  * Text after the comparison is ignored, so `and` and `or` do not work. Write a number as `0.5`, not `.5`.
-  * A label with a space in its name cannot be written in a condition. `#Female` and `#Male` cover `Human Female` and `Human Male`.
 * `filtered_SEGS` holds the SEGs for which the condition holds, and `remained_SEGS` all others.
   * A SEG also goes to `remained_SEGS` when a label of the condition is not among the labels the model returned for it.
-  * A condition that is not a comparison sends every SEG to `remained_SEGS`, without an error.
 * `ref_image_opt`: the image the SEGS were detected in. SEGS from `ONNXDetectorProvider` or `MASK to SEGS` carry no picture of their own, and the classifier then reads their crop region from this image. Without it, such SEGs go to `remained_SEGS`.
 * `detected_labels`: the labels the model returned for the SEGs, as a list with each label once. `rizvandwiki/gender-classification-2` returns `female` and `male`.
 

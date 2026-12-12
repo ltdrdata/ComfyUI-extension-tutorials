@@ -60,12 +60,12 @@ The context menu of every node with a picture has **Copy (Clipspace)**, and that
 ## A Preview Bridge without an image
 
 * A Preview Bridge gets its image when the node itself is executed. Until then it has no image to open.
-* Since V9.0.2, `Open in MaskEditor` and `Open in SAM Detector` show a notice on such a bridge in place of failing without a word.
+* `Open in MaskEditor` and `Open in SAM Detector` show a notice on such a bridge.
 * A run of the workflow does not always reach the bridge. An unconnected input, a bypass or a switch that routes around the bridge leaves it empty. Check these when the notice comes after a run.
 
 ## RGBA images: `alpha_as_mask`
 
-`Preview Bridge (Image)` keeps its mask in the alpha channel of its preview file. An image that brings an alpha channel of its own can therefore be read in two ways, and `alpha_as_mask` (V8.31 or later) selects one.
+`Preview Bridge (Image)` keeps its mask in the alpha channel of its preview file. An image that brings an alpha channel of its own can therefore be read in two ways, and `alpha_as_mask` selects one.
 
 * `disabled` (default): the alpha is part of the image.
   * The `IMAGE` output is the input, with its alpha.
@@ -81,7 +81,6 @@ The context menu of every node with a picture has **Copy (Clipspace)**, and that
 
 * `Load Image` returns the alpha of a file as its `MASK` output and an `IMAGE` without alpha. `Join Image with Alpha` puts the two together again. A node that removes a background returns such an RGBA image directly.
 * The example image is [preview-bridge-rgba.png](../images/preview-bridge-rgba.png).
-* A workflow that relied on the alpha of an RGBA input becoming the mask of the bridge has to enable `alpha_as_mask`. Before V8.31 the bridge picked that alpha up as its mask from the second run on.
 * An RGB image gives the same outputs with either setting.
-* With `restore_mask` set to `always` or `if_same_size`, the bridge restores a saved mask on a new image. Before V8.31 it wrote that mask into the alpha of an RGBA input itself, so every other node that read the same image saw the mask of the bridge in place of the image's own alpha. The restored mask now stays in the preview file of the bridge.
+* With `restore_mask` set to `always` or `if_same_size`, the bridge restores a saved mask on a new image. The restored mask stays in the preview file of the bridge.
 

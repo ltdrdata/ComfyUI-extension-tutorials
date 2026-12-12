@@ -7,12 +7,11 @@ The mask nodes of the Impact Pack draw, combine and clean up masks, and cut the 
 `Pixelwise(MASK & MASK)`, `Pixelwise(MASK - MASK)` and `Pixelwise(MASK + MASK)` take `mask1` and `mask2` and return one `MASK`. They have no options.
 
 * `Pixelwise(MASK & MASK)` (`BitwiseAndMask`) keeps the pixels that are set in both masks.
-  * It is meant for binary masks, with the values 0 and 1 only. For values in between the result is not always the smaller value. For example, 0.3 and 0.7 give about 0.14, and 1 and 0.7 give 0.5. Make a soft mask binary with `ToBinaryMask` first.
+  * It is meant for binary masks, with the values 0 and 1 only. Make a soft mask binary with `ToBinaryMask` first.
 * `Pixelwise(MASK - MASK)` (`SubtractMask`) takes `mask2` away from `mask1`. Values below 0 become 0.
 * `Pixelwise(MASK + MASK)` (`AddMask`) adds the two masks. Values above 1 become 1.
 * The result has the size of `mask1`. A `mask2` of another size is stretched to the size of `mask1` first.
 * A single mask goes with every mask of a batch. Two batches must hold the same number of masks. Otherwise the node returns `mask1` unchanged, and the ComfyUI log says so. With the Nodes 2.0 renderer, an orange note above the node says so too.
-* Up to V9.3, the nodes returned `mask1` unchanged for masks of two sizes and for a single mask with a batch, without a warning. Up to V9.3.1, a mask that is not float32, such as a mask of another node pack, stopped them with an error.
 
 [![Pixelwise(MASK & MASK), Pixelwise(MASK - MASK) and Pixelwise(MASK + MASK)](../workflow/mask-operations.png)](../workflow/mask-operations.png)
 
@@ -34,9 +33,9 @@ The mask nodes of the Impact Pack draw, combine and clean up masks, and cut the 
   * A new node starts with a rectangle of 256 x 256 in a mask of 512 x 512.
 * A rectangle that reaches over the edge of the mask is cut at the edge.
 * `blur_radius` softens the edges of the rectangle with a Gaussian blur that reaches `blur_radius` pixels to each side. 0 gives hard edges.
-* Each node keeps its values in its node properties and runs with them. A widget updates them when you change it.
-  * A number linked to an input reaches the properties only from a node that shows the number in a widget, such as `ImpactInt`.
-  * A number that another node computes during the run, such as a size from `ImpactImageInfo`, is ignored. The node keeps the value it had before the link. So type the size of your image into `image_width` and `image_height`.
+* A number linked to one of these inputs is the value the node uses. From a node that gives its own `value` widget, such as `ImpactInt`, the canvas draws the rectangle at that number.
+  * A value that is computed during the run, such as a size from `ImpactImageInfo`, is not known to the page. The canvas then shows `Preview unavailable:` and the name of the linked input, such as `width is linked`, in place of the rectangle. The mask of the run has the rectangle at the linked value.
+  * With such a link at `blur_radius` the rectangle stays, and the empty bar says `blur_radius is linked`.
 
 [![Mask Rect Area and Mask Rect Area (Advanced)](../workflow/mask-rect-area.png)](../workflow/mask-rect-area.png)
 
@@ -71,7 +70,7 @@ These nodes take a `MASK` and return a `MASK` of the same size.
 * A negative `dilation` shrinks the mask instead. 0 returns it unchanged.
 * The square makes a grown mask boxy: a round shape such as a head gets square corners. A shrunk mask gets thin where it was narrow.
 * Where the mask touches the edge of the picture, shrinking leaves it at the edge.
-* Since V9.5 it takes a batch too, and grows each mask of the batch. Up to V9.4 it takes one mask, and a batch of several masks stops it with `cannot select an axis to squeeze out which has size not equal to one`. There, turn the batch into a list with `Mask Batch to Mask List` first, as [Lists and batches](lists.md#converting-between-list-and-batch) shows.
+* It takes a batch too, and grows each mask of the batch.
 
 [![Dilate Mask on a batch of two masks](../workflow/dilate-mask-batch.png)](../workflow/dilate-mask-batch.png)
 
@@ -101,8 +100,7 @@ These nodes take a `MASK` and return a `MASK` of the same size.
 `Flatten Mask Batch` (`ImpactFlattenMask`) joins all masks of a batch into one mask. A pixel is set when it is set in any mask of the batch.
 
 * The result has values from 0 to 1, as its masks have. A soft edge stays soft.
-* It is meant for binary masks. Values in between are joined bit by bit, so the result is not always the larger value.
-* Up to V9.3, the result had values from 0 to 255, and a preview showed every value above 0 as white.
+* It is meant for binary masks.
 
 [![Flatten Mask Batch, Gaussian Blur Mask and ToBinaryMask make the mask that removes a hiker and his shadow from a photo](../workflow/mask-cleanup.png)](../workflow/mask-cleanup.png)
 
@@ -119,7 +117,7 @@ These nodes take a `MASK` and return a `MASK` of the same size.
 
 ## Masks inside SEGS
 
-A `SEGS` holds a mask for each SEG, together with its bbox, crop region, label and confidence. The four `Pixelwise` nodes with `SEGS` in their name change these masks one SEG at a time. Each SEG keeps its bbox, crop region, label and confidence, so the result goes to a Detailer as before. The plain mask nodes above take and return a `MASK`, which has no SEGs.
+A `SEGS` holds a mask for each SEG, together with its bbox, crop region, label and confidence. The four `Pixelwise` nodes with `SEGS` in their name change these masks one SEG at a time. Each SEG keeps its bbox, crop region, label and confidence, and the ControlNet or IPAdapter it carries, so the result goes to a Detailer as before. The plain mask nodes above take and return a `MASK`, which has no SEGs.
 
 * `Pixelwise(SEGS & MASK)` (`ImpactSegsAndMask`) keeps, in the mask of every SEG, only the part that is also set in `mask`.
   * `mask` is a single mask at the size of the image of the `SEGS`. The same mask applies to every SEG. It is not stretched as in the plain mask nodes.
@@ -133,8 +131,7 @@ A `SEGS` holds a mask for each SEG, together with its bbox, crop region, label a
   * Both nodes join all masks of `mask_segs` into one mask first. A SEG of `base_segs` is not paired with one SEG of `mask_segs`.
   * Both `SEGS` must come from images of the same size.
 * All four nodes keep every SEG, even one whose mask becomes empty. The only exception is a SEG past the end of the batch of `Pixelwise(SEGS & MASKS ForEach)`.
-* All four nodes remove the ControlNet or IPAdapter that `ControlNetApply (SEGS)` or `IPAdapterApply (SEGS)` put on a SEG. Apply `ControlNetApply (SEGS)` or `IPAdapterApply (SEGS)` after the `Pixelwise` node.
-* The three `&` nodes keep the values of one mask inside the other when the other mask is binary. Where both masks have values between 0 and 1, the result is not always the smaller value.
+* The three `&` nodes keep the values of one mask inside the other when the other mask is binary.
 * To give a mask from the plain mask nodes to a Detailer, turn it into `SEGS` with [MASK to SEGS](detectors.md#mask-to-segs).
 
 [![Pixelwise(SEGS & MASK), Pixelwise(SEGS & MASKS ForEach), Pixelwise(SEGS & SEGS) and Pixelwise(SEGS - SEGS)](../workflow/mask-segs-operations.png)](../workflow/mask-segs-operations.png)
