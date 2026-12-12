@@ -209,13 +209,13 @@ The two nodes have these inputs.
 * `seed_prompt` lists `seed:strength` items, separated by commas, such as `7:0.30, 12:0.10`. Each item mixes the noise of its seed into the noise inside the mask, in the order of the list.
   * Line breaks are removed.
   * Every item needs a strength, the first one too: these nodes have no first seed, because the noise comes in through `noise`. There is no default, because at strength 1 an item replaces the noise of the region so far.
-  * An item that is not `seed:strength`, such as `7`, is skipped. Up to V1.26 nothing says so. After V1.26 the log of ComfyUI names it: `Seed Explorer: skipped '7' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
-  * An item with a word in place of a number is skipped too. Up to V1.26 the log shows `IGNORED: SeedExplorer failed to processing` and a Python error, after V1.26 one line: `Seed Explorer: skipped 'seven:0.3' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
+  * An item that is not `seed:strength`, such as `7`, is skipped, and the log of ComfyUI names it: `[Inspire Pack] Seed Explorer: skipped '7' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
+  * An item with a word in place of a number is skipped too, and the log shows one line: `[Inspire Pack] Seed Explorer: skipped 'seven:0.3' of seed_prompt. The seed and the strength of a variation must be numbers, such as '8:0.1'.`
 * `enable_additional` true adds `additional_seed:additional_strength` after the list.
 * The **Add to prompt** button writes `additional_seed:additional_strength` at the end of `seed_prompt`, and adds 1 to `additional_seed`. Click it to keep a variation that you liked and try the next seed.
 * `noise_mode` decides where the noise of the seeds is made: `CPU`, or `GPU(=A1111)` on the GPU as A1111 makes it. The two give different noise.
 * `variation_method` is `linear` or `slerp`.
-* The mask is scaled to the size of the latent, which is 8 times smaller than the picture. Where the scaled mask is neither 0 nor 1, the noise becomes 0. Use a mask with hard edges on multiples of 8 pixels, and do not blur it.
+* The mask is scaled to the size of the latent, which is 8 times smaller than the picture. Where the scaled mask lies between 0 and 1, such as along a blurred edge, the variation is mixed in by the value of the mask: at 0.5 the noise there is half the noise with the variation and half the noise without it. A blurred mask varies the region as a hard mask does.
 
 ## Regional CFG
 
@@ -266,7 +266,7 @@ The node works as follows.
 * In the result, the lake changes most: deep snow covers the near shore, with snow-covered pine trees in it. The forest keeps its place, with snow on the trees near the water. The peaks keep their shape and their rocks and get a little more snow, and the sky keeps the clouds of the summer picture.
 
 * `spec` has one line for each color, in the form `#RRGGBB:value`, such as `#FF0000:1.0`.
-  * A line with a color name is skipped without a message. Up to V1.25 a line with small letters, such as `#ff0000`, or with a space before the code is skipped too, so write the hex code in capital letters there.
+  * A line such as `red:1.0`, `#FF0000 1.0` or `#FF0000:.5` does not have that form. It is skipped, and the log of ComfyUI names it: `[Inspire Pack] Color Mask To Depth Mask: skipped 'red:1.0' of spec, which is not '#RRGGBB:value'.` An empty line is skipped without a message.
   * The value is a number of 0 or more. A value above 1 becomes 1.
 * `base_value` is the value where none of the colors of `spec` is.
 * `dilation` grows each color of `spec` by that many pixels, or shrinks it with a negative value.

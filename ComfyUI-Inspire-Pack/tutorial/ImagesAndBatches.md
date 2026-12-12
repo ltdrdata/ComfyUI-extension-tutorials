@@ -20,7 +20,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 * Both loaders use `sort_method` `Numerical (ASC)`, so the order is 1.png, 2.png, 10.png.
 * The masks are white where a picture is transparent. Only 2.png has transparent pixels.
   * In the list, 1.png and 10.png have an empty mask of 64 x 64, and 2.png a mask of its own size.
-  * In the batch, every mask has the size of the batch. `batch masks` shows the three masks side by side, and only the middle one, of 2.png, has white. Since V1.26 that mask is cut at the center and scaled like its picture, so its disc lies over the disc of the picture. Up to V1.25 it was stretched to 512 x 512, not cut, and its disc did not lie over the disc of the picture.
+  * In the batch, every mask has the size of the batch. `batch masks` shows the three masks side by side, and only the middle one, of 2.png, has white. That mask is cut at the center and scaled like its picture, so its disc lies over the disc of the picture.
 
 ## Load pictures from a folder
 
@@ -77,7 +77,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 
 * A mask is white where the picture is transparent and black where it is opaque.
 * A picture without an alpha channel gives an empty mask of 64 x 64.
-* In the batch loader, when one picture has an alpha channel, every mask is cut at the center and scaled to the size of the first picture, as its picture is. Up to V1.25 it was stretched to that size, not cut. When no picture has one, the masks stay at 64 x 64.
+* In the batch loader, when one picture has an alpha channel, every mask is cut at the center and scaled to the size of the first picture, as its picture is. When no picture has one, the masks stay at 64 x 64.
 * A path is `directory` and the name of the file. For the first example `image_paths_json` is this text:
   ```text
   ["/path/to/numbers/1.png", "/path/to/numbers/2.png", "/path/to/numbers/10.png"]
@@ -91,10 +91,10 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 
 ### Errors
 
-* A folder that does not exist stops the run with `Directory '/path/to/numbers' cannot be found.`. Up to V1.25 the batch loader prints the quote at another place: `Directory '/path/to/numbers cannot be found.'`.
+* A folder that does not exist stops the run with `Directory '/path/to/numbers' cannot be found.`.
 * A folder without any file stops the run with `No files in directory '/path/to/numbers'.`.
 * When no picture is left to load, because the folder holds no picture file or `start_index` is past the last picture:
-  * the batch loader stops with `No picture to load in directory '/path/to/numbers' from start_index 0.`, and up to V1.25 with `object of type 'NoneType' has no len()`.
+  * the batch loader stops with `No picture to load in directory '/path/to/numbers' from start_index 0.`.
   * the list loader returns an empty list, and the next node stops instead, such as `Preview Mask` with `MaskPreview.execute() missing 1 required positional argument: 'mask'`.
 
 ## Keep a picture in the workflow
@@ -107,28 +107,20 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 * The node keeps the picture in `image_data`, as the text of a PNG file (a data URL). **Run** reads only `image_data`. The file that `image` names is not read.
 * **Workflow** > **Export**, **Workflow** > **Save**, and the workflow that `Save Image` writes into its pictures keep `image_data`.
 * `IMAGE` is the picture. `MASK` is white where the picture is transparent. A picture without an alpha channel gives an empty mask of 64 x 64.
-* The page copies the picture through the browser. Pixels that are fully transparent keep their color in `IMAGE`, as with ComfyUI's `Load Image`. Up to V1.26 they came out black, and they still do where the browser has no WebGL or the picture is over the size limit of the GPU. A workflow saved with such a picture keeps its black pixels until you pick the file again.
+* The page copies the picture through the browser. Transparent pixels keep their color in `IMAGE`, as with ComfyUI's `Load Image`. Where the browser has no WebGL or the picture is over the size limit of the GPU, fully transparent pixels come out black and almost transparent ones in a wrong color. A workflow saved with such a picture keeps those pixels as they are until you pick the file again.
 
 ### Putting a picture into the node
 
 * A new node takes the first picture of the `input` folder, in the order of the file names, and holds it.
-* Since V1.26 the node takes another picture in two ways, and **Run** returns that picture:
+* The node takes another picture in two ways, and **Run** returns that picture:
   * Pick a file in `image`.
   * Click **choose file to upload** and choose a file. `image` then shows its name.
-* Up to V1.25, with the ComfyUI frontend 1.59, the node does not take another picture after the first:
-  * Picking a file in `image` changes the name that `image` shows, but the node keeps the picture it holds, and **Run** returns that picture.
-  * **choose file to upload** uploads nothing.
-  * After a reload of the page, `image` shows the old name again.
-* Up to V1.25 the node takes the picture of the file that `image` names when a workflow is opened and the `input` folder holds that file. Use that to put a picture into the node there:
-  1. Copy the picture into the `input` folder of ComfyUI, and press `R` on the canvas so that `image` lists it.
-  2. Pick it in `image`.
-  3. Export the workflow with **Workflow** > **Export**, and drop the exported file onto the canvas.
-  4. The node now holds the picture, and **Run** returns it.
+* With Nodes 2.0 the node keeps a picked picture at its own size.
 
 ### On another computer
 
 * Where the `input` folder has no file of the name in `image`, the node returns the held picture. The page frames the node in red and shows **Media input missing**: `Load Image //Inspire is missing a required media file.` **Run** works all the same.
-* Where the `input` folder has a file of the name in `image`, the node keeps the picture it holds since V1.26. Up to V1.25 it takes the picture of that file when the workflow is opened, and drops the picture it held.
+* Where the `input` folder has a file of the name in `image`, the node keeps the picture it holds.
 * Pick `#DATA`, the last option of `image`, before you share the workflow. The node keeps the picture it holds, the page shows no warning on the other computer, and no file there replaces the picture. The examples on this page use `#DATA`.
 
 ### What it costs
@@ -150,7 +142,9 @@ Save [photo-10.png](../images/inputs/photos/photo-10.png) into the `input` folde
 * `Change Latent Batch Size (Inspire)` with `batch_size` 4 repeats that latent, so that `KSampler` samples four latents in one run. Each latent gets its own noise, and `denoise` 0.65 makes four variations of the photo. The workflow uses the SD1.5 checkpoint `epicrealism_naturalSinRC1VAE.safetensors`.
 * `Change Image Batch Size (Inspire)` with `batch_size` 2 keeps the first two of the four pictures, and only these two go through `Upscale Image (using Model)`. With `4x-UltraSharp.pth` they come out at 2048 x 3072. Select an upscale model that you have.
 * `mode` has one option, `simple`, which works as above.
-* `Change Latent Batch Size (Inspire)` changes only the latents. Other parts of the latent, such as a noise mask, keep the number of items they had.
+* `Change Latent Batch Size (Inspire)` also takes a video latent, such as that of `Empty Hunyuan Video 1.0 Latent`, and repeats or keeps whole videos.
+* A noise mask with one mask for each latent changes with the latents: an added copy takes the mask of the latent it copies, and a smaller `batch_size` keeps the masks of the kept latents. One mask for the whole batch stays as it is.
+* A smaller `batch_size` also keeps only the batch indexes of the kept latents, such as those of `Get Latent From Batch`, so each latent keeps the noise of its index.
 * ComfyUI's `Repeat Image Batch` and `Repeat Latent Batch` repeat a whole batch. These nodes repeat only the last item.
 
 ## Split a batch
@@ -168,7 +162,7 @@ The workflow below reads the folder of photos from [Which pictures to load](#whi
   * `image 1`, the fox, goes to a `KSampler` with a prompt of a snowy winter forest at `denoise` 0.75, and comes out as the fox in winter.
   * `image 2`, the lighthouse, goes to another `KSampler` with a prompt of a stormy sea at `denoise` 0.65, and comes out under storm clouds, with waves crashing on the rocks.
   * `remained` gives the rest of the batch as one batch, here photo-3.png.
-* The first output shows the name `IMAGE`. It is `image 1`.
+* Every output shows its own name, the first one `image 1`.
 * The outputs change on the canvas when you change `split_count`. A new node has `split_count` 4: four numbered outputs and `remained`.
 * An output for which the batch has no picture, and `remained` when nothing remains, gives a black picture of 64 x 64. With `split_count` 3 on this batch of three, `image 3` gives photo-3.png and `remained` gives that black picture.
 * With `split_count` 0, the node has only `remained`, and it gives the whole batch.
@@ -178,7 +172,7 @@ The workflow below reads the folder of photos from [Which pictures to load](#whi
 
 ### Latent Batch Splitter
 
-`Latent Batch Splitter (Inspire)` works the same way with a latent batch. Its outputs are `latent 1`, `latent 2`, and so on, and `remained`. The first output shows the name `LATENT`.
+`Latent Batch Splitter (Inspire)` works the same way with a latent batch. Its outputs are `latent 1`, `latent 2`, and so on, and `remained`.
 
 [![Latent Batch Splitter: sample one latent of a batch again](../workflow/latent-batch-splitter.png)](../workflow/latent-batch-splitter.png)
 
@@ -187,6 +181,7 @@ The workflow below reads the folder of photos from [Which pictures to load](#whi
 * `Upscale Latent By` makes `latent 3` 1.5 times larger with `bislerp`, and the second `KSampler` samples it again at `denoise` 0.5. The result is the third picture of the batch at 1536 x 1152, with finer branches and bark.
 * The workflow uses the SDXL checkpoint `MOHAWK_v20BackedVAE.safetensors`, 25 steps and `dpmpp_2m_sde` with `karras`. Select an SDXL checkpoint that you have.
 * An output for which the batch has no latent, and `remained` when nothing remains, gives an empty latent of 8 x 8, the latent of a 64 x 64 picture.
+* Each latent keeps its own noise mask and batch index on its output, and `remained` those of the latents it holds, as with `Get Latent From Batch`.
 * ComfyUI's `Get Latent From Batch` takes one latent, or `length` latents, out of a batch from `batch_index` on.
 
 ## Masks from a color map
@@ -208,7 +203,7 @@ The workflow below reads the folder of photos from [Which pictures to load](#whi
 * `min_pixels` is the number of pixels a color needs to get a mask. It leaves out colors of a few stray pixels.
 * `max_count` is the largest number of masks. With `max_count` 2 the batch above would hold only the lake and the sky. `max_count` 0 keeps no color.
 * A color counts only where the pixels have exactly that color. A picture with soft edges or JPEG noise holds many colors of a few pixels each, and `min_pixels` leaves them out. Draw color maps with hard edges and save them as PNG.
-* The colors come from the first picture of `color_map`. For a batch of pictures, the node makes a mask of each color for every picture: a batch of two pictures with three colors gives six masks.
-* Up to V1.25 every run writes a warning to the log that only the first picture is used, also for a single picture. Since V1.26 a single picture writes none. The warning changes nothing.
-* When no color has `min_pixels` pixels, the node returns one empty mask. Up to V1.25 `Select Nth Mask (Inspire)` then returns a single row of it, so connect such a mask directly.
+* The node uses only the first picture of `color_map`. A batch of two pictures with three colors gives three masks, those of the first picture.
+* A batch of more than one picture writes a warning to the log that only the first picture is used. A single picture writes none. The warning changes nothing.
+* When no color has `min_pixels` pixels, the node returns one empty mask.
 * For regional prompts, `Regional Prompt By Color Mask (Inspire)` and `Regional Conditioning By Color Mask (Inspire)` take the color map and a color directly. See [Regional prompts](RegionalPrompts.md).

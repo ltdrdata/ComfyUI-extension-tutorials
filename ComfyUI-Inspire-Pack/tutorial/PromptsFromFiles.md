@@ -39,7 +39,7 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 * `positive:` starts the positive text, `negative:` the negative text and `name:` the name of the prompt.
 * A line that holds only dashes, such as `---`, separates two prompts. One dash is enough. Spaces around the dashes and empty lines around the line do not matter.
 * Each part can be left out. A missing `positive:` or `negative:` gives an empty text.
-* A missing `name:` gives the name of the file as the `prompt_file` widget shows it, such as `fruit.txt` or `example/prompt1.txt`. `Load Prompts From Dir (Inspire)` gives the full path of the file instead: see [Load Prompts From Dir](#load-prompts-from-dir).
+* A missing `name:` gives the name of the file as the `prompt_file` widget shows it, such as `fruit.txt` or `example/prompt1.txt`. `Load Prompts From Dir (Inspire)` gives the path of the file below the selected folder, such as `fruit.txt` or `more/bread.txt`: see [Load Prompts From Dir](#load-prompts-from-dir).
 * The parts can come in any order.
 * A text can run over several lines. The line breaks stay in the text.
 * The keys can be in any letter case: `Positive:` and `POSITIVE:` work too.
@@ -48,7 +48,7 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 * There are no comment lines. A line that starts with `#` or `//` skips the prompt when it is the first line, and becomes part of the text in any other place.
 * A key starts a new part wherever it stands, also in the middle of a line. `positive: a sign that says negative: no entry` gives the positive text `a sign that says` and the negative text `no entry`.
 * This holds inside a word too. `positive: a cat with a username: tag` gives the positive text `a cat with a user` and the name `tag`.
-* A line of dashes at the very end of the file, with no line end after it, does not separate. It stays in the text of the last prompt.
+* A line of dashes at the end of the file, with or without a line end after it, ends the last prompt and adds no empty prompt.
 * When a prompt has the same key twice, the last one counts.
 * Save the file as UTF-8. A byte order mark at the start of the file and Windows line ends work.
 * The name of the file must end in `.txt`, in lower case.
@@ -74,8 +74,6 @@ Saved as `rules.txt`, it gives three prompts.
 * `apple`: the positive text `photo of a red apple on a rustic wooden table, soft window light` and the negative text `blurry, lowres, text, watermark`.
 * `banana`: a positive text of two lines and an empty negative text.
 * `rules.txt`: the positive text of the grapes and an empty negative text.
-
-Some of these rules need V1.26 or later: a prompt without `negative:` or `positive:`, keys in capital letters in `Load Prompts From File (Inspire)` and `Load Single Prompt From File (Inspire)`, and a file that starts with a byte order mark or an empty line. The errors on this page that say `no prompt was read` are new there too. In V1.25, a prompt without `negative:` is dropped together with the prompts after it, so give every prompt both keys.
 
 ## Where the files go
 
@@ -146,7 +144,7 @@ my_prompts:
 * `index` 1 selects the second prompt of `fruit.txt`, the banana. The first prompt is 0.
 * The picture is the second picture of the first workflow: the same prompt and the same seed give the same pixels.
 * An `index` past the last prompt selects the last prompt.
-* `index` counts every part between two separator lines. A separator line and a line end at the end of the file add an empty part, so an `index` past the end then selects that empty part, and the node stops with an error.
+* `index` counts every part between two separator lines. A separator line at the end of the file adds no part.
 * The node has no `reload`. It reads the file again only when a widget of the node changes.
 
 ### Load Prompts From Dir
@@ -155,9 +153,9 @@ my_prompts:
 
 * `prompt_dir` lists the folders directly in the `prompts` folder, and in the folders of `inspire_prompts`.
 * The node also reads the files in the subfolders of the selected folder. It reads the files in the order of their paths.
-* A prompt without `name:` gets the full path of its file on your disk as its name. Give each prompt a `name:` line when the name goes into `filename_prefix`: `Save Image` does not take a full path. See [Other errors](#other-errors).
-* With `reload` set to `if file changed`, the node reads the files again only when one of them changed. Up to V1.25 it reads them at every run.
-* `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files. Up to V1.25, with `load_cap` 0, `remaining_count` is `False` in place of 0.
+* A prompt without `name:` gets the path of its file below the selected folder as its name: `fruit.txt` for a file in the folder, `more/bread.txt` for a file in its subfolder `more`. In `filename_prefix` of `Save Image`, `more/bread.txt` gives `output/more/bread.txt_00001_.png`.
+* With `reload` set to `if file changed`, the node reads the files again only when one of them changed.
+* `load_cap`, `start_index`, `count` and `remaining_count` work as in `Load Prompts From File (Inspire)`, over the prompts of all files.
 
 The workflow below reads a folder `still-life` with three files. Make the folder in the `prompts` folder of the pack, with a subfolder `more`, and save these three files in it, in UTF-8. Then press `R` on the canvas, so that `prompt_dir` lists the folder.
 
@@ -193,7 +191,7 @@ name: bread
 
 * `Load Prompts From Dir (Inspire)` reads `flowers.txt`, `fruit.txt` and `more/bread.txt`, in the order of their paths, and returns their four prompts as one list.
 * `Unzip Prompt (Inspire)` gives the name and the positive text of each prompt: roses, apple, banana and bread.
-* `count` is 4. With `load_cap` 0, `remaining_count` is 0 since V1.26 and `False` up to V1.25.
+* `count` is 4. With `load_cap` 0, `remaining_count` is 0.
 
 ## Unzip Prompt and Zip Prompt
 
@@ -233,10 +231,7 @@ What the node takes and returns:
 * `image`, `positive` and `negative` are lists with one item for each picture. The pictures come out unchanged.
 * Link `image` to `VAE Encode` and `positive` and `negative` to two `CLIP Text Encode (Prompt)` nodes. The nodes after them run once for each picture, each picture with its own prompt. See [Lists and batches](../../ComfyUI-Impact-Pack/tutorial/lists.md#a-list-or-a-batch).
 * `default_positive` and `default_negative` are used only when there are more pictures than prompts.
-* Since V1.26 `prompt_label` gives the name of each prompt, one for each picture.
-* Up to V1.25 `prompt_label` gives nothing: the node returns only `image`, `positive` and `negative`, and the name of a prompt is lost. Leave `prompt_label` unlinked there.
-  * A link to `prompt_label` stops the run at the node with `list index out of range`.
-  * When the node already ran without that link, a run with the link never ends, and no later run starts until you start ComfyUI again.
+* `prompt_label` gives the name of each prompt, one for each picture.
 
 ## A file with one prompt per line
 
@@ -274,4 +269,3 @@ photo of a bunch of purple grapes on a rustic wooden table, soft window light
   ```
 * A `start_index` at or past the number of prompts gives an empty list. `Unzip Prompt (Inspire)` then stops with `UnzipPrompt.doit() missing 1 required positional argument: 'zipped_prompt'`.
 * A workflow that selects a file you do not have stops before it runs. The page shows `Invalid input` and `The value fruit.txt for Load Prompts From File (Inspire)'s prompt_file is not available.` Make the file, or select one of yours.
-* `Save Image` stops with `Saving image outside the output folder is not allowed.` when `filename_prefix` gets the full path that `Load Prompts From Dir (Inspire)` gives as a default name.

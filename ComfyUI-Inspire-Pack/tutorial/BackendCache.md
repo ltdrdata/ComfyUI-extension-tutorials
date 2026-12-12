@@ -26,7 +26,7 @@ Run workflow 2 before workflow 1, or after ComfyUI started again, and `bottle` i
 
 * `Retrieve Backend Data (Inspire)` returns `None`, and the node that needs a picture stops. The page shows `Preview Image: bottle, the picture of workflow 1 failed`, and **View details** shows `'NoneType' object is not subscriptable`.
 * The cache lives in the memory of the server. It is empty after ComfyUI starts, and a workflow file does not hold it.
-* Run workflow 1, then workflow 2 again.
+* Run workflow 1, then workflow 2 again. `Retrieve Backend Data (Inspire)` runs again and returns the picture of workflow 1.
 
 ## Keys and data
 
@@ -60,7 +60,7 @@ Run workflow 2 before workflow 1, or after ComfyUI started again, and `bottle` i
 
 * A key that is not there gives `None`, with `[RetrieveBackendData] '<key>' is unregistered key.` in the log.
 * The output is a list. Data that `Cache Backend Data (Inspire)` cached comes as a list of one item, and works as a single value. A list that `Cache Backend Data List (Inspire)` cached comes as that list, and the next node runs once for each item.
-* ComfyUI runs the node again when its key was cached again since the last run. A removal does not make it run again. A workflow read the text `a green pear` under `pear`, **Remove Key** removed `pear`, and the same workflow ran again: `Retrieve Backend Data (Inspire)` still showed `a green pear`, the result that ComfyUI kept of the last run, while `Is Cached (Inspire)` showed `False`.
+* ComfyUI runs the node again when its key was cached or left the cache since the last run. A workflow read the text `a green pear` under `pear`, **Remove Key** removed `pear`, and the same workflow ran again: `Retrieve Backend Data (Inspire)` returned `None`, and `Is Cached (Inspire)` showed `False`.
 
 [![Retrieve Backend Data reads subject and jar](../workflow/cache-retrieve.png)](../workflow/cache-retrieve.png)
 
@@ -102,8 +102,8 @@ image: 100
 * The settings list the sizes of `cache_settings.json`, then the size of each other tag in use, such as `list: 20`.
 * The box fills when the node is placed or loaded, when the node runs, and when you click **Refresh**. The text that a workflow file holds is replaced.
 * **Refresh** shows the cache as it is now.
-* **Remove Key** removes the text key typed into `key`, and empties `key`. A key that is not in the cache, or a number key, makes the server answer with an error, and nothing is removed.
-* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. Up to V1.25 an empty line among them makes the server refuse the whole text with `not enough values to unpack (expected 2, got 1)`, and the sizes stay as they were. Since V1.26 empty lines are skipped.
+* **Remove Key** removes the key typed into `key`, and empties `key`. Digits remove the number key of those digits when no text key of the same digits is cached: with both cached, the first click removes the text key and the second the number key. A key that is not in the cache writes `[Inspire Pack] ShowCachedInfo: invalid data key <key>` into the log.
+* **Save Settings** sends the box to the server. The lines after `---- [TagCache Settings] ----` become the sizes of the tags. Each of those lines must be `tag: number`. Empty lines are skipped.
 * **Clear** removes every key of the cache. The sizes stay.
 * The node returns nothing. Its run only fills the box.
 
@@ -126,7 +126,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 `Remove Backend Data (Inspire)` (`RemoveBackendData //Inspire`) removes `key` from the cache when it runs.
 
-* `*` removes every key, of every workflow. Up to V1.25 the sizes set with **Save Settings** go back to those of `cache_settings.json`. Since V1.26 they stay.
+* `*` removes every key, of every workflow. The sizes set with **Save Settings** stay.
 * A key that is not there writes `[Inspire Pack] RemoveBackendData: invalid data key <key>` into the log. The run goes on.
 * `signal_opt` takes any value and passes it on as `signal` after the removal. Link it to make the removal wait for a node, and link `signal` to make other nodes wait for the removal.
 * Removal takes the data out of the cache. A model stays in memory while another node or ComfyUI still holds it.
@@ -141,7 +141,7 @@ Each tag has a store of its own with a size. When a store is full, the next key 
 
 ## Cache Bridge
 
-`Cache Bridge (Inspire)` (`CacheBridge //Inspire`) came with V1.26. It sits on a link, keeps the data that passes through it under `key`, and on later runs gives that data out without running the nodes before it. Use it to hold the result of a slow part of a workflow, such as a sampled picture, while you work on the nodes after it.
+`Cache Bridge (Inspire)` (`CacheBridge //Inspire`) sits on a link, keeps the data that passes through it under `key`, and on later runs gives that data out without running the nodes before it. Use it to hold the result of a slow part of a workflow, such as a sampled picture, while you work on the nodes after it.
 
 * `key` and `tag` are those of [Cache Backend Data](#cache-backend-data). The data is an entry of the backend cache, so `Show Cached Info (Inspire)`, `Retrieve Backend Data (Inspire)` and `Remove Backend Data (Inspire)` see it as any other.
 * `data` is the input. The output `data` gives what is cached under `key`.
@@ -185,7 +185,7 @@ Click the picture for the video file.
 * They take the list in one run. `data opt` passes the list on.
 * `Retrieve Backend Data (Inspire)` returns the list, and the next node runs once for each item.
 * `Cache Backend Data (Inspire)` is not for lists: it runs once for each item, and the key keeps the last item.
-* `*` is not a key of a list form either. Since V1.26 the node caches nothing with it, passes `None` on, and the log shows `[Inspire Pack] CacheBackendDataList: '*' is reserved key. Cannot use that key`. Up to V1.25 it caches the list under `*`, and `Remove Backend Data (Inspire)` with `*` then removes every key, not that one.
+* `*` is not a key of a list form either. The node caches nothing with it, passes `None` on, and the log shows `[Inspire Pack] CacheBackendDataList: '*' is reserved key. Cannot use that key`.
 
 The two workflows below cache lists and number keys, and read them back. Run the first, then the second. They need no model.
 
@@ -210,7 +210,7 @@ The two workflows below cache lists and number keys, and read them back. Run the
 * They work as the nodes with a text key. The workflows below and those in [Lists](#lists) use them.
 * A number key and a text of the same digits are two keys.
 * `Is Cached (Inspire)` takes text keys only, so it does not find a number key.
-* **Remove Key** of `Show Cached Info (Inspire)` cannot remove a number key. The server answers with an error, `key` is emptied, and the key stays. Use `Remove Backend Data [NumberKey] (Inspire)`.
+* **Remove Key** of `Show Cached Info (Inspire)` removes a number key typed as its digits. A text key of the same digits goes first.
 * `Remove Backend Data [NumberKey] (Inspire)` has no `*`.
 
 The two workflows below cache three texts under the numbers 1, 2 and 3, then read and remove them by number. Run the first, then the second. They need no model.
@@ -283,7 +283,7 @@ The two workflows below use two SD1.5 checkpoints with a different look: `epicre
 * `device` is `default` or `cpu`, as in `Load CLIP`.
 * With `key_opt` empty, the key is the three file names, `type` and `device`, with `None` for an unused file, such as `clip_l.safetensors_None_None_stable_diffusion_default`.
 
-Both loaders cache under the tag `diffusion`, so they share its size: 20 by default.
+`Shared Diffusion Model Loader (Inspire)` caches under the tag `diffusion`, and `Shared Text Encoder Loader (Inspire)` under the tag `clip`. Each tag keeps 20 keys by default.
 
 [![FLUX.1 dev through the two shared loaders](../workflow/cache-shared-flux.png)](../workflow/cache-shared-flux.png)
 
@@ -291,7 +291,7 @@ Both loaders cache under the tag `diffusion`, so they share its size: 20 by defa
 * `Shared Diffusion Model Loader (Inspire)` caches the model under `FLUX1/flux1-dev-fp8.safetensors_default`.
 * `Shared Text Encoder Loader (Inspire)` loads the two text encoders with `type` `flux`, and caches them under `clip_l.safetensors_t5xxl_fp8_e4m3fn.safetensors_None_flux_default`.
 * Another workflow with the same two loaders and the same files takes both from the cache.
-* After **Refresh**, `Show Cached Info (Inspire)` lists both keys with the tag `diffusion`.
+* After **Refresh**, `Show Cached Info (Inspire)` lists the key of the model with the tag `diffusion` and the key of the text encoders with the tag `clip`.
 
 [![Qwen-Image through the two shared loaders, with the type qwen_image](../workflow/cache-shared-qwen-image.png)](../workflow/cache-shared-qwen-image.png)
 

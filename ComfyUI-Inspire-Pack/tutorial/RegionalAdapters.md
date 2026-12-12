@@ -21,7 +21,7 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 * The upper `KSampler` samples the same prompt and seed with the plain model. Both sample 768 x 512 in 28 steps with `dpmpp_2m_sde` and `karras` at cfg 5.5.
 * The prompt asks for two people on a city street at golden hour. Without the adapter the seed gives two young women. With it, the woman on the left is an old woman with the short silver hair, the round red glasses and the grey raincoat with the yellow lining of the reference. The woman on the right, outside the mask, does not take that look.
 * The reference also brings some of its framing: the woman on the left comes close to the camera, as the face fills the reference.
-* To use a picture of your own in V1.26 or later, pick it in `image` of `Load Image (Inspire)`. Up to V1.25 the pick raises `Cannot read properties of undefined (reading '0')` on the page: replace `Load Image (Inspire)` with ComfyUI's `Load Image` there.
+* To use a picture of your own, pick it in `image` of `Load Image (Inspire)`.
 
 ## Regional Adapter
 
@@ -87,10 +87,12 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 
 * `model` is the model that the entries change. Link the model you sample with. With a FaceID preset of `IPAdapter Model Helper (Inspire)`, link the `MODEL` output of the helper, which holds the FaceID LoRA.
 * `regional_adapter1` takes the first entry. When you link it, `regional_adapter2` appears, and so on. The entries act in the order of the inputs.
-* `positive` and `negative` are optional. Link them when an entry of InstantID or Redux is among the entries: these change the prompt. Without them such an entry stops the run.
+* `positive` and `negative` are optional. An InstantID entry needs both, and a Redux entry needs `positive`: these change the prompt. Without them such an entry stops the run.
   ```text
   [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` and `negative` linked, because it changes the prompt.
+  [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` linked, because it changes the prompt.
   ```
+* A Redux entry leaves `negative` as it came in, and the input may stay unlinked.
 * The node returns `MODEL`, `positive` and `negative`. Sample with all three.
   * IPAdapter Plus, PuLID and the IP-Adapters for FLUX.1 and SD3.5 change only the model. Without InstantID or Redux entries, `positive` and `negative` come out as they went in.
   * A Redux entry adds the tokens of its reference to the positive prompt.
@@ -354,7 +356,7 @@ The entries of Redux give their region the look of the reference with the Redux 
 * `redux_pipe` goes to `Regional Adapter (Inspire)`. `style_model` and `clip_vision` fit `Apply Style Model` and `CLIP Vision Encode` of ComfyUI.
 * An entry adds the Redux tokens of every picture of `image` to the positive prompt, as `CLIP Vision Encode` with `crop` `center` and `Apply Style Model` with `strength_type` `multiply` do. `weight` is the strength.
 * Only the picture inside the mask attends to the tokens. `start_at` and `end_at` keep them to that part of the sampling.
-* `Apply Regional Adapters (Inspire)` needs `positive` and `negative` for a Redux entry.
+* `Apply Regional Adapters (Inspire)` needs `positive` for a Redux entry. `negative` may stay unlinked.
 * A style model that does not fit the base model stops the run: `Regional Adapter (Redux): the style model is not a Redux model for this base model`.
 
 #### Redux example
@@ -363,7 +365,7 @@ The entries of Redux give their region the look of the reference with the Redux 
 
 * The checkpoint is `flux1-dev-fp8.safetensors` of FLUX.1-dev. Select the one you have. `FluxGuidance` sets the guidance to 3.5. Both `KSampler` sample 1024 x 768 in 25 steps with `euler` and `simple` at cfg 1.0.
 * A colour map, red on the left and blue on the right, gives the region. `Regional Adapter By Color Mask (Inspire)` gives the red half the reference, the man with the red beard and the green beanie photographed in a park, at `weight` 1.0.
-* `Apply Regional Adapters (Inspire)` gets `positive` and `negative`: a Redux entry adds to the prompt. The negative prompt does nothing at cfg 1.0, but the input must be linked. The upper `KSampler` takes its three outputs.
+* `Apply Regional Adapters (Inspire)` gets `positive` and `negative`: a Redux entry adds to the prompt. The negative prompt does nothing at cfg 1.0. `negative` may stay unlinked, with the `KSampler` taking the negative prompt from its text encoder, and the picture is the same. The upper `KSampler` takes its three outputs.
 * The prompt asks for two people in a park and names no one. Lower picture: the same seed without Redux gives a blonde woman and a man in a denim shirt, both with crossed arms. Upper picture: the person on the left is the man of the reference, with his red beard, his green beanie and his green sweater. The person on the right does not take his look: she is a young woman with long brown hair. Both stand in the same park.
 * Redux takes the whole reference, its background too. This reference shows the man in a park, so his half goes on with the park of the prompt. A reference on a plain studio background brings that background into its half: pick or make a reference whose background fits the scene.
 
@@ -393,7 +395,7 @@ Three presets of `IPAdapter Model Helper (Inspire)` load IP-Adapters that the In
 `ToIPAdapterPipe (Inspire)` (`ToIPAdapterPipe //Inspire`) makes an `IPADAPTER_PIPE` from the loaders of IPAdapter Plus. `FromIPAdapterPipe (Inspire)` (`FromIPAdapterPipe //Inspire`) takes an `IPADAPTER_PIPE` apart again.
 
 * `ToIPAdapterPipe (Inspire)` takes `ipadapter`, `model`, `clip_vision` and the optional `insightface`.
-* `clip_vision` is optional: a pipe made without it gives `None` at `clip_vision` of `FromIPAdapterPipe (Inspire)`. Up to V1.25 the node needs it although it shows as optional, and without it the run stops with `ToIPAdapterPipe.doit() missing 1 required positional argument: 'clip_vision'`.
+* `clip_vision` is optional: a pipe made without it gives `None` at `clip_vision` of `FromIPAdapterPipe (Inspire)`.
 * `FromIPAdapterPipe (Inspire)` returns `ipadapter`, `model`, `clip_vision` and `insight_face`. `insight_face` is empty for a pipe without InsightFace.
 * The `model` in the pipe is not the model that `Apply Regional Adapters (Inspire)` changes: that node changes the model linked to its own `model`.
 
