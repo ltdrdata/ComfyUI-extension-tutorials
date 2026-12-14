@@ -175,11 +175,12 @@ The `wildcard` text of a Detailer is the prompt for the SEGs that it details.
 
 * When `wildcard` is empty, the Detailer details every SEG with its `positive`.
 * When it holds a text, the Detailer encodes the text with its `clip` and details with it in place of `positive`. LoRA tags and `BREAK` work as above.
+* When it holds only LoRA tags or comment lines, there is no text to encode: the Detailer loads the LoRAs and details with `positive`.
 * The Detailer processes the text separately for each SEG, with the seed that SEG is sampled with. `{red|green|blue} apple` gives each SEG its own colour, and the same seed gives the same colours again.
 
-A tag at the very beginning of `wildcard` changes this:
+A tag at the beginning of `wildcard` changes this. Spaces and line breaks before the tag do not count, so the text can start with an empty line:
 
-* `[CONCAT]`: the text is added to `positive` with `Conditioning (Concat)`, in place of replacing it. Write `[CONCAT]` at the very beginning, or right after one of the tags below when that tag is at the very beginning.
+* `[CONCAT]`: the text is added to `positive` with `Conditioning (Concat)`, in place of replacing it. Write `[CONCAT]` at the beginning, before or after one of the tags below. Spaces and line breaks between the two tags do not count. Anywhere else, `[CONCAT]` does not add the text: it stays in the prompt as text, and within `[LAB]` it is read as a label.
 * `[ASC]`, `[DSC]`, `[ASC-SIZE]`, `[DSC-SIZE]`, `[RND]`: `[SEP]` splits the text into one prompt for each SEG, and the tag sets the order of the SEGs that the prompts go to.
   - ASC: Ascending order (x, y)
   - DSC: Descending order (x, y)
@@ -193,7 +194,7 @@ A tag at the very beginning of `wildcard` changes this:
 
 * `[SEP]` works only after one of the order tags. Without one, the whole text, `[SEP]` included, is the prompt of every SEG.
 * With fewer prompts than SEGs, the prompts start over: with two prompts, the third SEG gets the first prompt again.
-* A prompt of nothing at all, such as `[SEP][SEP]`, or of white space only, such as the line break after a last `[SEP]`, details its SEG with `positive`.
+* A prompt of nothing at all, such as `[SEP][SEP]`, or of white space only, such as the line break after a last `[SEP]`, details its SEG with `positive`. So does a prompt of only LoRA tags or comment lines, and its LoRAs are loaded for that SEG.
 * `[SKIP]` as the prompt of a SEG leaves that SEG as it is.
 * `[STOP]` as the prompt of a SEG leaves that SEG and every SEG after it as they are.
 * `[SEP:123]` in place of `[SEP]` samples the SEG of the next prompt with the seed 123. `[SEP:R]` gives it a random seed. Otherwise a SEG gets the seed of the Detailer plus its place in the order, from 0.
@@ -366,7 +367,7 @@ photo of __color__ tulips in a glass vase on a wooden table
 * `string` is an input that another node fills, not a text field. `delimiter` splits it into parts. The default `\n` splits it at each line break.
 * The parts get the labels `1`, `2`, `3` and so on, in order. The `wildcard` output is `[LAB]` and then a line `[n] prefix_all tags postfix_all` for each part.
 * `segs_labels` lists the labels, as `1, 2, 3`. Connect it to `labels` of `SEGS Assign (label)`, so that the first SEG gets the label `1` and with it the first prompt.
-* A part is read as tags separated by `, `, a comma and a space. Only the tags that `restrict_to_tags` lists stay, and the tags that `exclude_tags` lists are removed. Both take tags separated by `, `. Leave them empty to keep all tags. With either set, the tags that stay keep their order, and a tag that comes twice stays once.
+* A part is read as tags separated by commas. Only the tags that `restrict_to_tags` lists stay, and the tags that `exclude_tags` lists are removed. Both take tags separated by commas. Spaces around a tag do not count, so `smile,blurry` and `smile, blurry` are the same list. A tag is matched in the case it is written in. Leave them empty to keep all tags. With either set, the tags that stay keep their order, and a tag that comes twice stays once.
 * `prefix_all` and `postfix_all` go before and after the tags of every part. Double spaces and double commas are cleaned up.
 
 [![Wildcard Prompt from String gives each face of a photo its own tags](../workflow/wildcard-prompt-from-string.png)](../workflow/wildcard-prompt-from-string.png)
