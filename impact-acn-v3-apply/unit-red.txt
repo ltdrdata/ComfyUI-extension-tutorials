@@ -1,0 +1,5 @@
+E               AttributeError: 'Converted' object has no attribute 'apply_controlnet'
+E               AttributeError: 'Converted' object has no attribute 'apply_controlnet'
+FAILED tests/test_controlnet_attn_mask.py::test_video_detailer_hands_the_mask_to_advanced_controlnet[v3]
+FAILED tests/test_controlnet_attn_mask.py::test_video_detailer_hands_a_controlnet_without_mask_to_advanced_controlnet[v3]
+2 failed, 9 passed in 4.11s

@@ -1,0 +1,23 @@
+node: PASSED: node; proof in <work>
+results: PASSED: results; proof in <work>
+front_feedback: PASSED: front_feedback; proof in <work>
+front_queue: PASSED: front_queue; proof in <work>
+front_preview: PASSED: front_preview; proof in <work>
+front_status: PASSED: front_status; proof in <work>
+front_commands: PASSED: front_commands; proof in <work>
+front_slots: PASSED: front_slots; proof in <work>
+front_widgets: PASSED: front_widgets; proof in <work>
+front_canvas: PASSED: front_canvas; proof in <work>
+front_sam: PASSED: front_sam; proof in <work>
+front_sam_models: PASSED: front_sam_models; proof in <work>
+front_switches: PASSED: front_switches; proof in <work>
+front_switch_none: PASSED: front_switch_none; proof in <work>
+node_catalog: PASSED: node_catalog; proof in <work>
+front_bridge: PASSED: front_bridge; proof in <work>
+Work directory: `<work>`. Journeys: front_bridge (passed), front_canvas (passed), front_commands (passed), front_feedback (passed), front_preview (passed), front_queue (passed), front_sam (passed), front_sam_models (passed), front_slots (passed), front_status (passed), front_switch_none (passed), front_switches (passed), front_widgets (passed), node (passed), node_catalog (passed), results (passed).
+
+- Nodes: 212. Found by search: 212. Widgets as recorded: 212. Slots as served: 212.
+- Result as recorded: 211 ok, 0 failed, 0 blocked on this machine, 1 not run in this work directory.
+- Front features: 53. Shown by a journey of this run: 53.
+written: <work>
+suite exit 0

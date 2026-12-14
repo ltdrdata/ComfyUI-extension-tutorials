@@ -1,0 +1,40 @@
+painting 1
+  strokes/center-1.Outter        9.6: necklace   0%  blouse   0%  outside 187502  detector 100.0%   fix: necklace   0%  blouse   0%  outside  47430  detector 100.0%
+  strokes/diamond-4.Outter       9.6: necklace   0%  blouse   0%  outside 143769  detector 100.0%   fix: necklace   0%  blouse  10%  outside  35693  detector 100.0%
+  strokes/horizontal-2.Outter    9.6: necklace   0%  blouse   0%  outside 180860  detector 100.0%   fix: necklace   0%  blouse   0%  outside  42900  detector 100.0%
+  strokes/mask-area.Outter       9.6: necklace   0%  blouse  63%  outside  26050  detector 100.0%   fix: necklace  29%  blouse  57%  outside   3152  detector 100.0%
+  strokes/mask-point-bbox.Outter 9.6: necklace   0%  blouse   0%  outside 187502  detector 100.0%   fix: necklace   0%  blouse   0%  outside  47430  detector 100.0%
+  strokes/mask-points.Outter     9.6: necklace  97%  blouse 100%  outside  67203  detector 100.0%   fix: necklace  97%  blouse 100%  outside  67203  detector 100.0%
+  strokes/none.Outter            9.6: necklace   0%  blouse   0%  outside 166678  detector 100.0%   fix: necklace   0%  blouse   0%  outside  55693  detector 100.0%
+  strokes/rect-4.Outter          9.6: necklace   0%  blouse   0%  outside 149620  detector 100.0%   fix: necklace   0%  blouse  10%  outside  36482  detector 100.0%
+  strokes/vertical-2.Outter      9.6: necklace   0%  blouse   0%  outside 175764  detector 100.0%   fix: necklace   0%  blouse   1%  outside  43144  detector 100.0%
+  whole/center-1.Outter          9.6: necklace   0%  blouse   3%  outside  26624  detector  47.3%   fix: necklace   7%  blouse  78%  outside   6879  detector  99.2%
+  whole/diamond-4.Outter         9.6: necklace   1%  blouse  27%  outside  27304  detector  91.9%   fix: necklace  22%  blouse  80%  outside   3772  detector  99.5%
+  whole/horizontal-2.Outter      9.6: necklace  25%  blouse  51%  outside  42562  detector  95.6%   fix: necklace   1%  blouse  77%  outside   1591  detector  98.8%
+  whole/mask-area.Outter         9.6: necklace  82%  blouse  98%  outside  98827  detector  99.3%   fix: necklace  91%  blouse 100%  outside 109879  detector  99.5%
+  whole/mask-point-bbox.Outter   9.6: necklace   0%  blouse   3%  outside  26624  detector  47.3%   fix: necklace   7%  blouse  78%  outside   6879  detector  99.2%
+  whole/mask-points.Outter       9.6: necklace 100%  blouse 100%  outside  70929  detector  99.7%   fix: necklace 100%  blouse 100%  outside  70929  detector  99.7%
+  whole/none.Outter              9.6: necklace  17%  blouse  49%  outside  33092  detector  92.5%   fix: necklace   0%  blouse  23%  outside    707  detector  97.4%
+  whole/rect-4.Outter            9.6: necklace  22%  blouse  57%  outside  39685  detector  96.9%   fix: necklace  15%  blouse  81%  outside   3816  detector  99.5%
+  whole/vertical-2.Outter        9.6: necklace   1%  blouse   5%  outside  16942  detector  73.9%   fix: necklace  12%  blouse  79%  outside   3177  detector  99.6%
+  pixel-equal to 9.6: Outter 2 of 18, every other result 39 of 39
+painting 2
+  strokes/center-1.Outter        9.6: necklace   0%  blouse   0%  outside 222993  detector 100.0%   fix: necklace   0%  blouse   0%  outside  53059  detector 100.0%
+  strokes/diamond-4.Outter       9.6: necklace   0%  blouse   0%  outside 175338  detector 100.0%   fix: necklace   0%  blouse  11%  outside  38056  detector 100.0%
+  strokes/horizontal-2.Outter    9.6: necklace   0%  blouse   0%  outside 204116  detector 100.0%   fix: necklace   0%  blouse   1%  outside  47653  detector 100.0%
+  strokes/mask-area.Outter       9.6: necklace  17%  blouse  51%  outside  65277  detector 100.0%   fix: necklace  19%  blouse  72%  outside   4590  detector 100.0%
+  strokes/mask-point-bbox.Outter 9.6: necklace   0%  blouse   0%  outside 222993  detector 100.0%   fix: necklace   0%  blouse   0%  outside  53059  detector 100.0%
+  strokes/mask-points.Outter     9.6: necklace  98%  blouse 100%  outside  64722  detector 100.0%   fix: necklace  98%  blouse 100%  outside  64722  detector 100.0%
+  strokes/none.Outter            9.6: necklace   0%  blouse   0%  outside 271384  detector 100.0%   fix: necklace   0%  blouse   0%  outside  59162  detector 100.0%
+  strokes/rect-4.Outter          9.6: necklace   0%  blouse   0%  outside 173379  detector 100.0%   fix: necklace   0%  blouse  13%  outside  40297  detector 100.0%
+  strokes/vertical-2.Outter      9.6: necklace   0%  blouse   0%  outside 222307  detector 100.0%   fix: necklace   0%  blouse   0%  outside  48618  detector 100.0%
+  whole/center-1.Outter          9.6: necklace   0%  blouse   3%  outside  26589  detector  47.3%   fix: necklace  13%  blouse  69%  outside   6250  detector  99.2%
+  whole/diamond-4.Outter         9.6: necklace   2%  blouse  34%  outside  26796  detector  91.9%   fix: necklace  27%  blouse  81%  outside   2547  detector  99.5%
+  whole/horizontal-2.Outter      9.6: necklace  33%  blouse  56%  outside  41148  detector  95.6%   fix: necklace   3%  blouse  73%  outside   1081  detector  98.8%
+  whole/mask-area.Outter         9.6: necklace  88%  blouse  98%  outside  94383  detector  99.3%   fix: necklace  94%  blouse  98%  outside 110153  detector  99.5%
+  whole/mask-point-bbox.Outter   9.6: necklace   0%  blouse   3%  outside  26589  detector  47.3%   fix: necklace  13%  blouse  69%  outside   6250  detector  99.2%
+  whole/mask-points.Outter       9.6: necklace 100%  blouse 100%  outside  68514  detector  99.7%   fix: necklace 100%  blouse 100%  outside  68514  detector  99.7%
+  whole/none.Outter              9.6: necklace  20%  blouse  48%  outside  32331  detector  92.5%   fix: necklace   0%  blouse  25%  outside    468  detector  97.4%
+  whole/rect-4.Outter            9.6: necklace  29%  blouse  61%  outside  38414  detector  96.9%   fix: necklace  20%  blouse  79%  outside   2769  detector  99.5%
+  whole/vertical-2.Outter        9.6: necklace   1%  blouse   6%  outside  16868  detector  73.9%   fix: necklace  15%  blouse  79%  outside   2200  detector  99.6%
+  pixel-equal to 9.6: Outter 2 of 18, every other result 39 of 39

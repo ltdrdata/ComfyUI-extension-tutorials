@@ -1,0 +1,22 @@
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcce6d0> = array([10., 15., 20., 25., 10., 15., 20., 25., 10., 15., 20., 25., 10.,\n       15., 20., 25., 10., 15., 20., 25., 10.,...  20
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfccf750> = array([[10., 16.],\n       [15., 16.],\n       [20., 16.],\n       [25., 16.],\n       [10., 19.],\n       [15., 19.],\n    ..
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf1770> = array([[31., 10.],\n       [34., 10.],\n       [37., 10.],\n       [40., 10.],\n       [43., 10.],\n       [46., 10.],\n    ..
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf3330> = array([[31., 10.],\n       [34., 10.],\n       [37., 10.],\n       [40., 10.],\n       [43., 10.],\n       [46., 10.],\n    ..
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf3450> = array([16., 16., 16., 16., 19., 19., 19., 19., 22., 22., 22., 22., 25.,\n       25., 25., 25., 28., 28., 28., 28., 31.,...  73
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf3570> = array([10., 15., 20., 25., 10., 15., 20., 25., 10., 15., 20., 25., 10.,\n       15., 20., 25., 10., 15., 20., 25., 10.,...  20
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf38d0> = array([31., 34., 37., 40., 43., 46., 49., 52., 55., 58., 61., 64., 67.,\n       70., 73., 76., 79., 82., 85., 88., 31.,...28.,
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08dfcf3e10> = array([31., 34., 37., 40., 43., 46., 49., 52., 55., 58., 61., 64., 67.,\n       70., 73., 76., 79., 82., 85., 88., 31.,...28.,
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08e01f9230> = array([[10., 16.],\n       [15., 16.],\n       [20., 16.],\n       [25., 16.],\n       [10., 19.],\n       [15., 19.],\n    ..
+      1 E        +    where <built-in method all of numpy.ndarray object at 0x7a08e2c41950> = array([16., 16., 16., 16., 19., 19., 19., 19., 22., 22., 22., 22., 25.,\n       25., 25., 25., 28., 28., 28., 28., 31.,...  73
+      1 E        +  and   np.False_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf3450>()
+      1 E        +  and   np.False_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf38d0>()
+      1 E        +  and   np.False_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf3e10>()
+      1 E        +  and   np.False_ = <built-in method all of numpy.ndarray object at 0x7a08e2c41950>()
+      1 E        +  and   np.True_ = <built-in method all of numpy.ndarray object at 0x7a08dfcce6d0>()
+      1 E        +  and   np.True_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf3570>()
+      1 E        +  where np.True_ = <built-in method all of numpy.ndarray object at 0x7a08dfccf750>()
+      1 E        +  where np.True_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf1770>()
+      1 E        +  where np.True_ = <built-in method all of numpy.ndarray object at 0x7a08dfcf3330>()
+      1 E        +  where np.True_ = <built-in method all of numpy.ndarray object at 0x7a08e01f9230>()
+      2 E       assert (np.True_ and np.False_)
+      2 E       assert (np.True_ and np.True_ and np.False_)
