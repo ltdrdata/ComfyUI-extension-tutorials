@@ -35,7 +35,7 @@ A color mask is a picture painted in flat colors, one color for each region. The
 * `cfg`, `sampler_name`, `scheduler` and `sigma_factor` of each region are its own. Here the regions have `cfg` 8 with `sgm_uniform`, and the samplers `dpmpp_sde`, `dpmpp_3m_sde`, `dpmpp_sde` and `dpmpp_2m_sde`.
 * `KSamplerAdvancedProvider` is the base sampler, with `cfg` 5, `dpmpp_3m_sde` and `sgm_uniform`. Its prompt is `a photograph of a young woman standing on a cafe terrace, looking at viewer, upper knee`.
 * `RegionalSampler` samples 25 steps with the seed 3. In the first `base_only_steps`, 3 here, the base sampler samples the whole picture and sets the woman in her place. After them, each region samples its part of the picture.
-* The regions of this color mask cover the whole picture, so after the first 3 steps the base sampler has no part of its own. Keep `base_only_steps` at 1 or more: with 0, the result is noise, whatever the regions cover.
+* The regions of this color mask cover the whole picture, so after the first 3 steps the base sampler has no part of its own. Keep `base_only_steps` at 1 or more: with 0, the regions start with no picture to agree on. This workflow then still gives a picture, but the yellow of the skirt also covers the blouse as a top.
 * The result follows the four prompts: long black hair, a pink jacket over a white blouse, a green tie, and a tight yellow pencil skirt, in a cafe.
 
 ### Which way to take
@@ -72,7 +72,7 @@ A ControlNet sets the composition of the whole picture, so that each region is s
 * The base prompt is `photograph of two young women standing side by side on a city street in autumn`. The red region asks for long wavy red hair, a green knit sweater and blue jeans. The blue region asks for short black hair and a yellow raincoat.
 * The negative prompt is `umbrella, black jacket, black coat, blurry, deformed, bad hands, nsfw`. Without the first three words, the model put a floating umbrella or a black jacket over the yellow raincoat.
 * `RegionalSampler` samples 25 steps at 1104 x 768, the first 3 with the base sampler alone, with `dpmpp_2m_sde` and `karras`.
-* The result has the woman on the left with long wavy red hair, a green knit sweater and blue jeans, her hands in her pockets, and the woman on the right with short black hair and a yellow raincoat, a hand at her chest. Both stand on one street with autumn trees.
+* The result has the woman on the left with long wavy red hair, a green knit sweater and blue jeans, her hands in her pockets, and the woman on the right with short black hair and a yellow raincoat with its hood up, a hand at her chest. Both stand on one street with autumn trees.
 * With `controlnet_in_pipe` at **Override**, or with regions made from a pipe without the ControlNet, a region is sampled without the pose after the `base_only_steps`. Only the base sampler and the negative prompt keep it.
 * `Remove ControlNet [RegionalPrompts] (Inspire)` takes the ControlNet out of regions that have it. It is explained in [Remove ControlNet RegionalPrompts](Prompts.md#remove-controlnet-regionalprompts).
 * The Impact Pack shows the same setup with `RegionalPrompt` nodes: [regional prompt with ControlNet](../../ComfyUI-Impact-Pack/tutorial/regional_sampler.md#regional-prompt-with-controlnet).

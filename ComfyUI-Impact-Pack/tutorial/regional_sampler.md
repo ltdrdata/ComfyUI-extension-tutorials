@@ -69,7 +69,9 @@ Its widgets:
     * `additional_mode`:
         * **DISABLE**: no second sampling.
         * **ratio additional**: the sampler of the region samples the step, then `additional_sampler` samples it again with the noise levels times `additional_sigma_ratio`. The total denoise grows.
-        * **ratio between** (the default): the sampler of the region samples the step with the noise levels times 1 - `additional_sigma_ratio`, then `additional_sampler` with the noise levels times `additional_sigma_ratio`. The total denoise stays the same.
+        * **ratio between** (the default): the two samplers share the step.
+            * With a `..._sde` sampler, the sampler of the region samples the first part of the step and `additional_sampler` the rest. `additional_sigma_ratio` is the share of the second part: with the default 0.30, a step from the noise level 1.75 to 0.91 is sampled from 1.75 to 1.17 and then from 1.17 to 0.91. The total denoise stays the same.
+            * With `uni_pc` and `uni_pc_bh2`, the sampler of the region samples the step with the noise levels times 1 - `additional_sigma_ratio`, then `additional_sampler` with the noise levels times `additional_sigma_ratio`.
     * `additional_sampler`: **AUTO** takes `dpm_fast` for `uni_pc`, `uni_pc_bh2`, `dpmpp_sde` and `dpmpp_sde_gpu`, and `dpmpp_2m` for the four `..._2m_sde` and `..._3m_sde` samplers. The other options take that sampler.
     * The second sampling takes more time. The base only stage has none.
 * While it runs, the node shows the step and the region it samples.
@@ -97,6 +99,7 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 * It takes the model and the two prompts of the pipe. A pipe of its own for each region gives each region its own prompt, model and LoRA.
 * `cfg`, `sampler_name` and `scheduler` work as in `KSampler`. `scheduler` also lists the extra schedulers of the pack: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
 * `sigma_factor` multiplies the noise levels of the steps that this sampler samples. See [sigma factor](#sigma-factor).
+* Give the base sampler and the regions the same `scheduler`, unless a region needs another one. In an SDXL img2img with `normal` for the base sampler and `karras` for the regions, small specks stayed in the area of the base sampler; with `karras` for both, the picture was clean.
 * `sampler_opt` takes a `SAMPLER`, such as the output of ComfyUI's `KSamplerSelect`. It replaces `sampler_name`.
 * `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider`. Its noise schedule replaces `scheduler`.
 * There is no seed, steps or denoise. The node that samples sets them.
@@ -107,11 +110,13 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 
 `sigma_factor` of `KSamplerAdvancedProvider` changes how much noise the sampler of a region removes.
 
-`denoise`, `steps` and `scheduler` set the noise schedule: the noise level, sigma, at each step. `sigma_factor` multiplies the noise levels of each step that its sampler samples, so the sampler takes the region for more or less noisy than it is.
+`denoise`, `steps` and `scheduler` set the noise schedule: the noise level, sigma, at each step. `sigma_factor` multiplies the noise levels of each step that its sampler samples.
 
 * 1.0: No effect
 * Less than 1.0: the sampler removes less noise than there is, and noise stays in the region.
-* More than 1.0: the sampler takes the region for noisier than it is and changes it more. A region can follow its prompt at a `denoise` that keeps the rest of the picture.
+* More than 1.0: the region is sampled with more noise than the rest of the picture, and changes more. A region can follow its prompt at a `denoise` that keeps the rest of the picture.
+    * The base only stage leaves the whole latent with the noise of the base sampler. Before the first step of such a region, `RegionalSampler` adds the noise that is missing in it, so the region stays a sharp picture.
+    * Use a high factor with a low `denoise`. The base sampler samples its area next to regions that carry more noise: in an SDXL img2img at `denoise` 0.7, a factor of 2 left coloured specks in the area of the base sampler, and at `denoise` 0.4 a factor of 4.5 left none.
 
 [![sigma_factor 1.0, and 4.5 and 6.5 on two regions, at denoise 0.4](../workflow/regional-sampler-img2img-sigma_factor.png)](../workflow/regional-sampler-img2img-sigma_factor.png)
 
@@ -119,7 +124,7 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 * The checkpoint is `epicrealism_naturalSinRC1VAE.safetensors`. The base prompt asks for a photo of a girl who sits and holds a bag.
 * Two regions: her head, with a prompt that asks for `red hair`, and her legs, with a prompt that asks for a `simple yellow (pencil skirt:1.2)`.
 * Both `RegionalSampler` nodes sample with `denoise` 0.4, 25 steps and `base_only_steps` 1. They differ only in the `sigma_factor` of the two region samplers.
-* With `sigma_factor` 1.0 in every region, the illustration turns into a photo, but the hair stays light blue and the jeans stay. `denoise` 0.4 is too low for the regions to follow their prompts.
+* With `sigma_factor` 1.0 in every region, the illustration turns into a photo, but the hair stays light blue and the skirt comes out grey, not yellow. `denoise` 0.4 is too low for the regions to follow their prompts.
 * With `sigma_factor` 4.5 on the head and 6.5 on the legs, the hair turns red and the jeans become a yellow pencil skirt.
 * `Upscale Image By` shows both results at 1.5 times their size. It is there only for the preview.
 
@@ -180,6 +185,7 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 Samplers such as `euler_ancestral`, `dpmpp_2s_ancestral` and `lcm` add new noise in every step. The Regional Sampler samples one step at a time, first the base region and then each region, so such a sampler is called once for every step.
 
 * Such a sampler gets a seed of its own for each step, and the latent outside its mask is put back after the step. These samplers can be used in `KSamplerAdvancedProvider` like any other.
+* The `..._sde` samplers add noise in every step too. They keep the seed, because their noise is made once for the whole schedule, and the latent outside their mask is put back after the step in the same way. With the default `additional_mode` they also share each step with a second sampler, see [RegionalSampler](#regionalsampler).
 
 The workflow below is the workflow of [regional prompts](#regional-prompts) with `euler_ancestral` in every `KSamplerAdvancedProvider` and in the `KSampler (pipe)`.
 
