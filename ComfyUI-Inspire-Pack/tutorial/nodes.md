@@ -107,20 +107,21 @@ Every node of the Inspire Pack, under the menu it is in. The name of a node lead
 | [AnimeLineArt Preprocessor Provider (SEGS)](SEGSControlNet.md#lineart-animelineart-and-manga2anime-lineart) | `AnimeLineArt_Preprocessor_Provider_for_SEGS //Inspire` | Make anime line art of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Canny Preprocessor Provider (SEGS)](SEGSControlNet.md#canny) | `Canny_Preprocessor_Provider_for_SEGS //Inspire` | Make Canny edges of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Color Preprocessor Provider (SEGS)](SEGSControlNet.md#color) | `Color_Preprocessor_Provider_for_SEGS //Inspire` | Make color blocks of each SEG crop as the T2I-Adapter color hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
-| [DepthAnything Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-and-depthanything) | `DepthAnything_Preprocessor_Provider_for_SEGS //Inspire` | Make a Depth Anything v1 or v2 depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
+| [DepthAnything Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-zoe-and-depthanything) | `DepthAnything_Preprocessor_Provider_for_SEGS //Inspire` | Make a Depth Anything v1 or v2 depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [DWPreprocessor Provider (SEGS)](SEGSControlNet.md#openpose-and-dwpose) | `DWPreprocessor_Provider_for_SEGS //Inspire` | Make a DWPose stick figure of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Fake Scribble Preprocessor Provider (SEGS)](SEGSControlNet.md#hed-and-fake-scribble) | `FakeScribblePreprocessor_Provider_for_SEGS //Inspire` | Make scribble lines of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [HED Preprocessor Provider (SEGS)](SEGSControlNet.md#hed-and-fake-scribble) | `HEDPreprocessor_Provider_for_SEGS //Inspire` | Make HED soft edges of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Inpaint Preprocessor Provider (SEGS)](SEGSControlNet.md#inpaint) | `InpaintPreprocessor_Provider_for_SEGS //Inspire` | Cut the SEG mask out of each crop as the inpaint ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
-| [LeReS Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-and-depthanything) | `LeRes_DepthMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a LeReS depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
+| [LeReS Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-zoe-and-depthanything) | `LeRes_DepthMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a LeReS depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [LineArt Preprocessor Provider (SEGS)](SEGSControlNet.md#lineart-animelineart-and-manga2anime-lineart) | `LineArt_Preprocessor_Provider_for_SEGS //Inspire` | Make a line drawing of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Manga2Anime LineArt Preprocessor Provider (SEGS)](SEGSControlNet.md#lineart-animelineart-and-manga2anime-lineart) | `Manga2Anime_LineArt_Preprocessor_Provider_for_SEGS //Inspire` | Make manga line art of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [MediaPipe FaceMesh Preprocessor Provider (SEGS)](SEGSControlNet.md#mediapipe-facemesh) | `MediaPipe_FaceMesh_Preprocessor_Provider_for_SEGS //Inspire` | Make a MediaPipe face mesh of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [MeshGraphormer Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#meshgraphormer-depth-map) | `MeshGraphormerDepthMapPreprocessorProvider_for_SEGS //Inspire` | Make a depth map of the hands in each SEG crop as the hand-refiner ControlNet hint | [SEGS ControlNet](SEGSControlNet.md) |
-| [MiDaS Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-and-depthanything) | `MiDaS_DepthMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a MiDaS depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
+| [MiDaS Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-zoe-and-depthanything) | `MiDaS_DepthMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a MiDaS depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [NormalMap Preprocessor Provider (SEGS)](SEGSControlNet.md#normalmap) | `NormalMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a DSINE, BAE or Metric3D normal map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [OpenPose Preprocessor Provider (SEGS)](SEGSControlNet.md#openpose-and-dwpose) | `OpenPose_Preprocessor_Provider_for_SEGS //Inspire` | Make an OpenPose stick figure of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 | [Tile Preprocessor Provider (SEGS)](SEGSControlNet.md#tile) | `TilePreprocessor_Provider_for_SEGS //Inspire` | Blur each SEG crop as the tile ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
+| [Zoe Depth Map Preprocessor Provider (SEGS)](SEGSControlNet.md#midas-leres-zoe-and-depthanything) | `Zoe_DepthMap_Preprocessor_Provider_for_SEGS //Inspire` | Make a Zoe depth map of each SEG crop as the ControlNet hint of a Detailer | [SEGS ControlNet](SEGSControlNet.md) |
 
 ## InspirePack/Util
 
@@ -192,8 +193,8 @@ Every node of the Inspire Pack, under the menu it is in. The name of a node lead
 
 | Node | ID | What it does | Page |
 | --- | --- | --- | --- |
-| [Load Image Batch From Dir (Inspire)](ImagesAndBatches.md#load-pictures-from-a-folder) | `LoadImagesFromDir //Inspire` | Loads the pictures of a folder as one batch at the size of the first, with masks, count and paths. | [Images and batches](ImagesAndBatches.md) |
-| [Load Image List From Dir (Inspire)](ImagesAndBatches.md#load-pictures-from-a-folder) | `LoadImageListFromDir //Inspire` | Loads the pictures of a folder as a list, each at its own size, with masks and file paths. | [Images and batches](ImagesAndBatches.md) |
+| [Load Image Batch From Dir (Inspire)](ImagesAndBatches.md#load-pictures-from-a-folder) | `LoadImagesFromDir //Inspire` | Loads the pictures of a folder, with every frame of an animated file, as one batch at the size of the first, with masks, count and paths. | [Images and batches](ImagesAndBatches.md) |
+| [Load Image List From Dir (Inspire)](ImagesAndBatches.md#load-pictures-from-a-folder) | `LoadImageListFromDir //Inspire` | Loads the pictures of a folder as a list, each at its own size and an animated file as one item, with masks and file paths. | [Images and batches](ImagesAndBatches.md) |
 
 ## sampling/custom_sampling/guiders
 
