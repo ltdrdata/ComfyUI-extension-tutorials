@@ -26,15 +26,21 @@ The samplers of the Inspire Pack sample as the `KSampler` of ComfyUI does, with 
 
 ### noise_mode
 
-`noise_mode` decides where the noise of the seed is made.
+`noise_mode` decides two things: where the start noise of a picture is made, and which noise a sampler such as `euler_ancestral` adds in each step.
 
-* `CPU` makes the noise on the CPU, as the `KSampler` of ComfyUI does. With `batch_seed_mode` set to `comfy` and no variation, `KSampler (inspire)` gives the picture of the `KSampler` of ComfyUI.
+* `CPU` makes the noise on the CPU, as the `KSampler` of ComfyUI does. With `batch_seed_mode` set to `comfy` and no variation, `KSampler (inspire)` gives the picture of the `KSampler` of ComfyUI. The exception is a `denoise` below 1 with `dpmpp_sde`, `dpmpp_2m_sde`, `dpmpp_3m_sde` or one of their `_gpu` forms.
 * `GPU(=A1111)` makes the noise on the GPU, the way the A1111 WebUI makes it. The same seed then gives other noise, and another picture.
-* On a machine where ComfyUI runs on the CPU only, `GPU(=A1111)` follows the seed and gives the picture of `CPU`. On a device that is neither CUDA nor the CPU, such as a Mac, the pack seeds the noise with `torch.cuda.manual_seed`, which seeds the CUDA device only, so the seed does not set the noise of `GPU(=A1111)`. Use `CPU` there.
+  * With a sampler that adds noise in each step, such as `euler_ancestral`, the noise of the steps continues the random sequence of the start noise, as A1111 does with an `Eta noise seed delta` of 0. The SDE samplers of DPM++ are the only exception.
+  * The SDE samplers of DPM++ are `dpmpp_sde`, `dpmpp_2m_sde`, `dpmpp_2m_sde_heun`, `dpmpp_3m_sde` and their `_gpu` forms. They get the step noise that `CPU` gives them.
+* `CPU(=A1111)` does the same on the CPU, for an A1111 whose random number generator source is `CPU`. With a sampler that adds no noise in its steps, such as `dpmpp_2m`, it gives the picture of `CPU`. The six samplers of this page have this value.
+* On a machine where ComfyUI runs on the CPU only, `GPU(=A1111)` follows the seed and gives the picture of `CPU(=A1111)`. With a sampler that adds no noise in its steps, such as `dpmpp_2m`, and with the SDE samplers of DPM++, that is the picture of `CPU`. With a sampler such as `euler_ancestral`, it is another picture. On a device that is neither CUDA nor the CPU, such as a Mac, the pack seeds the start noise with `torch.cuda.manual_seed`, which seeds the CUDA device only, so the seed does not set the start noise of `GPU(=A1111)`. Use `CPU` or `CPU(=A1111)` there.
 * `GPU+internal_seed` and `CPU+internal_seed` make the noise in the same places, and read `internal_seed`. See [internal_seed](#internal_seed).
 
-To make a picture of the A1111 WebUI again, match two more things.
+To make a picture of the A1111 WebUI again, match these things too.
 
+* Set `noise_mode` to `GPU(=A1111)`, or to `CPU(=A1111)` when the random number generator source of that A1111 is `CPU`.
+* With a sampler whose step noise continues the random sequence of the start noise, such as `euler_ancestral`, the A1111 picture must come from an `Eta noise seed delta` of 0, its default.
+* For a picture of a batch, set `batch_seed_mode` to `incremental`.
 * Write an embedding in the prompt as `embedding:name`, such as `embedding:easynegative`.
 * The A1111 WebUI weighs `(word:1.2)` in another way than ComfyUI. `CLIP Text Encode (Advanced)` (`BNK_CLIPTextEncodeAdvanced`) of [ComfyUI_ADV_CLIP_emb](https://github.com/BlenderNeko/ComfyUI_ADV_CLIP_emb), with `weight_interpretation` set to `A1111`, weighs as A1111 does. The workflow above uses `CLIP Text Encode (Prompt)` of ComfyUI, so that it runs without that pack.
 
@@ -45,11 +51,19 @@ To make a picture of the A1111 WebUI again, match two more things.
 [![One batch of 4 in three batch_seed_modes](../workflow/batch-seed-mode.png)](../workflow/batch-seed-mode.png)
 
 * The workflow samples a woman in armor and a red cape in a ruined building with Juggernaut XL at 832 x 1216, seed 1 and `CPU` noise. The four samplers get the same prompts and settings. Each has its own preview, which shows its batch. From the upper preview to the lower one: `incremental`, `comfy`, `variation str inc:0.05`, and seed 3 alone.
-* `incremental` gives picture 1 of the batch the seed, picture 2 the seed + 1, and so on, as the A1111 WebUI does. To make one picture of the batch again, sample a batch of 1 with its seed: seed 3 alone, in the lower preview, gives picture 3 of the batch from seed 1. The pixel values can differ a little: by less than 1 in 255 on average in this workflow.
-* `comfy` makes the noise of the whole batch from the seed at once, as the `KSampler` of ComfyUI does. Picture 1 is the picture of the seed, the same as picture 1 of `incremental`. The other pictures have no seed of their own, so a batch of 1 cannot make them again.
+* `incremental` gives picture 1 of the batch the seed, picture 2 the seed + 1, and so on, as the A1111 WebUI does. To make one picture of the batch again, sample a batch of 1 with its seed: seed 3 alone, in the lower preview, gives picture 3 of the batch from seed 1. The pixel values can differ a little: by less than 1 in 255 on average in this workflow. With a sampler that adds noise in each step, such as `euler_ancestral`, a batch of 1 gives that picture again only with `GPU(=A1111)` and `CPU(=A1111)`, where each picture continues its own random sequence. With the SDE samplers of DPM++, a batch of 1 gives only picture 1 again, in every `noise_mode`.
+* `comfy` makes the noise of the whole batch from the seed at once, as the `KSampler` of ComfyUI does. With a sampler that adds no noise in its steps, such as `dpmpp_2m`, picture 1 is the picture of the seed, the same as picture 1 of `incremental`. The other pictures have no seed of their own, so a batch of 1 cannot make them again.
 * `variation str inc:0.05` gives every picture of the batch the noise of the seed, and mixes in the noise of `variation_seed`. The strength starts at `variation_strength` and grows by 0.05 for each picture: 0.1, 0.15, 0.2 and 0.25 with seed 101 in the workflow. The four pictures of the third preview keep her pose, the cape and the ruin, and the armor changes from picture to picture.
 * `variation str inc:0.01` does the same in steps of 0.01.
-* A latent that carries batch indexes, such as the output of `Get Latent From Batch`, gets the noise that those pictures have in the whole batch: with `incremental` the latent at `batch_index` 2 gets the seed + 2, as picture 3 of the batch does, and with `variation str inc` it gets the strength of picture 3. With `comfy` it gets the noise of ComfyUI for those indexes. The variation is mixed in, in each mode.
+* A latent that carries batch indexes, such as the output of `Get Latent From Batch`, gets the start noise that those pictures have in the whole batch: with `incremental` the latent at `batch_index` 2 gets the seed + 2, as picture 3 of the batch does, and with `variation str inc` it gets the strength of picture 3. With `comfy` it gets the start noise of ComfyUI for those indexes. The variation is mixed in, in each mode.
+
+The next workflow makes one picture of a batch again with `euler_ancestral`, a sampler that adds noise in each step.
+
+[![A batch of 2 sampled with euler_ancestral, and its second picture made again from seed 2 alone](../workflow/ksampler-a1111-step-noise.png)](../workflow/ksampler-a1111-step-noise.png)
+
+* The workflow samples hot air balloons over a mountain valley at sunrise with Juggernaut XL at 1216 x 832, 30 steps of `euler_ancestral` with `karras`, CFG 5 and `GPU(=A1111)` noise. The two samplers get the same prompts, and `batch_seed_mode` is `incremental` in both.
+* The upper sampler makes a batch of 2 from seed 1. In its preview, the left picture is a wide green valley with one large balloon, and the right picture is a river beside a dark wooded hill, with small balloons.
+* The lower sampler makes a batch of 1 from seed 2. Its preview shows the hill, the river and the balloons of the right picture: seed 2 alone gives picture 2 of the batch from seed 1. The pixel values can differ a little: by less than 1 in 255 on average in this workflow.
 
 ### variation_seed and variation_strength
 
@@ -71,10 +85,10 @@ To make a picture of the A1111 WebUI again, match two more things.
 
 Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every step. `internal_seed` is the seed of that noise.
 
-* With `GPU(=A1111)` and `CPU`, the seed of that noise is `seed`, and `internal_seed` is not read.
+* With `CPU`, the seed of that noise is `seed`. With `GPU(=A1111)` and `CPU(=A1111)`, that noise continues the random sequence of the start noise, except with the SDE samplers of DPM++, which get the noise of `CPU` there too: see [noise_mode](#noise_mode). None of these three modes reads `internal_seed`.
 * With `GPU+internal_seed` and `CPU+internal_seed`, the seed of that noise is `internal_seed`.
 * Samplers that add no noise in their steps, such as `euler` and `dpmpp_2m`, do not read it.
-* The tooltip of `internal_seed` says that GPU noise with the same `seed` and `internal_seed` may give a distorted picture. If you see one, use `GPU+internal_seed` with another `internal_seed`.
+* The tooltip of `internal_seed` on the samplers says that only `GPU+internal_seed` and `CPU+internal_seed` use it, and that `GPU+internal_seed` may give a distorted picture when `internal_seed` is the same as `seed`. Give `internal_seed` another value than `seed`.
 
 ## KSampler and KSamplerAdvanced
 
@@ -83,7 +97,7 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * `scheduler` lists the schedulers of ComfyUI and eight more that the Impact Pack computes: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
 * `scheduler_func_opt` takes a `SCHEDULER_FUNC` of the Impact Pack, such as the one of `GITSScheduler Func Provider`. It replaces `scheduler`.
 * `KSamplerAdvanced (inspire)` has `noise_opt`, which takes the `NOISE_IMAGE` of `Seed Explorer (Inspire)` or `Composite Noise (Inspire)`. That noise replaces the noise of `noise_seed`. See [Seed Explorer](#seed-explorer).
-* `start_at_step`, `end_at_step`, `add_noise` and `return_with_leftover_noise` work as in `KSampler (Advanced)`. Two of them can share the steps of one picture, each with its own prompt.
+* `start_at_step`, `end_at_step`, `add_noise` and `return_with_leftover_noise` work as in `KSampler (Advanced)`. Two of them can share the steps of one picture, each with its own prompt. With `GPU(=A1111)` or `CPU(=A1111)` and a sampler whose step noise continues the random sequence of the start noise, such as `euler_ancestral`, give both the same `noise_seed`, `sampler_name` and `steps`, and for a batch the same `batch_seed_mode`. The second then goes on with the noise after that of the first.
 
 [![A winter prompt for the first steps, then a summer prompt](../workflow/ksampler-advanced-inspire.png)](../workflow/ksampler-advanced-inspire.png)
 
@@ -117,7 +131,8 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 `RandomNoise (inspire)` (`RandomNoise //Inspire`) is the `RandomNoise` of ComfyUI with the noise options above. Its `NOISE` goes into `noise` of `SamplerCustomAdvanced`.
 
 * `noise_mode` has `GPU(=A1111)` and `CPU` only.
-* `internal_seed` is the seed of the noise that a sampler adds in its steps. It is always read, also with `GPU(=A1111)` and `CPU`, and a new node has 0.
+* `internal_seed` is the seed of the noise that a sampler adds in its steps. It is always read, also with `GPU(=A1111)` and `CPU`, and a new node has 0. Its tooltip says that with GPU noise the picture may be distorted when `internal_seed` is the same as the seed. Give it another value than `noise_seed`.
+* That noise is the one of ComfyUI for `internal_seed`, with both values of `noise_mode`. With a sampler such as `euler_ancestral`, it is not the noise of the A1111 WebUI, which continues the random sequence of the start noise: see [noise_mode](#noise_mode).
 
 [![RandomNoise with and without a variation seed](../workflow/random-noise-inspire.png)](../workflow/random-noise-inspire.png)
 
@@ -137,12 +152,12 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 * The upper preview is `KSampler (inspire)` with seed 1. The seed prompt `1` alone gives the same picture.
 * `1, 20:0.03`, in the middle preview, mixes the noise of seed 20 into the noise of seed 1 at 0.03. Her pose, the cape and the ruin stay, and the armor changes.
 * `1, 20:0.03, 33:0.02`, in the lower preview, mixes the noise of seed 33 into that at 0.02, and the armor changes again.
-* The `noise_mode` of `KSamplerAdvanced (inspire)` does not make the start noise here: that noise comes from `noise_opt`.
+* The `noise_mode` of `KSamplerAdvanced (inspire)` does not make the start noise here: that noise comes from `noise_opt`. With a sampler such as `euler_ancestral`, it still decides the noise of the steps, with `noise_seed` or `internal_seed` as without `noise_opt`: see [internal_seed](#internal_seed).
 
 ### The seed prompt
 
 * The first item is the seed, such as `3`. The items after it are `seed:strength`, separated by commas, such as `3, 8:0.1, 12:0.05`.
-* Each `seed:strength` mixes the noise of that seed into the noise so far, at that strength, as `variation_strength` of the samplers does, with `variation_method`: `3, 8:0.3` gives the picture of `KSampler (inspire)` with seed 3, `variation_seed` 8, `variation_strength` 0.3 and the same `noise_mode`. See [variation_seed and variation_strength](#variation_seed-and-variation_strength). At strength 1 the noise is the noise of that seed: `3, 8:1.0` gives the picture of seed 8.
+* Each `seed:strength` mixes the noise of that seed into the noise so far, at that strength, as `variation_strength` of the samplers does, with `variation_method`: `3, 8:0.3` gives the picture of `KSampler (inspire)` with seed 3, `variation_seed` 8, `variation_strength` 0.3 and the same `noise_mode`. See [variation_seed and variation_strength](#variation_seed-and-variation_strength). At strength 1 the noise is the noise of that seed: `3, 8:1.0` gives the picture of seed 8. Both hold with a sampler that adds no noise in its steps: the noise of the steps follows the sampler node, not the seed prompt.
 * Line breaks are removed before the prompt is read.
 * Every item after the first needs a strength. There is no default: at strength 1 an item replaces the noise so far, so a default of 1 would drop every item before it. Only the first item, the seed that the others are mixed into, has no strength.
 * An item after the first that is not `seed:strength`, such as `8` or `8:0.1:1`, is skipped, and the log of ComfyUI names it: `[Inspire Pack] Seed Explorer: skipped '8' of seed_prompt. A variation needs a strength: write it as 'seed:strength', such as '8:0.1'.`
@@ -193,7 +208,8 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
   * `omit_start_latent` leaves out the latent that the sampler was given. The latent of an `Empty Latent Image` decodes to a flat brown picture.
   * `omit_final_latent` leaves out the result.
 * `KSampler Progress (Inspire)` has `omit_start_latent` on by default, and `KSampler Advanced Progress (Inspire)` has it off.
-* The two nodes have no `batch_seed_mode` and no variation.
+* The two nodes have no `batch_seed_mode` and no variation. They make the noise of a batch as `comfy` does, so with `GPU(=A1111)` or `CPU(=A1111)` their noise is that of A1111 for a single picture, not for a batch. The SDE samplers of DPM++ get the step noise of `CPU` here too: see [noise_mode](#noise_mode).
+* They have no `internal_seed`. With `GPU+internal_seed` and `CPU+internal_seed`, the seed of the noise in the steps is `seed`, or `noise_seed` in `KSampler Advanced Progress (Inspire)`.
 * With `denoise` below 1, `KSampler Progress (Inspire)` runs the last steps of a longer schedule, as `KSampler` does, and the progress counts those steps only.
 * With a FLUX.1 model, or another model with 16 latent channels, `KSampler Advanced Progress (Inspire)` with `omit_start_latent` off runs on an `Empty Latent Image` of ComfyUI too.
 
@@ -232,7 +248,7 @@ Samplers such as `euler_ancestral` and the `sde` samplers add new noise in every
 
   * `linear` does not reach `to_cfg`: it would reach it one step after the last.
   * `log` and `exp` fall fast at first and slowly at the end, and reach `to_cfg` at the last step.
-  * `cos` does not go from `from_cfg` to `to_cfg`. It starts and ends at `from_cfg`, is near `to_cfg` at the second step and the last but one step, and is back at `from_cfg` halfway.
+  * `cos` does not go from `from_cfg` to `to_cfg`. The first step and the last step use `from_cfg`. The second step is near `to_cfg`, the CFG is back at `from_cfg` halfway, and then it moves toward `to_cfg` again. The last but one step has the CFG of the third: 6.1 in the table, where the second has 3.9.
 * With `from_cfg` equal to `to_cfg`, the guider gives the picture of `CFG Guider` with that CFG.
 * `empty_conditioning` and `neg_scale` of the PerpNeg guider work as in `Perp-Neg Guider`.
 * A sampler that calls the model between two steps, such as `dpm_2`, gets the CFG of a step next to it.
