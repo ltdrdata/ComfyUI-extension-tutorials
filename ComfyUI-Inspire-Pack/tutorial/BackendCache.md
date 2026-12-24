@@ -239,7 +239,11 @@ They share two options.
 * `mode` decides when the loader reads its file.
   * `Auto`: when the key is in the cache, the loader returns what the key holds, also when that is another model than its file. Otherwise it reads the file and caches it under the key.
   * `Override Cache`: the loader reads its file when it runs, and replaces what the key holds.
-  * `Read Only`: as `Auto`, but `key_opt` must not be empty. An empty `key_opt` stops the run with `[CheckpointLoaderSimpleShared] key_opt cannot be omit if mode is 'Read Only'`. A key that is not in the cache is read from the file and cached, as with `Auto`.
+  * `Read Only`: the loader only reads the cache. It returns what the key holds, reads no file and caches nothing.
+    * `key_opt` must not be empty. An empty `key_opt` stops the run with `[CheckpointLoaderSimpleShared] key_opt cannot be omit if mode is 'Read Only'`.
+    * When the loader runs and the key is not in the cache, the run stops with `[CheckpointLoaderSimpleShared] Nothing is cached under '<key>', and mode 'Read Only' loads no checkpoint. Run the workflow that caches it, or set mode to 'Auto'.` The other two loaders say `loads no diffusion model` and `loads no text encoder`.
+    * A key that newer keys of its tag pushed out is not in the cache either: see [Tags and their sizes](#tags-and-their-sizes).
+    * In one workflow with an `Auto` and a `Read Only` loader of a key that is not cached yet, the `Read Only` loader can run first, and then the run stops. Cache the key in another workflow, or set both loaders to `Auto`.
 * When the loader takes the model from the cache, the log shows a line such as `[Inspire Pack] CheckpointLoaderSimpleShared: Cached ckpt 'main model' is loaded. (Loading skip)`.
 
 ### Shared Checkpoint Loader
@@ -261,7 +265,7 @@ The two workflows below use two SD1.5 checkpoints with a different look: `epicre
 
 * `Shared Checkpoint Loader (Inspire)` names `dreamshaper_7.safetensors`, with `key_opt` `main model` and `mode` `Read Only`. It returns the epiCRealism of the first workflow and does not read its file: the upper picture is the photo of the first workflow.
 * `Load Checkpoint` reads `dreamshaper_7.safetensors`. With the same prompt and seed, the lower picture shows what that model makes: the same scene with a painted look, darker hair and a softer face.
-* Run the second workflow alone, after ComfyUI started, and `main model` is not in the cache. `Read Only` then reads `dreamshaper_7.safetensors` and caches it under `main model`, and both pictures are the dreamshaper_7 picture.
+* Run the second workflow alone, after ComfyUI started, and `main model` is not in the cache. The run then stops at `Shared Checkpoint Loader (Inspire)` with the message for a key that is not in the cache. Run the first workflow, then this one.
 * Set `mode` to `Override Cache` in the second workflow, and the loader reads `dreamshaper_7.safetensors` and puts it under `main model`. Both pictures are then the dreamshaper_7 picture, and the first workflow, run again, gets dreamshaper_7 from `main model` too.
 
 ### Shared Diffusion Model Loader and Shared Text Encoder Loader

@@ -44,8 +44,10 @@ A prompt file holds one or more prompts. A prompt has up to three parts, and eac
 * A text can run over several lines. The line breaks stay in the text.
 * The keys can be in any letter case: `Positive:` and `POSITIVE:` work too.
 * Spaces after the colon and at the end of a text are removed.
-* A prompt must start with a key. A prompt that starts with any other line is skipped, and the log of ComfyUI shows `invalid prompt format`.
-* There are no comment lines. A line that starts with `#` or `//` skips the prompt when it is the first line, and becomes part of the text in any other place.
+* Above its first key, a prompt can have comment lines, which start with `#` or `//`, such as a number or the folder of the pictures. They are not read. Empty lines between them do not matter.
+* Any other line above the first key skips the prompt, and the log of ComfyUI shows `invalid prompt format`.
+* Below a key, a line that starts with `#` or `//` is part of the text, and a `positive:`, `negative:` or `name:` in it is still read as a key.
+* To leave a prompt out, put `#` in front of every line of it. The log then shows `invalid prompt format`, and the other prompts run.
 * A key starts a new part wherever it stands, also in the middle of a line. `positive: a sign that says negative: no entry` gives the positive text `a sign that says` and the negative text `no entry`.
 * This holds inside a word too. `positive: a cat with a username: tag` gives the positive text `a cat with a user` and the name `tag`.
 * A line of dashes at the end of the file, with or without a line end after it, ends the last prompt and adds no empty prompt.
@@ -60,6 +62,8 @@ positive: photo of a red apple on a rustic wooden table, soft window light
 negative: blurry, lowres, text, watermark
 name: apple
 ---
+# 2
+// pictures in /path/to/bananas
 name: banana
 positive: photo of a yellow banana on a rustic wooden table,
 soft window light
@@ -144,7 +148,7 @@ my_prompts:
 * `index` 1 selects the second prompt of `fruit.txt`, the banana. The first prompt is 0.
 * The picture is the second picture of the first workflow: the same prompt and the same seed give the same pixels.
 * An `index` past the last prompt selects the last prompt.
-* `index` counts every part between two separator lines. A separator line at the end of the file adds no part.
+* `index` counts every part between two separator lines. A separator line at the end of the file adds no part. A prompt with `#` in front of every line is counted too, and the node stops when `index` points at it.
 * The node has no `reload`. It reads the file again only when a widget of the node changes.
 
 ### Load Prompts From Dir
@@ -245,7 +249,7 @@ photo of a bunch of purple grapes on a rustic wooden table, soft window light
 
 * **Run** stops at the loader. The page shows `Load Prompts From File (Inspire) failed`, and **View details** shows the message.
   ```text
-  [Inspire Pack] LoadPromptsFromFile: no prompt was read from 'one-per-line.txt'. Write a prompt as `positive:<text>`, `negative:<text>` and `name:<text>`, separate prompts with a line of `---`, and save the file as UTF-8.
+  [Inspire Pack] LoadPromptsFromFile: no prompt was read from 'one-per-line.txt'. Write a prompt as `positive:<text>`, `negative:<text>` and `name:<text>`, separate prompts with a line of `---`, and save the file as UTF-8. Above its first key a prompt may have comment lines, which start with `#` or `//`.
   ```
 * Put `positive:` before each prompt and a line of `---` between them.
   ```text
@@ -265,7 +269,7 @@ photo of a bunch of purple grapes on a rustic wooden table, soft window light
 * A prompt that is not in the form, among prompts that are, is skipped. The log shows `invalid prompt format`, and the other prompts run.
 * A folder without a prompt in the form, or without a `.txt` file, stops `Load Prompts From Dir (Inspire)`.
   ```text
-  [Inspire Pack] LoadPromptsFromDir: no prompt was read from the text files of 'my-folder'. Write a prompt as `positive:<text>`, `negative:<text>` and `name:<text>`, separate prompts with a line of `---`, and save the file as UTF-8.
+  [Inspire Pack] LoadPromptsFromDir: no prompt was read from the text files of 'my-folder'. Write a prompt as `positive:<text>`, `negative:<text>` and `name:<text>`, separate prompts with a line of `---`, and save the file as UTF-8. Above its first key a prompt may have comment lines, which start with `#` or `//`.
   ```
 * A `start_index` at or past the number of prompts gives an empty list. `Unzip Prompt (Inspire)` then stops with `UnzipPrompt.doit() missing 1 required positional argument: 'zipped_prompt'`.
 * A workflow that selects a file you do not have stops before it runs. The page shows `Invalid input` and `The value fruit.txt for Load Prompts From File (Inspire)'s prompt_file is not available.` Make the file, or select one of yours.

@@ -19,9 +19,9 @@ The nodes on this page build and read prompt texts, and change a conditioning be
 `Prompt Builder (Inspire)` is a text box with two lists that add ready-made words to the text.
 
 * `category` selects a group of presets, such as `Lighting`, `Style` or `Angle of View`.
-* `preset` lists the presets of that category. Picking one adds it to the end of `text`, after `, ` when the text is not empty. The list then shows `#PRESET` again.
+* `preset` lists the presets of that category, below `#PRESET`, which adds nothing. Picking a preset adds it to the end of `text`, after `, ` when the text is not empty. The list then shows `#PRESET` again, so you can pick the same preset again.
 * `text` can be typed into at any time. The node returns this text as `STRING`, and nothing else.
-* The first time you open `preset` after you changed `category`, it can offer only `#PRESET`. Close the list and open it again: the presets are there the second time.
+* In the classic renderer, the first time you open `preset` for a category, it can offer only `#PRESET`. Close the list and open it again: the presets are there the second time. In Nodes 2.0 they are there the first time.
 * `category` and `preset` change only the text box. They have no effect when the workflow runs.
 
 [![The preset list of the category Angle of View](../workflow/prompt-builder-presets.png)](../workflow/prompt-builder-presets.png)

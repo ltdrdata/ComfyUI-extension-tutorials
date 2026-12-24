@@ -24,7 +24,7 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 
 ## Load pictures from a folder
 
-`Load Image Batch From Dir (Inspire)` and `Load Image List From Dir (Inspire)` have the same widgets. Use the batch loader when the next node needs all pictures in one batch and the pictures have one size. Use the list loader when the pictures differ in size, or when each picture goes through the workflow on its own.
+`Load Image Batch From Dir (Inspire)` and `Load Image List From Dir (Inspire)` have the same widgets. Use the batch loader when the next node needs all pictures in one batch and the pictures have one size. Use the list loader when the pictures differ in size, or when each picture goes through the workflow on its own. The list loader keeps the frames of an animated file together as one batch, and the nodes after it run once for each file: see [Animated files](#animated-files).
 
 ### The folder
 
@@ -59,24 +59,46 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 [![Two photos of a folder as a list, turned into oil paintings, and the same two photos as a batch](../workflow/load-image-dir-order.png)](../workflow/load-image-dir-order.png)
 
 * `sort_method` `Numerical (ASC)` puts the folder in the order photo-1.png, photo-2.png, photo-3.png, photo-10.png: a fox, a lighthouse, farmhouses in the hills and a woman in a sunflower field.
-* `start_index` is the position of the first picture to load, in the sorted order. The first picture is 0, so `start_index` 2 starts at photo-3.png.
-* `image_load_cap` is the largest number of pictures to load. With 2, both loaders load photo-3.png and photo-10.png. 0 loads all pictures from `start_index` on.
+* `start_index` is the position of the first file to load, in the sorted order. The first file is 0, so `start_index` 2 starts at photo-3.png.
+* `image_load_cap` is the largest number of files to load. With 2, both loaders load photo-3.png and photo-10.png. 0 loads all files from `start_index` on.
 * With `Alphabetical (ASC)` the order is photo-1.png, photo-10.png, photo-2.png, photo-3.png, and the same settings load photo-2.png and photo-3.png.
 * `Load Image List From Dir (Inspire)` gives the two photos as a list, each at its own size: the farmhouses at 768 x 512, the woman at 512 x 768. `VAE Encode`, `KSampler` and `VAE Decode` run once for each photo, and each comes out as an oil painting at its own size. The workflow uses the SD1.5 checkpoint `dreamshaper_7.safetensors` with `denoise` 0.55.
 * `Load Image Batch From Dir (Inspire)` gives the same two photos as one batch. The first loaded picture sets the size of the batch, here the 768 x 512 of photo-3.png, so photo-10.png is cut at the center to that shape and loses its top and bottom. Use the list loader when the pictures of a folder differ in size.
-* In the batch loader, `start_index` -1 loads only the last picture. The list loader starts at 0.
+* In the batch loader, `start_index` -1 loads only the last file. The list loader starts at 0.
+
+### Animated files
+
+The loaders load every frame of an animated WEBP or PNG file, as `Load Image` of ComfyUI does.
+
+* The batch loader puts the frames into the batch in the place of their file.
+* The list loader gives one item for each file. The item of an animated file is the batch of its frames.
+* `start_index` and `image_load_cap` count files, not frames. In a folder of a still picture, an animated file of three frames and another still picture, `start_index` 1 and `image_load_cap` 2 give four pictures.
+
+The workflow below loads a folder of a still picture, an animated file and another still picture with both loaders.
+
+1. Save [1.png](../images/inputs/animated/1.png), [2.webp](../images/inputs/animated/2.webp) and [3.png](../images/inputs/animated/3.png) into one folder, such as `D:\pictures\animated`. 2.webp is an animation of three frames.
+2. Save the picture below and drag it onto the canvas. Type the full path of your folder into `directory` of both loaders. The picture shows `/path/to/animated` there.
+3. Click **Run**.
+
+[![A folder with an animated file, as a batch of five pictures and as a list of three items](../workflow/load-image-dir-animated.png)](../workflow/load-image-dir-animated.png)
+
+* `Load Image Batch From Dir (Inspire)` gives a batch of five pictures: 1.png, the three frames of 2.webp, and 3.png. `count` shows 5, and `image_paths_json` names the three files.
+* `Load Image List From Dir (Inspire)` gives a list of three items. Its preview shows the same five pictures.
+* `Get Image Size` of ComfyUI runs once for each item of the list. `batch_size of each item` shows 1, 3 and 1: the item of 2.webp holds its three frames.
+* `FILE PATH` gives three paths, one for each file.
 
 ### Outputs
 
 | Output | Batch loader | List loader |
 | --- | --- | --- |
-| pictures | `images`: one batch at the size of the first picture | `IMAGE`: a list, each picture at its own size |
+| pictures | `images`: one batch at the size of the first picture | `IMAGE`: a list with one item for each file, each at its own size |
 | masks | `masks`: one batch of masks | `MASK`: a list of masks |
-| number of pictures | `count` | none |
-| paths | `image_paths_json`: one text that holds a JSON list of the paths | `FILE PATH`: a list of texts, one path for each picture |
+| number of pictures | `count`, with every frame counted | none |
+| paths | `image_paths_json`: one text that holds a JSON list of the paths, one for each file | `FILE PATH`: a list of texts, one path for each file |
 
 * A mask is white where the picture is transparent and black where it is opaque.
 * A picture without an alpha channel gives an empty mask of 64 x 64.
+* Each frame of an animated file has a mask of its own. In the list, the masks of an animated file are one batch of masks.
 * In the batch loader, when one picture has an alpha channel, every mask is cut at the center and scaled to the size of the first picture, as its picture is. When no picture has one, the masks stay at 64 x 64.
 * A path is `directory` and the name of the file. For the first example `image_paths_json` is this text:
   ```text
@@ -93,7 +115,8 @@ What a batch and a list are is explained in [Lists and batches](../../ComfyUI-Im
 
 * A folder that does not exist stops the run with `Directory '/path/to/numbers' cannot be found.`.
 * A folder without any file stops the run with `No files in directory '/path/to/numbers'.`.
-* When no picture is left to load, because the folder holds no picture file or `start_index` is past the last picture:
+* A still picture that opens but cannot be read to its end, such as a PNG file that was cut short, stops both loaders. The message names the file: `Cannot read '/path/to/numbers/2.png': image file is truncated`.
+* When no picture is left to load, because the folder holds no picture file or `start_index` is past the last file:
   * the batch loader stops with `No picture to load in directory '/path/to/numbers' from start_index 0.`.
   * the list loader returns an empty list, and the next node stops instead, such as `Preview Mask` with `MaskPreview.execute() missing 1 required positional argument: 'mask'`.
 
