@@ -83,20 +83,44 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 
 ## Apply Regional Adapters
 
-`Apply Regional Adapters (Inspire)` (`ApplyRegionalAdapters //Inspire`) applies all entries to a model, and, for the kinds that need it, to the prompt.
+`Apply Regional Adapters (Inspire)` (`ApplyRegionalAdapters //Inspire`) applies all entries: to the model, to the prompts, or to both, as each kind needs it.
 
-* `model` is the model that the entries change. Link the model you sample with. With a FaceID preset of `IPAdapter Model Helper (Inspire)`, link the `MODEL` output of the helper, which holds the FaceID LoRA.
+* `model` takes the model you sample with. With a FaceID preset of `IPAdapter Model Helper (Inspire)`, link the `MODEL` output of the helper, which holds the FaceID LoRA.
 * `regional_adapter1` takes the first entry. When you link it, `regional_adapter2` appears, and so on. The entries act in the order of the inputs.
-* `positive` and `negative` are optional. An InstantID entry needs both, and a Redux entry needs `positive`: these change the prompt. Without them such an entry stops the run.
+  * It takes the entries of `Regional Adapter (Inspire)` and its `By Color Mask` form, and LoRA entries, which give a region a prompt and LoRAs of its own. `Regional Wildcard Encode (Inspire)` and `Regional LoRA Block Weight (Inspire)` make those: see [Regional LoRA](RegionalLoRA.md). [IPAdapter and LoRA regions together](RegionalLoRA.md#ipadapter-and-lora-regions-together) has the workflows that mix them with reference regions.
+* `positive` and `negative` are optional. An InstantID entry and a LoRA entry need both, and a Redux entry needs `positive`: these change the prompt. With `adapter_scope` `region`, an adapter with a mask needs both too. Without them such an entry stops the run.
   ```text
   [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` and `negative` linked, because it changes the prompt.
   [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` linked, because it changes the prompt.
+  [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` and `negative` linked, because with `adapter_scope` region the prompts carry its adapter.
   ```
 * A Redux entry leaves `negative` as it came in, and the input may stay unlinked.
+* `adapter_scope` sets the model calls in which an adapter with a mask runs. See [adapter_scope](#adapter_scope).
 * The node returns `MODEL`, `positive` and `negative`. Sample with all three.
-  * IPAdapter Plus, PuLID and the IP-Adapters for FLUX.1 and SD3.5 change only the model. Without InstantID or Redux entries, `positive` and `negative` come out as they went in.
+  * With `adapter_scope` `model`, IPAdapter Plus, PuLID and the IP-Adapters for FLUX.1 and SD3.5 change only the model. When all entries are of these kinds, `positive` and `negative` come out as they went in.
   * A Redux entry adds the tokens of its reference to the positive prompt.
-  * An InstantID entry gives its region a copy of the prompt with the InstantID ControlNet. The part of the picture that no InstantID region covers keeps the plain prompt.
+  * An InstantID entry gives its region a copy of the prompt with the InstantID ControlNet.
+  * A LoRA entry gives its region the prompt of its own text and a copy of `negative`, both with the LoRAs of the region. The `MODEL` output stays without these LoRAs. A Redux entry on the same node adds its tokens to the prompt of that region too.
+  * With `adapter_scope` `region`, an adapter with a mask gives its region a copy of both prompts that carries the adapter.
+  * The part of the picture that no such region covers keeps the plain prompt.
+
+### adapter_scope
+
+In each step, the region of a LoRA entry has a model call of its own, and so has the region of an adapter with a mask when `adapter_scope` is `region`. The widget decides whether an adapter also runs in the calls of the other regions.
+
+* `model`, the default: an adapter with a mask runs in the model calls of all regions, and its mask limits where it adds its reference.
+* `region`: the adapter adds its reference in the area of its mask too, but runs in the model call of its own region only.
+  * Each such region adds a model call to every step.
+  * Where the mask is between 0 and 1, the picture takes that share from the call of the region.
+  * The run stops when the model already has an adapter on the same blocks, from a node before this one or from an entry without a mask:
+    ```text
+    [Inspire Pack] Apply Regional Adapters: regional_adapter1 cannot run in its region only, because the MODEL already replaces blocks that this adapter replaces, by an adapter from a node before this one or by an entry without a mask, and ComfyUI would use that one alone. Set `adapter_scope` to `model`, or link the other adapter to this node with a mask.
+    ```
+  * Link no other adapter node to the `MODEL` output. An adapter that a later node puts on the same blocks takes the place of the adapter of the region, without an error.
+* An adapter without a mask runs in every model call with either value. The widget changes nothing for a Redux entry or a LoRA entry.
+* With a FaceID preset, the FaceID LoRA is on the model, so it acts in the calls of all regions with either value.
+* To give one region a LoRA and a reference, use `model`: the adapter then runs in the model call of the LoRA region too. With `region`, the two entries have a call each, and the picture takes half from each.
+* With prompts of `Conditioning (Set Area)`, use `region`. An adapter stretches its mask to the area of such a prompt, so with `model` the reference lands in the wrong place.
 
 ### Mixing kinds of adapters
 
@@ -110,6 +134,10 @@ Entries of different kinds go into one `Apply Regional Adapters (Inspire)`. Here
 * InstantID places the face by keypoints: those of the reference fitted to the box of the green figure, so the face comes out about as large as the man's.
 * `Apply Regional Adapters (Inspire)` gets `positive` and `negative`, because an InstantID entry changes the prompt. The upper `KSampler` takes all three outputs.
 * The prompt asks for an old man and a woman side by side in an autumn park and names no one. Lower picture: the same seed without the adapters gives an older woman with grey hair on the left and an old man with white hair on the right. Upper picture: the man on the left has the face, the wrinkles and the white moustache of his reference, and the woman on the right the face, the dark skin and the short curly black hair of hers.
+
+### With LoRA regions
+
+A region with a prompt and LoRAs of its own goes into the same `Apply Regional Adapters (Inspire)` as the reference regions, so one figure can have its head from a reference and its outfit from a LoRA. [IPAdapter and LoRA regions together](RegionalLoRA.md#ipadapter-and-lora-regions-together) shows how, with its workflows.
 
 ## The kinds of adapters
 

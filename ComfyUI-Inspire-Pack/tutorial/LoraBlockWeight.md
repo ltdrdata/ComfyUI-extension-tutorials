@@ -511,6 +511,7 @@ Each of the 30 layers of a Z-Image LoRA, `layers.0` to `layers.29`, is a block o
 * `Save LoRA Block Weight` writes the `LBW_MODEL` to a file. See the next section.
 * `bypass` of `Make LoRA Block Weight` gives an `LBW_MODEL` without weights: `populated_vector` is empty, and `Apply LoRA Block Weight` returns the model as it is without the LoRA.
 * Apply an `LBW_MODEL` to a model of the family it was made with.
+* `Regional LoRA Block Weight (Inspire)` applies an `LBW_MODEL` to one region of the picture only: see [Regional LoRA](RegionalLoRA.md#regional-lora-block-weight).
 * `prev_lbw_model` of `Make LoRA Block Weight` takes an `LBW_MODEL` made before, and the output holds both LoRAs. See [Several LoRAs in one LBW_MODEL](#several-loras-in-one-lbw_model).
 
 ## Save and Load LoRA Block Weight
@@ -649,5 +650,5 @@ The test presets, which start with `@`, write one line for each block, so that e
 
 The `<lora:...>` tags of the Impact Pack wildcards take a block vector with `LBW=`, and apply the LoRA through `LoRA Loader (Block Weight)`. See [Lora Block Weight support](../../ComfyUI-Impact-Pack/tutorial/ImpactWildcard.md#lora-block-weight-support).
 
-* The nodes that load the LoRAs of a wildcard text do this: `ImpactWildcardEncode`, the Detailer nodes with a wildcard, `Wildcard Encode (Inspire)` and `Make Basic Pipe (Inspire)`.
+* The nodes that load the LoRAs of a wildcard text do this: `ImpactWildcardEncode`, the Detailer nodes with a wildcard, `Wildcard Encode (Inspire)`, `Regional Wildcard Encode (Inspire)` and `Make Basic Pipe (Inspire)`.
 * `ImpactWildcardProcessor` returns text, so it applies no LoRA.
