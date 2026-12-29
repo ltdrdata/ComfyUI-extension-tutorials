@@ -42,6 +42,7 @@ A color mask is a picture painted in flat colors, one color for each region. The
 
 * Take regional conditioning when one model and one set of sampler settings fit the whole picture. It needs only ComfyUI and the Inspire Pack. One `KSampler` samples the picture and places each prompt in its region.
 * Take [Regional LoRA](RegionalLoRA.md) when the regions also need LoRAs of their own, and one `KSampler` with one `cfg` fits the whole picture.
+* Regional conditioning, reference adapters and LoRA regions go into one sampling together: see [Regional mixing](RegionalMixing.md).
 * Take the Regional Sampler when a region needs its own model, ControlNet, `cfg`, sampler or noise, with or without LoRAs of its own. It needs the Impact Pack.
 * The Regional Sampler does not place the parts by itself. Each region continues the picture that the base sampler starts. Give the base sampler a prompt that fits the regions, as above, or a ControlNet, as in [Regions with a ControlNet](#regions-with-a-controlnet).
 * After `base_only_steps`, each step of the Regional Sampler samples the base and then each region once. With four regions, a step samples five times.

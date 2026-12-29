@@ -1,6 +1,6 @@
 # Regional LoRA
 
-The nodes on this page give each region of a picture a prompt and LoRAs of its own, in one sampling of an ordinary `KSampler`. `Regional Wildcard Encode (Inspire)` reads the LoRAs from `<lora:...>` tags in the prompt of the region. `Regional LoRA Block Weight (Inspire)` takes them as an `LBW_MODEL`. `Apply Regional Adapters (Inspire)` puts the regions together for the sampler. Use them to make [one figure from several setups](#one-figure-from-several-setups), such as the head of one character with the outfit of another. Use them also to keep a LoRA on [the background](#a-lora-for-the-background-only) or on [a small part](#a-lora-for-a-small-part) of the picture. They also mix with reference adapters such as IPAdapter Plus in one sampling: see [IPAdapter and LoRA regions together](#ipadapter-and-lora-regions-together).
+The nodes on this page give each region of a picture a prompt and LoRAs of its own, in one sampling of an ordinary `KSampler`. `Regional Wildcard Encode (Inspire)` reads the LoRAs from `<lora:...>` tags in the prompt of the region. `Regional LoRA Block Weight (Inspire)` takes them as an `LBW_MODEL`. `Apply Regional Adapters (Inspire)` puts the regions together for the sampler. Use them to make [one figure from several setups](#one-figure-from-several-setups), such as the head of one character with the outfit of another. Use them also to keep a LoRA on [the background](#a-lora-for-the-background-only) or on [a small part](#a-lora-for-a-small-part) of the picture. They go into one sampling together with reference adapters such as IPAdapter Plus and with regional prompts: see [Regional mixing](RegionalMixing.md).
 
 Three other ways are close to this one:
 
@@ -14,7 +14,7 @@ What the nodes need:
 * `Regional LoRA Block Weight (Inspire)` and its `By Color Mask` form need no other pack.
 * The nodes are in **Add Node** > `InspirePack` > `Regional`.
 
-The workflows on this page use SDXL LoRAs and the SDXL checkpoint `juggernautXL_juggernautX.safetensors`. Only [One figure from several setups](#one-figure-from-several-setups) has another checkpoint. Every `KSampler` samples 25 steps with `dpmpp_2m` and `karras` at `cfg` 6. The seed is 1 and each LoRA has strength 1.0, unless the example names other values. Select a checkpoint and LoRAs that you have. These are the LoRAs of the examples and the words that the prompts use for them:
+The workflows on this page use SDXL LoRAs and the SDXL checkpoint `juggernautXL_juggernautX.safetensors`. Only [One figure from several setups](#one-figure-from-several-setups) has another checkpoint. Every `KSampler` samples 25 steps with `dpmpp_2m` and `karras` at `cfg` 6. The seed is 1 and each LoRA has strength 1.0, unless the example names other values. Select a checkpoint and LoRAs that you have. These are the LoRAs of the examples, those of [Regional mixing](RegionalMixing.md) included, and the words that the prompts use for them:
 
 | LoRA | What it draws | Words in the prompt |
 | --- | --- | --- |
@@ -195,79 +195,8 @@ The run stops at a LoRA that cannot be limited to a region. The first message is
   ```
 * `regional_adapter1` takes the first region. When you link it, `regional_adapter2` appears, and so on.
 * `adapter_scope` is for entries with a reference picture, such as those of IPAdapter Plus or PuLID. It changes nothing for a LoRA region, which is sampled in a model call of its own with either value. See [adapter_scope](RegionalAdapters.md#adapter_scope).
+* Entries with a reference picture go into the same node, beside the LoRA regions: see [Regional mixing](RegionalMixing.md).
 * Put nodes that set something on a prompt, such as `FluxGuidance` or `Apply ControlNet`, after this node, on its `positive` and `negative` outputs. Set on `positive` before it, they do not reach the prompt of a LoRA region.
-
-## IPAdapter and LoRA regions together
-
-`Apply Regional Adapters (Inspire)` takes two kinds of entries at once: regions that follow a reference picture, such as those of IPAdapter Plus, and regions with a prompt and LoRAs of their own. Regional prompts join them through `positive`. One `KSampler` samples all of them together, so the head of a figure can follow a reference while its outfit comes from a LoRA. [Regional adapters](RegionalAdapters.md) describes the reference side: the helpers, their presets and the other kinds of adapters.
-
-| A region that gets | Node of the region | Where it goes |
-| --- | --- | --- |
-| a reference picture | `Regional Adapter (Inspire)` or its `By Color Mask` form, with the pipe of a helper such as `IPAdapter Model Helper (Inspire)` | a `regional_adapter` input |
-| a prompt and LoRAs | `Regional Wildcard Encode (Inspire)`, `Regional LoRA Block Weight (Inspire)` or their `By Color Mask` forms | a `regional_adapter` input |
-| a prompt only | `Regional Conditioning Simple (Inspire)` or its `By Color Mask` form: see [Regional prompts](RegionalPrompts.md) | `positive`, through `Conditioning (Combine)` |
-
-* The reference regions of the two workflows below need [ComfyUI IPAdapter Plus](https://github.com/cubiq/ComfyUI_IPAdapter_plus) and the files of the preset `SDXL Plus Face ViT-H`. [IPAdapter Model Helper](RegionalAdapters.md#ipadapter-model-helper) lists them.
-* `model` takes the model of the checkpoint, without the LoRAs of the regions. With a FaceID preset, link the `MODEL` output of the helper instead: see [Apply Regional Adapters](RegionalAdapters.md#apply-regional-adapters).
-* Link `positive` and `negative`: a LoRA entry needs both.
-* A reference region has no text of its own. Where no LoRA region covers it, it is drawn from `positive`, and inside a LoRA region from the text of that region. The reference is added inside its mask in both.
-* A LoRA region has the whole prompt of its region in its own text. Name there what the rest of the picture names, as in [Draw the regions](#draw-the-regions).
-* Keep `adapter_scope` at `model`, the default. The adapter then runs in the model calls of the LoRA regions too, and its mask limits where it adds its reference. A reference and a LoRA can share one region this way. [adapter_scope](RegionalAdapters.md#adapter_scope) describes the other value.
-
-### A head by a reference and an outfit by a LoRA
-
-Here the head of a woman follows a reference picture, her outfit comes from a LoRA, and the owl beside her comes from a regional prompt. One `Apply Regional Adapters (Inspire)` and one `KSampler` sample them together.
-
-[![The plain prompt, and the head by a reference, the outfit by a LoRA, the owl by a prompt](../workflow/regional-lora-adapter.png)](../workflow/regional-lora-adapter.png)
-
-| Region | Setup | Node of the region | Where it goes |
-| --- | --- | --- | --- |
-| head, red | a reference picture with IPAdapter Plus, `weight` 0.6 | `Regional Adapter (Inspire)` | `regional_adapter1` |
-| outfit, green | the LoRA `DQSage` with strength 0.9, and its words | `Regional Wildcard Encode (Inspire)` | `regional_adapter2` |
-| owl, blue | a prompt, `strength` 3.0 | `Regional Conditioning Simple (Inspire)` | `positive`, through `Conditioning (Combine)` |
-
-* `IPAdapter Model Helper (Inspire)` loads the files of its preset and makes the pipe for `Regional Adapter (Inspire)`. `Load Image (Inspire)` holds the reference picture in the workflow, so the workflow needs no input file.
-* One colour map holds the three regions. `Blur Image/Mask` softens it, and three `Convert Image to Mask` take its red, green and blue channel.
-* The picture is 1216 x 832. The prompt for the whole picture is `photo of an adult woman, standing in a stone library, front view, upper body, looking at the camera, soft daylight`. Above the outfit region, the head is drawn from this prompt, with the reference added inside its mask.
-* The text of the outfit is the same prompt with the words and the tag of the LoRA.
-* The owl has the prompt `photo of a white owl perched on a wooden stand in a stone library, soft daylight`. `Conditioning (Combine)` joins it with the prompt for the whole picture, and the result goes to `positive` of `Apply Regional Adapters (Inspire)`.
-* Upper picture: the prompt for the whole picture alone, with the same seed. A woman with dark hair wears a dark green cardigan.
-* Lower picture: the woman has the red hair and the freckles of the reference. She wears a white robe and a blue cape. A white owl sits on a stone stand on the right.
-* In the blue region, the prompt of the owl and the prompt for the whole picture both count. `strength` 3.0 gives the owl three parts of four.
-* When the thing of a regional prompt does not appear, raise its `strength` or take another seed. This scene has no owl with `strength` 2.0 at the seeds 1 and 3. With 3.0 it has one at the seed 1 and none at the seed 3.
-
-### Five regions in one scene
-
-Here five regions make one picture of two people. Each head follows a reference picture of its own, and the two outfits and the background come from three LoRAs. One `Apply Regional Adapters (Inspire)` takes the five entries, and one `KSampler` samples them together.
-
-[![The plain prompt, and two heads by references with two outfits and the background by LoRAs](../workflow/regional-lora-five-regions.png)](../workflow/regional-lora-five-regions.png)
-
-| Region | Setup | Node of the region | Where it goes |
-| --- | --- | --- | --- |
-| left head, red of map 1 | reference 1 with IPAdapter Plus, `weight` 0.6 | `Regional Adapter (Inspire)` | `regional_adapter1` |
-| right head, green of map 1 | reference 2 with IPAdapter Plus, `weight` 0.6 | `Regional Adapter (Inspire)` | `regional_adapter2` |
-| left outfit, red of map 2 | the LoRA `DQSage` with strength 0.9, and its words | `Regional Wildcard Encode (Inspire)` | `regional_adapter3` |
-| right outfit, green of map 2 | the LoRA `WoolifySDXLv1`, and its words | `Regional Wildcard Encode (Inspire)` | `regional_adapter4` |
-| background, blue of map 1 | the LoRA `Ice`, and its words | `Regional Wildcard Encode (Inspire)` | `regional_adapter5` |
-
-* The picture is 1216 x 832. The prompt for the whole picture is `photo of two people, an adult woman on the left and an adult man on the right, side by side in a stone library, head and shoulders portrait, front view, looking at the camera, soft daylight`.
-* One `IPAdapter Model Helper (Inspire)` with the preset `SDXL Plus Face ViT-H` makes the pipe for both `Regional Adapter (Inspire)`. Each of them has a reference picture of its own, in a `Load Image (Inspire)`.
-* A colour map has three channels, so two maps hold the five regions. Map 1 has a red and a green ellipse for the two heads, and blue for all that no head and no outfit covers. Map 2 has a red and a green shape for the two outfits. A `Blur Image/Mask` softens each map, and five `Convert Image to Mask` take the channels.
-* Above the outfits, the heads are drawn from the prompt for the whole picture, each with its reference added inside its mask.
-* The text of each outfit names its person, the words of its LoRA and the place. The left one begins with `photo of an adult woman, dqsage, modest long white robe with a high collar and long sleeves, blue cape`, the right one with `photo of an adult man, w00len, wearing a thick knitted coat made of wool with a high collar`. Both go on with `in a hall made of ice`, the place of the background region, and not with the stone library of the prompt for the whole picture: the mask of an outfit also covers a little of what lies beside the body.
-* The text of the background names the two people in the words of the prompt for the whole picture, and another place: `side by side in a hall made of ice, walls, arches and columns of ice, icicles`, with `<lora:SDXL/style/Ice:1.0>`. [A LoRA for the background only](#a-lora-for-the-background-only) does the same with one person.
-* `negative` is one for the whole picture. Besides the usual words it has `three people, crowd`, and the prompt for the whole picture says `two people`, to keep a third person out of the picture.
-* `adapter_scope` is `model`, the default. Each step has four model calls: one for each of the three LoRA regions, and one for the part that none of them covers, here the two heads. The two references add no call.
-* Upper picture: the prompt for the whole picture alone, with the same seed. A woman with dark hair in a grey jacket and a man with short grey hair and a stubble beard, in a blue pullover, stand in a stone library.
-* Lower picture: the woman has the red hair and the freckles of reference 1, and wears a white robe with a blue cape. The man has the older face, the silver hair and the full white beard of reference 2, and wears a light brown coat of knitted wool. Behind both is a hall of ice, with arches, icicles and snow on the floor.
-
-For a scene with this many regions:
-
-* Run the prompt for the whole picture alone first, and draw the heads and the outfits near where the people stand. A person moves a little with the regions: here the left head and outfit lie higher than the woman of the upper picture, and she stands higher in the lower one.
-* The places can change with the seed. With the seed 3 the prompt for the whole picture alone has the man on the left: draw the regions for the seed that you use.
-* A region can add a thing where the scene has room for it, like the rabbit between the two dogs in [Draw the regions](#draw-the-regions). Laid on a body that another region draws, it can change that body instead: with a region for a rabbit of ice in front of the man's coat, in place of the hall of ice, this scene has a sleeve of ice and no rabbit.
-* Let a region be the outline of a thing, or the whole background. With a region on a part of the wall behind the man, in place of the hall of ice, this scene has ice that ends at the edge of the mask, and stone below it.
-* The width of the picture matters for the number of people. The prompt for the whole picture alone gives a third person at 1344 x 768 with the seeds 1 and 3, and two people at 1216 x 832 with the seeds 1, 3 and 4.
 
 ## One figure from several setups
 
