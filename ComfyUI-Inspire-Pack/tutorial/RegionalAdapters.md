@@ -87,7 +87,7 @@ The left half of the picture gets the look of one reference picture, with IPAdap
 
 * `model` takes the model you sample with. With a FaceID preset of `IPAdapter Model Helper (Inspire)`, link the `MODEL` output of the helper, which holds the FaceID LoRA.
 * `regional_adapter1` takes the first entry. When you link it, `regional_adapter2` appears, and so on. The entries act in the order of the inputs.
-  * It takes the entries of `Regional Adapter (Inspire)` and its `By Color Mask` form, and LoRA entries, which give a region a prompt and LoRAs of its own. `Regional Wildcard Encode (Inspire)` and `Regional LoRA Block Weight (Inspire)` make those: see [Regional LoRA](RegionalLoRA.md). [IPAdapter and LoRA regions together](RegionalLoRA.md#ipadapter-and-lora-regions-together) has the workflows that mix them with reference regions.
+  * It takes the entries of `Regional Adapter (Inspire)` and its `By Color Mask` form, and LoRA entries, which give a region a prompt and LoRAs of its own. `Regional Wildcard Encode (Inspire)` and `Regional LoRA Block Weight (Inspire)` make those: see [Regional LoRA](RegionalLoRA.md). [Regional mixing](RegionalMixing.md) has the workflows that mix them with reference regions.
 * `positive` and `negative` are optional. An InstantID entry and a LoRA entry need both, and a Redux entry needs `positive`: these change the prompt. With `adapter_scope` `region`, an adapter with a mask needs both too. Without them such an entry stops the run.
   ```text
   [Inspire Pack] Apply Regional Adapters: regional_adapter1 needs `positive` and `negative` linked, because it changes the prompt.
@@ -137,7 +137,7 @@ Entries of different kinds go into one `Apply Regional Adapters (Inspire)`. Here
 
 ### With LoRA regions
 
-A region with a prompt and LoRAs of its own goes into the same `Apply Regional Adapters (Inspire)` as the reference regions, so one figure can have its head from a reference and its outfit from a LoRA. [IPAdapter and LoRA regions together](RegionalLoRA.md#ipadapter-and-lora-regions-together) shows how, with its workflows.
+A region with a prompt and LoRAs of its own goes into the same `Apply Regional Adapters (Inspire)` as the reference regions, so one figure can have its head from a reference and its outfit from a LoRA. [Regional mixing](RegionalMixing.md) shows how, with its workflows.
 
 ## The kinds of adapters
 

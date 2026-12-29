@@ -91,6 +91,7 @@ ComfyUI-Impact-Pack provides various features such as detection, detailler, send
 
 
 * Regions
+  * [Regional mixing: prompts, adapters and LoRAs in one sampling](ComfyUI-Inspire-Pack/tutorial/RegionalMixing.md)
   * [Regional prompts](ComfyUI-Inspire-Pack/tutorial/RegionalPrompts.md)
   * [Regional adapters](ComfyUI-Inspire-Pack/tutorial/RegionalAdapters.md)
   * [Regional LoRA](ComfyUI-Inspire-Pack/tutorial/RegionalLoRA.md)
