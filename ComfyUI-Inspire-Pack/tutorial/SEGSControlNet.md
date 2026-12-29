@@ -4,7 +4,7 @@ The Preprocessor Provider nodes let a Detailer of the [Impact Pack](https://gith
 
 * Every node on this page needs the Impact Pack.
 * All but `Canny Preprocessor Provider (SEGS)` also need [ComfyUI's ControlNet Auxiliary Preprocessors](https://github.com/Fannovel16/comfyui_controlnet_aux) (`comfyui_controlnet_aux`). Without it, the workflow loads and runs up to the Detailer, which stops with an error that names the missing pack.
-* The preprocessors of `comfyui_controlnet_aux` load their model files from its `ckpts` folder and download a missing file at their first run.
+* Most preprocessors of `comfyui_controlnet_aux` load their model files from its `ckpts` folder and download a missing file at their first run. MiDaS, Zoe and v1 of DepthAnything load theirs from the Hugging Face cache and download a missing one into it.
 * The [tutorial video](https://www.youtube.com/watch?v=RoWzBo9I0MQ) shows an older version of the nodes.
 
 ## A face that keeps its expression
@@ -51,6 +51,7 @@ Each hint suits one kind of ControlNet. The column of SD1.5 ControlNets follows 
 | `Manga2Anime LineArt Preprocessor Provider (SEGS)` | a line drawing of a manga page | `control_v11p_sd15s2_lineart_anime` |
 | `MiDaS Depth Map Preprocessor Provider (SEGS)` | a depth map: near is white, far is black | `control_v11f1p_sd15_depth` |
 | `LeReS Depth Map Preprocessor Provider (SEGS)` | a depth map | `control_v11f1p_sd15_depth` |
+| `Zoe Depth Map Preprocessor Provider (SEGS)` | a depth map | `control_v11f1p_sd15_depth` |
 | `DepthAnything Preprocessor Provider (SEGS)` | a depth map | the ControlNet of Depth-Anything |
 | `NormalMap Preprocessor Provider (SEGS)` | a normal map: the direction of each surface as a color | `control_v11p_sd15_normalbae` |
 | `Canny Preprocessor Provider (SEGS)` | thin white edges | `control_v11p_sd15_canny` |
@@ -186,9 +187,9 @@ Options:
 
 The depth and normal providers keep the shape of the figure, not its lines. In their workflows the prompt asks for a red dress with long sleeves instead of the uniform.
 
-### MiDaS, LeReS and DepthAnything
+### MiDaS, LeReS, Zoe and DepthAnything
 
-`MiDaS Depth Map Preprocessor Provider (SEGS)` (`MiDaS_DepthMap_Preprocessor_Provider_for_SEGS //Inspire`), `LeReS Depth Map Preprocessor Provider (SEGS)` (`LeRes_DepthMap_Preprocessor_Provider_for_SEGS //Inspire`) and `DepthAnything Preprocessor Provider (SEGS)` (`DepthAnything_Preprocessor_Provider_for_SEGS //Inspire`) give depth maps for a depth ControlNet. The workflows use `SD1.5/control_v11f1p_sd15_depth_fp16.safetensors`.
+`MiDaS Depth Map Preprocessor Provider (SEGS)` (`MiDaS_DepthMap_Preprocessor_Provider_for_SEGS //Inspire`), `LeReS Depth Map Preprocessor Provider (SEGS)` (`LeRes_DepthMap_Preprocessor_Provider_for_SEGS //Inspire`), `Zoe Depth Map Preprocessor Provider (SEGS)` (`Zoe_DepthMap_Preprocessor_Provider_for_SEGS //Inspire`) and `DepthAnything Preprocessor Provider (SEGS)` (`DepthAnything_Preprocessor_Provider_for_SEGS //Inspire`) give depth maps for a depth ControlNet. The workflows use `SD1.5/control_v11f1p_sd15_depth_fp16.safetensors`.
 
 [![MiDaS: the girl redrawn in a red dress on the same figure](../workflow/segs-controlnet-midas.png)](../workflow/segs-controlnet-midas.png)
 
@@ -200,18 +201,24 @@ The depth and normal providers keep the shape of the figure, not its lines. In t
 * `LeReS Depth Map Preprocessor Provider (SEGS)` also shades the park: the trunks of the trees stand out dark against it.
 * The result is a red dress with long sleeves, a white collar and a black belt, on the same figure.
 
+[![Zoe: the girl redrawn in a red dress on the same figure](../workflow/segs-controlnet-zoe.png)](../workflow/segs-controlnet-zoe.png)
+
+* `Zoe Depth Map Preprocessor Provider (SEGS)` shows the girl white and the park behind her almost black, with the locks of her hair and the bow of her uniform. The path turns lighter toward the front.
+* The result is a red dress with long sleeves, a white collar and a red bow, with red knee socks, on the same figure.
+
 [![DepthAnything: the girl redrawn in a red dress on the same figure](../workflow/segs-controlnet-depthanything.png)](../workflow/segs-controlnet-depthanything.png)
 
-* `DepthAnything Preprocessor Provider (SEGS)` with its defaults, `version` auto and `depth_anything_v2_vitl.pth`, gives the finest map of the three: the strands of hair, the folds of the skirt and the branches show, the trees behind her are black, and the path in front of her turns white.
+* `DepthAnything Preprocessor Provider (SEGS)` with its defaults, `version` auto and `depth_anything_v2_vitl.pth`, gives the finest map of the four: the strands of hair, the folds of the skirt and the branches show, the trees behind her are black, and the path in front of her turns white.
 * The result is a red dress with long sleeves, a white collar and a red bow, on the same figure.
 
 Options:
 
-* MiDaS runs `MiDaS-DepthMapPreprocessor` with `dpt_hybrid-midas-501f0c75.pt`.
+* MiDaS runs `MiDaS-DepthMapPreprocessor` with `Intel/dpt-hybrid-midas` of Hugging Face, through the `transformers` package.
 * `a` and `bg_threshold` of MiDaS do not change the depth map. `comfyui_controlnet_aux` uses them only for the normal map of MiDaS, which this provider does not make.
 * LeReS runs `LeReS-DepthMapPreprocessor` with `res101.pth` and `latest_net_G.pth`.
 * `rm_nearest` turns the nearest part of the LeReS map flat white, and `rm_background` turns the farthest part black. Both are a percent of the depth range, and 0 turns them off.
 * `boost` of LeReS adds finer detail to the map and takes longer.
+* Zoe runs `Zoe-DepthMapPreprocessor` and has no options. At its first run, `comfyui_controlnet_aux` downloads the model `Intel/zoedepth-nyu-kitti` (1.4 GB) from Hugging Face.
 * DepthAnything runs `DepthAnythingV2Preprocessor` for `version` v2 and `DepthAnythingPreprocessor` for v1, with the file of `ckpt_name`.
 * `version` auto takes v2 for a `ckpt_name` that starts with `depth_anything_v2_` and v1 for the others.
 * v2 reads `ckpt_name` from `ckpts/depth-anything/` of `comfyui_controlnet_aux`. v1 does not read the `.pth` file: it loads `LiheYoung/depth-anything-large-hf`, `-base-hf` or `-small-hf` of Hugging Face through the `transformers` package, and `ckpt_name` only picks the size.
