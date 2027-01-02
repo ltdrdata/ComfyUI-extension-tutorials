@@ -49,7 +49,7 @@ The section of each Detailer names the inputs it lacks.
 * `tiled_encode`, `tiled_decode`: encode the enlarged crop and decode the sampled result in tiles of 512 pixels with an overlap of 64, so the VAE does not take a large crop at once.
   * With `tiled_decode` off, a decode that fails is tried again in tiles.
   * [Detailer Advanced Options](detailer_advanced_options.md#configure-vae-tiling-on-its-own) sets other tile sizes.
-* `scheduler_func_opt`: a function that makes the noise schedule, such as the one from `GITSScheduler Func Provider`. While it is connected, the `scheduler` widget is not used.
+* `scheduler_func_opt`: a function that makes the noise schedule, such as the one from `GITSScheduler Func Provider` or `SIGMAS Scheduler Func Provider`. While it is connected, the `scheduler` widget is not used.
 * `model`: with `ImpactDummyInput` in place of the model, or as the model of the pipe, nothing is sampled and each crop goes back as it was. `FaceDetailer` still returns the `mask` of what it detected. See [Logic and flow control](logic.md#info-and-debug-nodes).
 
 ### GITSScheduler Func Provider
@@ -59,6 +59,23 @@ The section of each Detailer names the inputs it lacks.
 * `coeff`: the `coeff` of `GITSScheduler`, from 0.80 to 1.50.
 * `denoise`: the denoise of the schedule. Leave it at 1.0 in a Detailer, which applies its own `denoise` to the schedule it gets.
 * The same output goes to `scheduler_func_opt` of `KSampler (pipe)` ([Pipes](pipes.md#samplers-that-take-a-basic-pipe)) and of the iterative upscalers ([Iterative upscale](upscale.md)).
+
+### SIGMAS Scheduler Func Provider
+
+`SIGMAS Scheduler Func Provider` (`SigmasSchedulerFuncProvider`) makes a schedule for `scheduler_func_opt` of the `SIGMAS` of another node, such as `BasicScheduler`, `BetaSamplingScheduler` or `AlignYourStepsScheduler` of ComfyUI. Any schedule that a `SIGMAS` node makes then works in the Detailers and samplers of this pack.
+
+* `sigmas`: the whole schedule, from the first step to the last. Do not cut it for a denoise.
+* The given schedule has its own number of steps. The node that samples does not use its `steps` and `scheduler` then, and shows a mark that says so.
+* `denoise` of that node takes that share of the given steps from their end: with a schedule of 30 steps, `denoise` 0.5 samples the last 15.
+* `start_at_step` and `end_at_step`, in a node that has them, count the steps of the given schedule.
+* For the Regional Samplers, give a schedule that ends at 0.
+* [A SIGMAS node](segs_sampling.md#a-sigmas-node) shows it at `KSampler (Advanced/SEGS)`.
+
+[![Detailer (SEGS) samples with the schedule of BetaSamplingScheduler through SIGMAS Scheduler Func Provider](../workflow/detailer-sigmas.png)](../workflow/detailer-sigmas.png)
+
+* `BetaSamplingScheduler` of ComfyUI makes a schedule of 30 steps with `alpha` and `beta` 1.0, and `SIGMAS Scheduler Func Provider` gives it to `scheduler_func_opt` of `Detailer (SEGS)`.
+* The Detailer has `steps` 20, `scheduler` `simple` and `denoise` 0.5. It does not use the first two: it samples the last 15 of the 30 given steps. The mark on the node says so: `steps is ignored: denoise 0.5 takes the last 15 of the 30 steps in the given sigmas`.
+* It refines the face of [segs-sampling-fisherman.png](../images/inputs/segs-sampling-fisherman.png) with `SDXL/aetherverseXL_v10.safetensors` and `bbox/face_yolov8m.pt`.
 
 ### Preview in a window
 
@@ -205,6 +222,8 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 
 `SEGSDetailer` refines the SEGs as `Detailer (SEGS)` does, but does not paste them. It returns the `SEGS` with the refined crop in each SEG. `SEGSPaste` pastes the crops of a `SEGS` into an image. Between the two, `SEGSPreview` shows the crops and `Picker (SEGS)` keeps the ones you choose.
 
+`Prepare SEGS for Sampling` and `KSampler (Advanced/SEGS)` split the work of `SEGSDetailer` further: one node enlarges and encodes, and one or several sample ranges of steps, each with its own model. See [Sampling SEGS step by step](segs_sampling.md).
+
 * `SEGSDetailer` takes its models from `basic_pipe`, and a refiner from `refiner_basic_pipe_opt`. It has no `feather`, `wildcard`, `detailer_hook` or tiled VAE. `max_size` starts at 768.
 * When a SEG already carries an image, `SEGSDetailer` refines that image and not the crop of `image`. The SEGS of the Ultralytics detectors and of an earlier `SEGSDetailer` carry one. `Remove Image from SEGS` takes it out.
 * `batch_size`: makes that many candidates of each SEG. The first round samples every SEG with `seed + 1`, the second with `seed + 2`, and so on. The output holds the SEGs of the first round, then those of the second, and so on.
@@ -218,6 +237,7 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 * `alpha`: how much the crops cover the image, from `0` (not at all) to `255` (fully).
 * `ref_image_opt`: when connected, the crops are cut from this image at the place of each SEG, and the images in the `SEGS` are not used. It must have the size of `image`.
 * Without `ref_image_opt`, a SEG that carries no image is left out.
+* An image of another size than the crop region of its SEG, such as one of `KSampler (Advanced/SEGS)`, is brought back to the size of the crop region first.
 * It pastes every SEG in order. With a `batch_size` above 1 the later candidates cover the earlier ones, so pick the ones to keep first.
 * On a batch of images it pastes frame by frame. That is how it pastes the result of `SEGSDetailer For Video (SEGS/pipe)`, whose SEGs carry an image for each frame. The mask of a SEG can hold one mask for each frame too.
 

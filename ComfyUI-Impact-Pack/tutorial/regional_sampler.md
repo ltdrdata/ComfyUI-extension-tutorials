@@ -101,7 +101,7 @@ For img2img, encode the picture with `VAE Encode` and give the latent to `sample
 * `sigma_factor` multiplies the noise levels of the steps that this sampler samples. See [sigma factor](#sigma-factor).
 * Give the base sampler and the regions the same `scheduler`, unless a region needs another one. In an SDXL img2img with `normal` for the base sampler and `karras` for the regions, small specks stayed in the area of the base sampler; with `karras` for both, the picture was clean.
 * `sampler_opt` takes a `SAMPLER`, such as the output of ComfyUI's `KSamplerSelect`. It replaces `sampler_name`.
-* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider`. Its noise schedule replaces `scheduler`.
+* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider` or of [SIGMAS Scheduler Func Provider](detailers.md#sigmas-scheduler-func-provider). Its noise schedule replaces `scheduler`.
 * There is no seed, steps or denoise. The node that samples sets them.
 * `RegionalPrompt`, the `base_sampler` of the regional samplers and both samplers of `TwoAdvancedSamplersForMask` take its output. `TwoSamplersForMask` takes a `KSAMPLER` from [KSamplerProvider](TwoSamplers.md#ksamplerprovider) instead.
 

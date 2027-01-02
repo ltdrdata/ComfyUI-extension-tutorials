@@ -34,7 +34,7 @@ How it samples:
 * It takes the model and the two prompts of the pipe.
 * `seed`, `steps`, `cfg`, `sampler_name`, `scheduler` and `denoise` work as in `KSampler`.
 * `scheduler` also lists the extra schedulers of the pack: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
-* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider`. Its noise schedule replaces `scheduler`.
+* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider` or of [SIGMAS Scheduler Func Provider](detailers.md#sigmas-scheduler-func-provider). Its noise schedule replaces `scheduler`.
 * `TwoSamplersForMask` and `TwoSamplersForMask Upscaler Provider` take its output. The regional samplers and `TwoAdvancedSamplersForMask` take a `KSAMPLER_ADVANCED` from [KSamplerAdvancedProvider](regional_sampler.md#ksampleradvancedprovider) instead.
 
 [![Two KSamplerProviders: the girl gets round glasses, the rest of the picture stays](../workflow/ksampler-provider.png)](../workflow/ksampler-provider.png)

@@ -43,12 +43,14 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Detailer For Video (SEGS/pipe)](detailers.md#detailers-for-video) | `DetailerForEachPipeForAnimateDiff` | Refine each SEG in all frames of a video in one latent batch and paste it into the frames | [Detailers](detailers.md) |
 | [DetailerDebug (SEGS)](detailers.md#detailer-segs-and-its-variants) | `DetailerForEachDebug` | Refine each SEG like Detailer (SEGS) and also return the crops before and after sampling | [Detailers](detailers.md) |
 | [DetailerDebug (SEGS/pipe)](detailers.md#detailer-segs-and-its-variants) | `DetailerForEachDebugPipe` | Refine each SEG from a basic pipe and return the SEGS, the pipe and the crops before and after | [Detailers](detailers.md) |
+| [KSampler (Advanced/SEGS)](segs_sampling.md#ksampler-advancedsegs) | `ImpactKSamplerAdvancedSEGS` | Samples a range of steps of each prepared SEG, as KSampler (Advanced) does for a latent, and returns the SEGS | [Sampling SEGS step by step](segs_sampling.md) |
 | [MaskDetailer (pipe)](detailers.md#maskdetailer-pipe) | `MaskDetailerPipe` | Refine each separate area of a mask with the models of a basic pipe | [Detailers](detailers.md) |
 | [NoiseInjectionDetailerHookProvider](detailer_hooks.md#inject-noise-between-cycles) | `NoiseInjectionDetailerHookProvider` | Adds noise to the latent before each Detailer cycle. | [Detailer hooks](detailer_hooks.md) |
+| [Prepare SEGS for Sampling](segs_sampling.md#prepare-segs-for-sampling) | `ImpactPrepareSEGSForSampling` | Enlarges the picture of each SEG and encodes it, so that KSampler (Advanced/SEGS) can sample it | [Sampling SEGS step by step](segs_sampling.md) |
 | [SamplingSizeDetailerHookProvider](detailer_hooks.md#sample-each-crop-at-a-listed-resolution) | `SamplingSizeDetailerHookProvider` | Samples each crop at the listed resolution closest to its shape, and fits the crop region to that shape. | [Detailer hooks](detailer_hooks.md) |
 | [SEGSDetailer](detailers.md#segsdetailer-and-segspaste) | `SEGSDetailer` | Refine each SEG of a SEGS without pasting it, and return the SEGS with the refined crops | [Detailers](detailers.md) |
 | [SEGSDetailer For Video (SEGS/pipe)](detailers.md#detailers-for-video) | `SEGSDetailerForAnimateDiff` | Refine each SEG in all frames of a video and return the SEGS without pasting | [Detailers](detailers.md) |
-| [SEGSPaste](detailers.md#segsdetailer-and-segspaste) | `SEGSPaste` | Paste the crops of a SEGS into an image, frame by frame for a batch | [Detailers](detailers.md) |
+| [SEGSPaste](detailers.md#segsdetailer-and-segspaste) | `SEGSPaste` | Paste the crops of a SEGS into an image at the size of their regions, frame by frame for a batch | [Detailers](detailers.md) |
 | [UnsamplerDetailerHookProvider](detailer_hooks.md#use-unsampler-before-a-cycle) | `UnsamplerDetailerHookProvider` | Runs a sampler backwards on the latent before each Detailer cycle. | [Detailer hooks](detailer_hooks.md) |
 | [VariationNoiseDetailerHookProvider](detailer_hooks.md#apply-a-variation-seed) | `VariationNoiseDetailerHookProvider` | Mixes the noise of a second seed into the Detailer's sampling noise. | [Detailer hooks](detailer_hooks.md) |
 
@@ -234,7 +236,7 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [Edit SEG_ELT](segs.md#edit-a-seg) | `ImpactEdit_SEG_ELT` | Replaces the parts of a SEG_ELT that you connect and keeps the others | [Working with SEGS](segs.md) |
 | [EmptySegs](segs.md#emptysegs) | `EmptySegs` | Returns a SEGS without SEGs, the empty choice for a switch | [Working with SEGS](segs.md) |
 | [Execution Order Controller](logic.md#execution-order-controller-and-sleep) | `ImpactExecutionOrderController` | Passes a value on only after the node that gives its signal has run. | [Logic and flow control](logic.md) |
-| [From SEG_ELT](segs.md#read-the-parts-of-a-seg) | `ImpactFrom_SEG_ELT` | Returns the image, mask, crop region, bbox, ControlNet, confidence and label of a SEG_ELT | [Working with SEGS](segs.md) |
+| [From SEG_ELT](segs.md#read-the-parts-of-a-seg) | `ImpactFrom_SEG_ELT` | Returns the image, mask, crop region, bbox, ControlNet, confidence, label and latent of a SEG_ELT | [Working with SEGS](segs.md) |
 | [From SEG_ELT bbox](segs.md#the-coordinates-of-a-seg) | `ImpactFrom_SEG_ELT_bbox` | Returns left, top, right and bottom of the bbox of a SEG as numbers | [Working with SEGS](segs.md) |
 | [From SEG_ELT crop_region](segs.md#the-coordinates-of-a-seg) | `ImpactFrom_SEG_ELT_crop_region` | Returns left, top, right and bottom of the crop region of a SEG as numbers | [Working with SEGS](segs.md) |
 | [Gaussian Blur Mask](masks.md#gaussian-blur-mask) | `ImpactGaussianBlurMask` | Softens the edges of a mask with a Gaussian blur, for feathering. | [Mask nodes](masks.md) |
@@ -301,3 +303,4 @@ Every node of the Impact Pack, under the menu it is in. The name of a node leads
 | [KSampler (Advanced/pipe)](pipes.md#samplers-that-take-a-basic-pipe) | `ImpactKSamplerAdvancedBasicPipe` | Samples a latent with a BASIC_PIPE and the step range of KSampler (Advanced) | [BASIC_PIPE and DETAILER_PIPE](pipes.md) |
 | [KSampler (pipe)](pipes.md#samplers-that-take-a-basic-pipe) | `ImpactKSamplerBasicPipe` | Samples a latent with the model and prompts of a BASIC_PIPE, like KSampler | [BASIC_PIPE and DETAILER_PIPE](pipes.md) |
 | [Negative Cond Placeholder](pipes.md#negative-cond-placeholder) | `ImpactNegativeConditioningPlaceholder` | Stands for the negative of a model without one, such as FLUX.1, in the pack's samplers | [BASIC_PIPE and DETAILER_PIPE](pipes.md) |
+| [SIGMAS Scheduler Func Provider](detailers.md#sigmas-scheduler-func-provider) | `SigmasSchedulerFuncProvider` | Give a Detailer or sampler the SIGMAS of another node as its noise schedule, in place of its scheduler and steps | [Detailers](detailers.md) |

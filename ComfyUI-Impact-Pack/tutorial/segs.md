@@ -334,9 +334,11 @@ A detector looks at the whole picture and gives one SEGS of what it finds. To re
 
 A SEG can carry an image of its crop region. `BBOX Detector (SEGS)`, `SEGM Detector (SEGS)` and `Bounding Boxes to SEGS` put the crop of their image there, and `SEGSDetailer` puts its result there. `MASK to SEGS` and `SEGS Merge` make SEGs without an image.
 
+The image can be larger than the crop region. `Prepare SEGS for Sampling` puts the enlarged crop there, and `KSampler (Advanced/SEGS)` the sampled one, both at the size they are sampled at ([Sampling SEGS step by step](segs_sampling.md)).
+
 * `SEGSPreview`, `SEGSToImageList` and `Picker (SEGS)` show that image. They use `fallback_image_opt` only for a SEG without an image.
 * `SEGSDetailer` refines that image in place of a crop of its `image` input.
-* `SEGSPaste` pastes that image, unless `ref_image_opt` is connected. With neither, it pastes nothing for that SEG.
+* `SEGSPaste` pastes that image, unless `ref_image_opt` is connected. With neither, it pastes nothing for that SEG. It brings an image of another size back to the size of the crop region first.
 * `Detailer (SEGS)` always crops its `image` input and does not read that image.
 
 `Set Default Image for SEGS` puts the crop of `image` into every SEG.
@@ -373,9 +375,10 @@ To change single SEGs, take the SEGS apart, change its elements and put them tog
 
 #### Read the parts of a SEG
 
-`From SEG_ELT` (`ImpactFrom_SEG_ELT`) returns the parts of an element: `seg_elt` (the element itself), `cropped_image` (the image it carries, see [The image a SEG carries](#the-image-a-seg-carries)), `cropped_mask`, `crop_region`, `bbox`, `control_net_wrapper`, `confidence` and `label`.
+`From SEG_ELT` (`ImpactFrom_SEG_ELT`) returns the parts of an element: `seg_elt` (the element itself), `cropped_image` (the image it carries, see [The image a SEG carries](#the-image-a-seg-carries)), `cropped_mask`, `crop_region`, `bbox`, `control_net_wrapper`, `confidence`, `label` and `latent`.
 
 * The mask has the size of the crop region, not of the image.
+* `latent` is the latent that `Prepare SEGS for Sampling` or `KSampler (Advanced/SEGS)` gave the SEG. Another SEG has none. See [Work on the latent or the picture of a SEG](segs_sampling.md#work-on-the-latent-or-the-picture-of-a-seg).
 * `crop_region` and `bbox` go to `From SEG_ELT crop_region` and `From SEG_ELT bbox` for their numbers ([The coordinates of a SEG](#the-coordinates-of-a-seg)), or back into `Edit SEG_ELT`.
 
 [![From SEG_ELT cuts out each person and saves it under its label](../workflow/segs-from-seg-elt.png)](../workflow/segs-from-seg-elt.png)
@@ -389,9 +392,10 @@ To change single SEGs, take the SEGS apart, change its elements and put them tog
 
 `Edit SEG_ELT` (`ImpactEdit_SEG_ELT`) returns the element with the parts that you connect in place of its own. The parts that you leave open stay as they are.
 
-* Its inputs take what `From SEG_ELT` returns: `cropped_image_opt`, `cropped_mask_opt`, `crop_region_opt`, `bbox_opt`, `control_net_wrapper_opt`, `confidence_opt` and `label_opt`.
+* Its inputs take what `From SEG_ELT` returns: `cropped_image_opt`, `cropped_mask_opt`, `crop_region_opt`, `bbox_opt`, `control_net_wrapper_opt`, `confidence_opt`, `label_opt` and `latent_opt`.
 * With `From SEG_ELT` and `Edit SEG_ELT`, any node that changes a mask or an image works on each SEG.
-* A new mask or image must keep the size of the crop region.
+* A new mask must keep the size of the crop region. A new image may be larger: `SEGSPaste` brings it back to the size of the crop region.
+* A prepared SEG that gets another image or crop region, and no latent at `latent_opt`, loses its latent. `Prepare SEGS for Sampling` makes it again.
 
 [![Decompose (SEGS), From SEG_ELT, Edit SEG_ELT and Assemble (SEGS)](../workflow/segs-manipulation-v2.png)](../workflow/segs-manipulation-v2.png)
 
