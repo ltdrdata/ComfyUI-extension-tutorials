@@ -136,7 +136,7 @@ These nodes fill the four refiner entries of a detailer pipe, or read and change
 * `KSampler (Advanced/pipe)` (`ImpactKSamplerAdvancedBasicPipe`) has those of `KSampler (Advanced)`: `add_noise`, `noise_seed`, `start_at_step`, `end_at_step` and `return_with_leftover_noise`.
 * Both return the pipe unchanged as `BASIC_PIPE`, the `LATENT`, and the `VAE` of the pipe.
 * The `scheduler` list has the schedulers of ComfyUI and those of the pack: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
-* A function at `scheduler_func_opt`, such as the one of `GITSScheduler Func Provider`, replaces the `scheduler`.
+* A function at `scheduler_func_opt`, such as the one of `GITSScheduler Func Provider` or of [SIGMAS Scheduler Func Provider](detailers.md#sigmas-scheduler-func-provider), replaces the `scheduler`.
 * When the `scheduler` is linked from a node that gives ComfyUI's schedulers, put [`Impact Scheduler Adapter`](upscale.md#impact-scheduler-adapter) in between. Its `extra_scheduler` can select one of the pack's schedulers instead.
 
 [![Two KSampler (Advanced/pipe) nodes: the base model for 24 steps, the refiner for the last 6](../workflow/pipes-ksampler-advanced.png)](../workflow/pipes-ksampler-advanced.png)

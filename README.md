@@ -20,6 +20,7 @@ ComfyUI-Impact-Pack provides various features such as detection, detailler, send
   * [ONNX detection models](ComfyUI-Impact-Pack/tutorial/ONNX.md)
   * [Detailers](ComfyUI-Impact-Pack/tutorial/detailers.md)
   * [Detailer hooks](ComfyUI-Impact-Pack/tutorial/detailer_hooks.md)
+  * [Sampling SEGS step by step](ComfyUI-Impact-Pack/tutorial/segs_sampling.md)
   * [Detailer advanced options](ComfyUI-Impact-Pack/tutorial/detailer_advanced_options.md)
 
 

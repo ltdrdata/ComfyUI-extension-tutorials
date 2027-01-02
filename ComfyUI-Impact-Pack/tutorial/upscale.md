@@ -60,7 +60,7 @@ All providers take `scale_method`, the method that resizes the picture in each s
 * `denoise` is the strength of the sampling in each step. The default 1.0 starts each step at the full noise level, as a KSampler does for a new picture. For an upscale, use a lower value, such as the 0.25 of the example.
 * `use_tiled_vae` decodes and encodes the picture of each step in tiles of `tile_size`.
 * `scheduler` also lists the extra schedulers of the pack: `AYS SDXL`, `AYS SD1`, `AYS SVD`, `GITS[coeff=1.2]`, `LTXV[default]`, `OSS FLUX`, `OSS Wan` and `OSS Chroma`.
-* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider`. Its noise schedule replaces `scheduler`.
+* `scheduler_func_opt` takes a `SCHEDULER_FUNC`, such as the output of `GITSScheduler Func Provider` or of [SIGMAS Scheduler Func Provider](detailers.md#sigmas-scheduler-func-provider). Its noise schedule replaces `scheduler`.
 * `PixelKSampleUpscalerProviderPipe` takes the model, the VAE and both prompts from a `BASIC_PIPE`. Only the pipe variant has `tile_cnet_opt` and `tile_cnet_strength`.
 * `tile_cnet_opt` takes a tile ControlNet. In each step the enlarged picture goes through the `TilePreprocessor` node of [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux), and the ControlNet is applied with the result at `tile_cnet_strength`. That pack must be installed for this input. With a batch of more than one picture the ControlNet is left out and a warning is printed.
 * The tile ControlNet holds each step to the picture it starts from, so a step can sample at a higher `denoise` without changing what the picture shows. [Extreme Highresolution Upscale](extreme-upscale.md) uses it in both of its stages.

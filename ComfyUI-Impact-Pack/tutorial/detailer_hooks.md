@@ -68,6 +68,7 @@ Each node uses the parts of a hook that fit what it does:
 * The hooks that filter detections, set crop regions or round masks act where the detections are made. [Set the crop region of each detection](#set-the-crop-region-of-each-detection) lists those nodes. `FaceDetailer` and `FaceDetailer (pipe)` detect as well, so these hooks work there too.
 * `Detailer For Video (SEGS/pipe)` uses its hook only after pasting. Only the Preview hook does something there.
 * `SEGSDetailer` has no `detailer_hook` input.
+* `Prepare SEGS for Sampling` and `KSampler (Advanced/SEGS)` have none either. There a node between the stages does the work of a hook: see [Each detailer hook, with these nodes](segs_sampling.md#each-detailer-hook-with-these-nodes).
 
 The socket type matters too. `DenoiseSchedulerDetailerHookProvider` supplies a
 `DETAILER_HOOK`; the similarly named `DenoiseScheduleHookProvider` supplies a
