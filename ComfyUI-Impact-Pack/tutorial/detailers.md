@@ -288,7 +288,7 @@ The variants have the widgets of `Detailer (SEGS)`. They differ in where the mod
 * They always inpaint inside the mask. They have no `force_inpaint`, `noise_mask`, `cycle`, `wildcard`, `inpaint_model` or tiled VAE. A crop is never skipped for its size.
 * Every SEG is sampled with the same `seed`.
 * `max_size` starts at 1024 in `Detailer For Video (SEGS/pipe)` and at 768 in `SEGSDetailer For Video (SEGS/pipe)`.
-* `Detailer For Video (SEGS/pipe)` calls its `detailer_hook` only after each paste. A preview hook such as `PreviewDetailerHookProvider` works there, and hooks that change sampling do nothing. `SEGSDetailer For Video (SEGS/pipe)` has no hook input.
+* `Detailer For Video (SEGS/pipe)` samples with the sampler of its `detailer_hook`, such as the one of `CustomSamplerDetailerHookProvider`, in place of `sampler_name`. It calls the hook after each paste as well, where a preview hook such as `PreviewDetailerHookProvider` shows the first frame. The other hooks do nothing there. `SEGSDetailer For Video (SEGS/pipe)` has no hook input.
 
 [![SEGSDetailer For Video and Detailer For Video on four frames of a video](../workflow/detailer-for-video.png)](../workflow/detailer-for-video.png)
 
